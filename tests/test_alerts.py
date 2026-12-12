@@ -97,7 +97,7 @@ def test_templates_complete_and_flagged():
         for k, t in M.TEMPLATES[lang].items():
             if not (lang == "ne" and k not in M.NE_DRAFT_KEYS):  # reviewed Nepali texts name no river
                 assert "{river}" in t
-            assert "—" not in t  # no em dashes
+            assert "\u2014" not in t  # no em dashes
     assert M.REVIEW_STATUS["ur"] == M.REVIEW_STATUS["ps"] == "machine draft, needs native review"
 
 
