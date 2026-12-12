@@ -216,3 +216,30 @@ Latest working tag: **v0-safety-net** (also v1-models at 1957f7b, v2-edge at 030
 - Edge scenarios: a destroyed node could still send burst packets after the water fell; and lead
   times were taken from the first-ever alert rather than the alert in force at danger onset
   (scenario B showed a misleading 1,440 min). Both fixed before any number went into the report.
+
+### Task d: why climatology beats the model on event CSI (VALIDATION only)
+
+Script: src/himal_siren/models/investigate_climatology.py, output results/climatology_investigation.json.
+The test split is not read. Variants chosen by the same pre-registered rule (min 10 x misses + false
+alarm episodes on validation).
+
+- Not a test fluke: on validation climatology also wins (CSI 0.62 vs 0.26; cost 35 vs 193).
+- Cause: climatology's chosen threshold is the grid minimum (0.025), i.e. "on alert for the whole
+  high-flow season" (17% of days). That is about 1.1 alert episodes per basin-season, which overlaps
+  every flood window, so it hits almost everything and counts almost no false alarms. The model's
+  alerts fragment into 2.3 episodes per basin-season, each non-overlapping one a false alarm.
+  Climatology wins most where floods are one-day events in very regular monsoon seasons
+  (Melamchi, Rasuwa, Seti, Trishuli, Barhabise: CSI 0.80 to 0.86 vs 0.13 to 0.40).
+- Hysteresis (holding the model's alert k days): cost 193 to 50 at k = 7 and CSI 0.51, but the
+  chosen threshold falls to 0.025 and alert days rise to 13%: it becomes climatology.
+- Blends w x model + (1 - w) x climatology: best w = 0.25 (cost 43), still worse than pure
+  climatology (35). Max-CSI threshold for the model (information only): CSI 0.38 at 0.40.
+- If every false-alert DAY counted instead of every episode, the ranking reverses: cost 475
+  (model) vs 3,046 (climatology) on validation.
+- **Decision: no change to final test results.** Nothing beats climatology on validation under the
+  pre-registered rule, and switching the metric after seeing test results would be post-hoc. The
+  finding is about the metric: episode-based scoring rewards blanket seasonal alerts. The report
+  already reports both views (CSI and alert-day burden). Before/after: unchanged (test CSI model
+  0.34, climatology 0.59). Suggested future work: pre-register a cost that includes false-alert
+  days, agreed with the community, and use climatology as the seasonal prior (WATCH) with the
+  model choosing the days (WARNING).
