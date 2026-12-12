@@ -35,10 +35,11 @@ trap 'rm -rf "$TMP"' EXIT
   "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.2,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.3,areverse,loudnorm=I=-16:TP=-1.5:LRA=11" \
   -ar 48000 -ac 2 "$TMP/voice.wav"
 
-# 3. merge: keep the full video length (pad audio with silence), burn in subtitles
+# 3. merge: keep the full video length (pad audio with silence to exactly that length), burn in subtitles
+DUR="$({ "$FFMPEG" -hide_banner -i "$VIDEO" 2>&1 || true; } | sed -n 's/.*Duration: \([0-9:.]*\).*/\1/p' | awk -F: '{print $1*3600+$2*60+$3}')"
 "$FFMPEG" -hide_banner -loglevel error -y -i "$VIDEO" -i "$TMP/voice.wav" \
-  -filter_complex "[1:a]apad[a];[0:v]subtitles='$TMP/subs.srt':force_style='FontName=Helvetica,FontSize=22,PrimaryColour=&H00FFFFFF,OutlineColour=&H80000000,BorderStyle=3,Outline=1,Shadow=0,MarginV=40'[v]" \
-  -map "[v]" -map "[a]" -c:v libx264 -crf 20 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -shortest \
+  -filter_complex "[1:a]apad=whole_dur=${DUR}[a];[0:v]subtitles='$TMP/subs.srt':force_style='FontName=Helvetica,FontSize=16,PrimaryColour=&H00FFFFFF,OutlineColour=&H80000000,BorderStyle=3,Outline=1,Shadow=0,MarginV=40'[v]" \
+  -map "[v]" -map "[a]" -c:v libx264 -crf 20 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -t "$DUR" \
   -movflags +faststart "$OUT"
 
 echo "written: $OUT"
