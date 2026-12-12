@@ -1,0 +1,13 @@
+flowchart LR
+  subgraph EDGE[Edge, works offline]
+    U[Upstream node<br/>ESP32 + int8 model] ; V[Village node<br/>ESP32 + int8 model] ; S[Sirens]
+  end
+  subgraph MESH[LoRa mesh]
+    M[Relay nodes] ; G[Gateway<br/>alert engine copy + GSM]
+  end
+  subgraph CLOUD[Cloud]
+    I[Ingestion<br/>GloFAS, ERA5, node data] --> F[Leakage-safe features] --> L[LightGBM + conformal] --> E[Alert engine] ; L --> A[FastAPI + demo]
+  end
+  U --> M ; V --> M ; M --> G ; G -->|uplink| I ; E -->|level + messages| G
+  G --> LS[Loudspeakers] ; G --> SMS[SMS ne/ur/ps/en] ; G --> S
+  V -. mode C .-> S ; U -. silence is a signal .-> V

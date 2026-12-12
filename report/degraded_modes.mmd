@@ -1,0 +1,14 @@
+stateDiagram-v2
+  [*] --> NORMAL
+  NORMAL --> WATCH: p >= watch
+  WATCH --> WARNING: p >= warning
+  WARNING --> EVACUATE: edge p >= 0.85 or silence + high forecast
+  NORMAL --> EVACUATE: edge p >= 0.85
+  EVACUATE --> WARNING: below for 12 ticks
+  WARNING --> WATCH: below for 6 ticks
+  WATCH --> NORMAL: below for 6 ticks
+  state Modes {
+    A_cloud_and_mesh --> B_mesh_only: cloud unreachable
+    B_mesh_only --> C_local_only: no gateway ACK x3
+    C_local_only --> A_cloud_and_mesh: links restored
+  }
