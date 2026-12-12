@@ -37,6 +37,16 @@ Done since the first handoff:
   `make video`.
 - Full render: see "Video render" below for the result.
 
+### Video render
+
+- First full render of report/video.mp4 succeeded (2:45.00, 1920x1080, 30 fps). Frame check found
+  the demo message cards flickering at every slider step (the fade-in restarted on each redraw);
+  fixed in demo/app.js. The slot version failed once because the first run's web server kept its
+  port; fixed (server_close, address reuse). Output now forced to standard-range yuv420p.
+- Re-render of BOTH versions started after these fixes (`make video`, about 25 minutes). If the
+  session ended before it finished, just run `make video` again: everything else is committed.
+
+
 How to finish the video (Salina): record report/voiceover_script.md in one take, then run
 `scripts/add_voiceover.sh voice.m4a` (and `--with-slot` for the version with news footage; pause
 5 s after the title line). To use real news footage, replace the slot in an editor or tell the
