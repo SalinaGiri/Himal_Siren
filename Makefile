@@ -20,6 +20,7 @@ setup:
 data:
 	$(PY) -m himal_siren.data.pipeline
 	$(PY) -m himal_siren.features.flash_index
+	$(PY) -m himal_siren.data.sentinel > /dev/null
 
 # Steps below are implemented in later build prompts. They fail loudly until then,
 # so `make all` can never silently skip a step.

@@ -112,6 +112,16 @@ then picked by rule from the data (see `data/basins.yaml`).
   summaries suggest ICIMOD's view of the origin may differ from the WMO preliminary account; we
   therefore describe the trigger only as "preliminary" and "under investigation".
 
+## Satellite imagery (Sentinel-2)
+
+- Earth Search STAC API (Element 84), https://earth-search.aws.element84.com/v1, collection sentinel-2-l2a, public COGs on AWS (no account).
+- Before: scene S2B_45RUM_20251130_0_L2A, acquired 2025-11-30 05:10 UTC.
+- After: scene S2C_45RUM_20261130_0_L2A, acquired 2026-11-30 05:10 UTC.
+- Both have no cloud or cloud shadow inside our box (lon 85.31 to 85.41, lat 28.145 to 28.29),
+  checked from each scene's SCL classification band. True colour B04/B03/B02, one shared linear stretch.
+- Credit: "Contains modified Copernicus Sentinel data 2025/2026". Copernicus Sentinel data are free and open.
+- Positions of Rasuwagadhi and Syaphrubesi used for the markers: estimate, to verify.
+
 ## Hardware facts
 
 - ESP32 on-chip SRAM of 520 KB: Espressif ESP32 Series Datasheet,

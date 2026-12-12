@@ -1,0 +1,660 @@
+{
+  "stac": "https://earth-search.aws.element84.com/v1",
+  "collection": "sentinel-2-l2a",
+  "box_lonlat": [
+    85.31,
+    28.145,
+    85.41,
+    28.29
+  ],
+  "max_box_cloud": 0.1,
+  "stretch_reflectance_dn": [
+    1.0,
+    1248.0
+  ],
+  "credit": "Contains modified Copernicus Sentinel data 2025/2026",
+  "before": {
+    "id": "S2B_45RUM_20251130_0_L2A",
+    "datetime": "2025-11-30 05:10 UTC",
+    "tile_cloud_cover_pct": 1.386773,
+    "box_cloud_or_shadow": 0.0,
+    "box_nodata": 0.0,
+    "window": [
+      "2025-10-01",
+      "2025-11-30"
+    ]
+  },
+  "after": {
+    "id": "S2C_45RUM_20261130_0_L2A",
+    "datetime": "2026-11-30 05:10 UTC",
+    "tile_cloud_cover_pct": 0.076235,
+    "box_cloud_or_shadow": 0.0,
+    "box_nodata": 0.0,
+    "window": [
+      "2026-10-01",
+      "2026-11-30"
+    ]
+  },
+  "candidates": {
+    "before": [
+      {
+        "id": "S2B_45RUM_20251130_0_L2A",
+        "datetime": "2025-11-30 05:10 UTC",
+        "tile_cloud_cover_pct": 1.386773,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2A_45RUM_20251127_1_L2A",
+        "datetime": "2025-11-27 05:11 UTC",
+        "tile_cloud_cover_pct": 13.731973,
+        "box_cloud_or_shadow": 0.21126850622202548,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20251127_0_L2A",
+        "datetime": "2025-11-27 05:00 UTC",
+        "tile_cloud_cover_pct": 11.473823,
+        "box_cloud_or_shadow": 0.9968942592322997,
+        "box_nodata": 0.8986424671683636,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20251125_0_L2A",
+        "datetime": "2025-11-25 05:10 UTC",
+        "tile_cloud_cover_pct": 0.063219,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20251122_0_L2A",
+        "datetime": "2025-11-22 05:01 UTC",
+        "tile_cloud_cover_pct": 3.956449,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.6481481481481481,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20251120_0_L2A",
+        "datetime": "2025-11-20 05:10 UTC",
+        "tile_cloud_cover_pct": 10.390677,
+        "box_cloud_or_shadow": 0.10361270965520633,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20251117_0_L2A",
+        "datetime": "2025-11-17 05:00 UTC",
+        "tile_cloud_cover_pct": 0.052343,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.8200531208499336,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20251115_0_L2A",
+        "datetime": "2025-11-15 05:10 UTC",
+        "tile_cloud_cover_pct": 0.465753,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2A_45RUM_20251114_0_L2A",
+        "datetime": "2025-11-14 05:01 UTC",
+        "tile_cloud_cover_pct": 0.15062,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.8420269539127441,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20251112_0_L2A",
+        "datetime": "2025-11-12 05:01 UTC",
+        "tile_cloud_cover_pct": 0.124368,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.6871108159952781,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20251110_0_L2A",
+        "datetime": "2025-11-10 05:10 UTC",
+        "tile_cloud_cover_pct": 0.083054,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2A_45RUM_20251107_1_L2A",
+        "datetime": "2025-11-07 05:11 UTC",
+        "tile_cloud_cover_pct": 4.149787,
+        "box_cloud_or_shadow": 0.07253455314544292,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20251107_0_L2A",
+        "datetime": "2025-11-07 05:00 UTC",
+        "tile_cloud_cover_pct": 3.682161,
+        "box_cloud_or_shadow": 0.006580019556714472,
+        "box_nodata": 0.8792779499286804,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20251105_0_L2A",
+        "datetime": "2025-11-05 05:11 UTC",
+        "tile_cloud_cover_pct": 29.706019,
+        "box_cloud_or_shadow": 0.47324774974177364,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20251102_0_L2A",
+        "datetime": "2025-11-02 05:01 UTC",
+        "tile_cloud_cover_pct": 16.795324,
+        "box_cloud_or_shadow": 0.09718476525950795,
+        "box_nodata": 0.6425360287246077,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20251026_0_L2A",
+        "datetime": "2025-10-26 05:11 UTC",
+        "tile_cloud_cover_pct": 1.404699,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2A_45RUM_20251025_0_L2A",
+        "datetime": "2025-10-25 05:01 UTC",
+        "tile_cloud_cover_pct": 2.782115,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.7057645959372387,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20251023_0_L2A",
+        "datetime": "2025-10-23 05:01 UTC",
+        "tile_cloud_cover_pct": 35.92073,
+        "box_cloud_or_shadow": 0.6259389441004871,
+        "box_nodata": 0.7243273818307019,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20251021_0_L2A",
+        "datetime": "2025-10-21 05:10 UTC",
+        "tile_cloud_cover_pct": 0.498852,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2A_45RUM_20251018_1_L2A",
+        "datetime": "2025-10-18 05:11 UTC",
+        "tile_cloud_cover_pct": 14.815284,
+        "box_cloud_or_shadow": 0.19213024445428165,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20251018_0_L2A",
+        "datetime": "2025-10-18 05:00 UTC",
+        "tile_cloud_cover_pct": 13.909371,
+        "box_cloud_or_shadow": 0.22657718608389257,
+        "box_nodata": 0.729189415178791,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20251016_0_L2A",
+        "datetime": "2025-10-16 05:10 UTC",
+        "tile_cloud_cover_pct": 4.048669,
+        "box_cloud_or_shadow": 0.0033962913776990804,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20251013_1_L2A",
+        "datetime": "2025-10-13 05:01 UTC",
+        "tile_cloud_cover_pct": 10.382353,
+        "box_cloud_or_shadow": 0.11273165683314307,
+        "box_nodata": 0.7694973193645173,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20251011_1_L2A",
+        "datetime": "2025-10-11 05:10 UTC",
+        "tile_cloud_cover_pct": 2.934372,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20251011_0_L2A",
+        "datetime": "2025-10-11 05:10 UTC",
+        "tile_cloud_cover_pct": 2.934372,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20251008_0_L2A",
+        "datetime": "2025-10-08 05:00 UTC",
+        "tile_cloud_cover_pct": 27.470022,
+        "box_cloud_or_shadow": 0.3421518131210655,
+        "box_nodata": 0.8109192858196842,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20251006_0_L2A",
+        "datetime": "2025-10-06 05:11 UTC",
+        "tile_cloud_cover_pct": 15.402204,
+        "box_cloud_or_shadow": 0.011711179971472136,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2A_45RUM_20251005_0_L2A",
+        "datetime": "2025-10-05 05:01 UTC",
+        "tile_cloud_cover_pct": 33.287087,
+        "box_cloud_or_shadow": 0.20483316048529146,
+        "box_nodata": 0.7012099749151542,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20251001_0_L2A",
+        "datetime": "2025-10-01 05:10 UTC",
+        "tile_cloud_cover_pct": 51.232827,
+        "box_cloud_or_shadow": 0.5072893610742216,
+        "box_nodata": 0.0,
+        "window": [
+          "2025-10-01",
+          "2025-11-30"
+        ]
+      }
+    ],
+    "after": [
+      {
+        "id": "S2C_45RUM_20261130_0_L2A",
+        "datetime": "2026-11-30 05:10 UTC",
+        "tile_cloud_cover_pct": 0.076235,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.0,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20261127_0_L2A",
+        "datetime": "2026-11-27 05:00 UTC",
+        "tile_cloud_cover_pct": 0.074765,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.8255447346416802,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20261125_0_L2A",
+        "datetime": "2026-11-25 05:10 UTC",
+        "tile_cloud_cover_pct": 0.011559,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.0,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20261122_0_L2A",
+        "datetime": "2026-11-22 05:00 UTC",
+        "tile_cloud_cover_pct": 0.073075,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.8058014854163592,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20261120_0_L2A",
+        "datetime": "2026-11-20 05:10 UTC",
+        "tile_cloud_cover_pct": 0.025766,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.0,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2A_45RUM_20261119_0_L2A",
+        "datetime": "2026-11-19 05:00 UTC",
+        "tile_cloud_cover_pct": 0.06593,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.7006197432492253,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20261117_0_L2A",
+        "datetime": "2026-11-17 05:00 UTC",
+        "tile_cloud_cover_pct": 0.058579,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.8315331267522502,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20261115_0_L2A",
+        "datetime": "2026-11-15 05:10 UTC",
+        "tile_cloud_cover_pct": 7.81322,
+        "box_cloud_or_shadow": 0.07141311298017805,
+        "box_nodata": 0.0,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2A_45RUM_20261112_1_L2A",
+        "datetime": "2026-11-12 05:10 UTC",
+        "tile_cloud_cover_pct": 7.380972,
+        "box_cloud_or_shadow": 0.13258078795927403,
+        "box_nodata": 0.0,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20261112_0_L2A",
+        "datetime": "2026-11-12 05:00 UTC",
+        "tile_cloud_cover_pct": 5.463982,
+        "box_cloud_or_shadow": 0.0002365227516693048,
+        "box_nodata": 0.864829570606463,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20261110_0_L2A",
+        "datetime": "2026-11-10 05:10 UTC",
+        "tile_cloud_cover_pct": 8.445749,
+        "box_cloud_or_shadow": 0.13225616054301315,
+        "box_nodata": 0.0,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20261107_0_L2A",
+        "datetime": "2026-11-07 05:00 UTC",
+        "tile_cloud_cover_pct": 1.192779,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.9033421868083222,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20261105_0_L2A",
+        "datetime": "2026-11-05 05:10 UTC",
+        "tile_cloud_cover_pct": 2.919849,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.0,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20261102_0_L2A",
+        "datetime": "2026-11-02 05:00 UTC",
+        "tile_cloud_cover_pct": 1.813325,
+        "box_cloud_or_shadow": 1.1474469305794607e-05,
+        "box_nodata": 0.7856721263095765,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20261028_0_L2A",
+        "datetime": "2026-10-28 05:00 UTC",
+        "tile_cloud_cover_pct": 16.096658,
+        "box_cloud_or_shadow": 0.9928923944164076,
+        "box_nodata": 0.7792459790467758,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20261026_0_L2A",
+        "datetime": "2026-10-26 05:10 UTC",
+        "tile_cloud_cover_pct": 0.035092,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.0,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2A_45RUM_20261023_1_L2A",
+        "datetime": "2026-10-23 05:10 UTC",
+        "tile_cloud_cover_pct": 0.114896,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.0,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20261023_0_L2A",
+        "datetime": "2026-10-23 05:00 UTC",
+        "tile_cloud_cover_pct": 0.105575,
+        "box_cloud_or_shadow": 2.2324418448899407e-05,
+        "box_nodata": 0.7796763563031823,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20261021_0_L2A",
+        "datetime": "2026-10-21 05:10 UTC",
+        "tile_cloud_cover_pct": 0.185827,
+        "box_cloud_or_shadow": 0.0,
+        "box_nodata": 0.0,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20261018_0_L2A",
+        "datetime": "2026-10-18 05:00 UTC",
+        "tile_cloud_cover_pct": 4.70588,
+        "box_cloud_or_shadow": 3.7391564463057135e-05,
+        "box_nodata": 0.671142590133294,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20261016_0_L2A",
+        "datetime": "2026-10-16 05:10 UTC",
+        "tile_cloud_cover_pct": 31.138375,
+        "box_cloud_or_shadow": 0.02551522305838375,
+        "box_nodata": 0.0,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20261013_0_L2A",
+        "datetime": "2026-10-13 05:00 UTC",
+        "tile_cloud_cover_pct": 6.185971,
+        "box_cloud_or_shadow": 0.2469969743574279,
+        "box_nodata": 0.7553415965766563,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20261011_0_L2A",
+        "datetime": "2026-10-11 05:10 UTC",
+        "tile_cloud_cover_pct": 15.456955,
+        "box_cloud_or_shadow": 0.212035807387733,
+        "box_nodata": 0.0,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20261006_0_L2A",
+        "datetime": "2026-10-06 05:10 UTC",
+        "tile_cloud_cover_pct": 17.756234,
+        "box_cloud_or_shadow": 0.29487482170085094,
+        "box_nodata": 0.0,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2A_45RUM_20261003_1_L2A",
+        "datetime": "2026-10-03 05:11 UTC",
+        "tile_cloud_cover_pct": 19.201642,
+        "box_cloud_or_shadow": 0.36530667453642224,
+        "box_nodata": 0.0,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2B_45RUM_20261003_0_L2A",
+        "datetime": "2026-10-03 05:00 UTC",
+        "tile_cloud_cover_pct": 15.437111,
+        "box_cloud_or_shadow": 0.3190245574936785,
+        "box_nodata": 0.7130859278933648,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      },
+      {
+        "id": "S2C_45RUM_20261001_0_L2A",
+        "datetime": "2026-10-01 05:10 UTC",
+        "tile_cloud_cover_pct": 6.947587,
+        "box_cloud_or_shadow": 0.02914022920663027,
+        "box_nodata": 0.0,
+        "window": [
+          "2026-10-01",
+          "2026-11-30"
+        ]
+      }
+    ]
+  }
+}
