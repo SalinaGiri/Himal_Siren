@@ -38,7 +38,7 @@ def basins_block(preds, basins):
     return out, last_date.strftime("%Y-%m-%d")
 
 
-def replay(df, preds, basin, peak, title, note, river, country, alert_thr):
+def replay(df, preds, basin, peak, title, note, river, country, alert_thr, first_alert_date=None):
     g = df[df.basin_id == basin].set_index("date")
     p = preds[preds.basin_id == basin].set_index("date")
     met = pd.read_parquet(C.PROCESSED / "era5_daily.parquet")
@@ -51,8 +51,8 @@ def replay(df, preds, basin, peak, title, note, river, country, alert_thr):
         issued = d - pd.Timedelta(days=1)  # forecast for day d issued at the end of day d-1
         prob = float(p.prob_exceed.get(issued, np.nan)) if issued in p.index else None
         state = step(state, Evidence(cloud_prob=prob), )
-        if prob is not None and prob >= alert_thr and first_alert is None and d <= peak:
-            first_alert = i
+        if first_alert_date is not None and d == pd.Timestamp(first_alert_date):
+            first_alert = i  # same definition as results/backtest.json (first alert inside the event window)
         if state.changed:
             trans.append({"i": i, "level": state.level.name, "messages": MSG.render(state.level, prev, river, langs)})
         prev = state.level
@@ -164,13 +164,13 @@ def main():
     alert_thr = thr["model_thresholds"][str(thr["chosen_cost_ratio"])]
     blk, map_date = basins_block(preds, basins)
     replays = {}
-    for e in bt["captured_events"][:4]:
+    for e in bt["captured_events"]:
         b = bmeta[e["basin"]]
         lead = f"first alert {e['lead_days']} days before the peak" if e["lead_days"] is not None else "no alert before the peak"
         replays[f"{e['basin']}_{e['peak']}"] = replay(
             df, preds, e["basin"], e["peak"], f"{b['river']} at {b['station']}, peak {e['peak']}",
             f"Real GloFAS discharge and real model forecasts (test period, never used for training or tuning). Daily resolution: {lead}.",
-            b["river"], b["country"], alert_thr)
+            b["river"], b["country"], alert_thr, e.get("first_alert"))
     for e in bt["not_captured_reported_events"]:
         b = bmeta[e["basin"]]
         replays[e["event"]] = replay(

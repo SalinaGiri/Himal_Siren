@@ -3,6 +3,52 @@
 Decisions, deviations from the build prompts, and instructions carried forward. Newest at the
 bottom of each section. Times are Shanghai time, 2026-12-13.
 
+## HANDOFF (read this first)
+
+Latest working tag: **v0-safety-net** (plus v1-models, v2-edge). Everything on main is committed
+and `pytest` passes (102 tests at the last full run). The report, devpost and README render with
+`make report` and pass the number-traceability check (results/number_check.json).
+
+### Video module: exact state
+
+Done (src/himal_siren/report/video.py):
+- Scene list of 11 scenes, 2:45 total, each with on-screen HTML and narration as Jinja templates
+  filled from results/*.json (no hand-typed numbers). Scenes: title, 26 Aug 2026 remembrance (UNICEF
+  figures with date and source), satellite before/after (real Sentinel-2, credited), what the data
+  saw, reality gap, architecture, live demo edge replay C (SYNTHETIC label on screen), live demo
+  event replay Trishuli 2024, results (including "a seasonal baseline beats us on CSI"), on the
+  device (SYNTHETIC), next steps with your quote.
+- `python -m himal_siren.report.video --scripts-only` writes report/video/video_slides.html,
+  report/video_script.md and report/voiceover_script.md (with timestamps and words per minute;
+  all scenes 108 to 159 wpm).
+- Renderer: deterministic frame capture (Web Animations API time control, demo sliders driven per
+  frame through the iframe), Playwright screenshots piped to ffmpeg (libx264, 1920x1080, 30 fps).
+  Preview frames checked by eye: slides, demo iframes, Devanagari all render correctly.
+
+Not done:
+- Full render of report/video.mp4 (never run end to end; about 4,950 frames, expect 10 to 20 min).
+- The 5-second "news footage" slot after the hook, and the two versions (with and without slot).
+- scripts/add_voiceover.sh (ffmpeg: silenceremove at start and end, loudnorm I=-16 TP=-1.5 LRA=11,
+  merge into video_final.mp4, burn subtitles) and the SRT generator from video_script.md
+  (bundled ffmpeg from imageio-ffmpeg has subtitles/libass, loudnorm, silenceremove, xfade: checked).
+- `make video` target.
+- Not yet committed before this handoff: demo fixes (all captured events as replays; the "first
+  alert" line now uses the backtest definition, so Trishuli shows 2024-07-05 like the report).
+  Committed together with this handoff.
+
+### Remaining tasks, in priority order
+
+a. Rerun `make edge` so results/edge_scenarios.json carries the new Nepali texts (the demo already
+   re-renders messages from the current templates), rebuild the demo, tag **v3-demo**.
+b. DRAFT marking check, final QA pass/fail list, "3 weakest points" in this log, re-render the
+   report, tag **v4-report-draft**. Keep the report at 12 pages (Salina: 12 is fine).
+c. Finish the video: render video.mp4, add the 5-second news-footage slot right after the hook and
+   render both versions, write scripts/add_voiceover.sh and the SRT generator, `make video`.
+d. Investigate why climatology beats the model on event CSI (test: 0.59 vs 0.34), on the
+   VALIDATION split only: threshold choice, a model plus climatology blend, the event and
+   false-alarm definitions. Change final test results only if justified on validation, and report
+   both before and after.
+
 ## Salina, check this (most important first)
 
 1. **Rasuwa 2026 wording and figures.** Casualty figures come only from UNICEF Nepal Sitrep No. 5
@@ -20,6 +66,7 @@ bottom of each section. Times are Shanghai time, 2026-12-13.
    mine: please check them. Urdu and Pashto remain machine drafts.
 8. **Satellite box** is about 10 km wide by 15 km tall (lon 85.31 to 85.41, lat 28.145 to 28.29),
    a little larger than 8 to 12 km, because Rasuwagadhi and Syaphrubesi are about 13 km apart.
+9. **Report is 12 pages** (target was 8 to 10); you said 12 is fine, so nothing was cut.
 4. **Python 3.9, not 3.11.** Installing a newer Python (uv) was blocked by the permission system;
    everything is built and tested on 3.9 in `.venv`. `make setup` still says 3.11.
 5. **Cell verification:** Chitral and Melamchi cells MISMATCH published mean flows; Trishuli, Seti,
