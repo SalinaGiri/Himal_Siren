@@ -135,3 +135,35 @@ def simulate(p_hourly: pd.Series, seed: int, catchment: Catchment | None = None,
         df["danger"] = df.q > danger_q
     df.attrs.update({"synthetic": True, "catchment": asdict(c), "sensor": asdict(s), "glof": glof, **info})
     return {"frame": df, "info": info}
+
+
+BURST_RISE_M = 0.3  # rise since the last 15-min report that triggers an immediate packet
+BURST_CHECK_MIN = 1  # the node pings the river every minute between reports (cheap: one ping, no TX)
+
+
+def burst_packets(stage_true: np.ndarray, reading: np.ndarray, survive_stage_m: float | None,
+                  rise_m: float = BURST_RISE_M, washed_at: int | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Burst mode: between 15-minute reports the node checks the river every minute and transmits at
+    once if the stage has risen `rise_m` above its last report. True stage between steps is linearly
+    interpolated (an approximation). A packet is only sent while the node still survives.
+    Returns (flag per step, stage value carried by the packet or NaN)."""
+    n = len(stage_true)
+    flag = np.zeros(n, bool)
+    val = np.full(n, np.nan)
+    last = np.nan
+    sub = int(DT_MIN / BURST_CHECK_MIN)
+    for i in range(1, n):
+        if washed_at is not None and i > washed_at:
+            break  # a destroyed node stays destroyed
+        if not np.isnan(reading[i - 1]):
+            last = reading[i - 1]
+        if np.isnan(last):
+            continue
+        for k in range(1, sub + 1):
+            s = stage_true[i - 1] + (stage_true[i] - stage_true[i - 1]) * k / sub
+            if survive_stage_m is not None and s > survive_stage_m:
+                break  # destroyed before it could see the rise
+            if s >= last + rise_m:
+                flag[i], val[i] = True, s
+                break
+    return flag, val

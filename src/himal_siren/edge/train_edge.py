@@ -301,8 +301,14 @@ def main() -> None:
     def series_scores(fs, kind, thr, mdl=None, tfl_=None):
         parts = []
         for f in fs:
-            s_, t_end = raw_scores(f, kind, mdl, tfl_)
             a = np.zeros(len(f), bool)
+            if kind == "burst":
+                # fixed a priori at S.BURST_RISE_M (not tuned); packets carry their own reading
+                a, _ = S.burst_packets(f.stage_true.values, f.reading.values, f.attrs["sensor"]["survive_stage_m"],
+                                         washed_at=f.attrs.get("washed_at_step"))
+                parts.append(score(f, a))
+                continue
+            s_, t_end = raw_scores(f, kind, mdl, tfl_)
             a[t_end] = s_ >= thr
             a &= ~f.reading.isna().values  # a silent node cannot alert
             parts.append(score(f, a))
@@ -375,7 +381,12 @@ def main() -> None:
         "validation": {"float": thr_f[2], "int8": thr_q[2], "rate_of_rise_rule": thr_r[2]},
         "test": {"float": series_scores(data["test"], "float", thr_f[0], model),
                  "int8": series_scores(data["test"], "int8", thr_q[0], model, tfl),
-                 "rate_of_rise_rule": series_scores(data["test"], "rule", thr_r[0])},
+                 "rate_of_rise_rule": series_scores(data["test"], "rule", thr_r[0]),
+                 "burst_mode_packets": series_scores(data["test"], "burst", None)},
+        "burst_mode": {"rule": f"node pings every {S.BURST_CHECK_MIN} min between 15-min reports and transmits at once "
+                               f"if stage rose >= {S.BURST_RISE_M} m above its last report; fixed a priori, not tuned",
+                       "validation": series_scores(data["val"], "burst", None),
+                       "approximation": "true stage linearly interpolated between 15-min simulator steps"},
         "float_vs_int8": {"auc_float": float(roc_auc_score(yte, pf)), "auc_int8": float(roc_auc_score(yte, pq)),
                           "max_abs_prob_diff": float(np.max(np.abs(pf - pq))),
                           "mean_abs_prob_diff": float(np.mean(np.abs(pf - pq))),

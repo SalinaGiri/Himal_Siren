@@ -1,16 +1,27 @@
-"""SYNTHETIC replay scenarios built on two real cases (the real event is only the template).
+"""SYNTHETIC replay scenarios built on three real cases (the real event is only the template).
 
 A "Swat 2022 type": rapid rainfall-driven surge. Real hourly ERA5 rain for the Swat primary point,
-  20 to 29 Aug 2022, scaled by RAIN_SCALE_A (3x) because ERA5's 0.25 deg cells smooth out
-  convective bursts; at 2x the synthetic catchment never reached danger. This scaling is a
-  scenario design assumption, not a measurement. The node sees a steep rise with matching rain.
+  20 to 29 Aug 2022, unscaled, plus an inserted SYNTHETIC convective burst (design storm) on 26 Aug,
+  because ERA5's 0.25 deg cells smooth out cloudbursts: with ERA5 alone (even scaled 3x) the
+  synthetic river never reached danger. The burst total is the smallest value in DESIGN_STORM_GRID_MM
+  that takes the village above the danger level; it is a scenario design choice that tests the
+  warning chain, not a rainfall measurement.
 B "Melamchi 2021 type": landslide-dam breach. Real ERA5 rain for the Melamchi point, 10 to 18 June
   2021 (moderate), plus a sudden pulse with no matching rain on 15 June. The upstream node U is
   washed away by the surge; the network then degrades (cloud down, then mesh down) so the village
   node D must fall back to its own siren. Breach timing is approximate (estimate, to verify).
+C "Rasuwa 2026 type": a sudden surge with no matching rainfall from across the border. Real ERA5
+  rain at the Rasuwa (Kyirong) point, 20 to 28 Aug 2026, plus a fast pulse on 26 Aug. Node U sits
+  at the border (Rasuwagadhi), the village node D downstream. The time of day and travel time are
+  NOT in any source we could read: both are design choices (estimate, to verify). This scenario
+  exists to ask what an upstream sensor could have added; it does not claim lives would have been
+  saved, and it does not model debris flow physics.
 
-Two nodes per scenario: U upstream, D at the village `travel_steps` x 15 min downstream (30 min in
-A, 60 min in B). Network failure times are scenario design choices.
+Burst mode (all scenarios): U checks the river every minute between its 15-minute reports and
+transmits at once if the stage has risen 0.3 m above its last report (simulator.burst_packets).
+
+Two nodes per scenario: U upstream, D at the village `travel_steps` x 15 min downstream.
+Network failure times are scenario design choices.
 Output: results/edge_scenarios.json (15-min series for the demo) and figures/edge_scenario_*.png.
 """
 
@@ -31,12 +42,13 @@ from himal_siren.alerts.engine import Evidence, Level, State, step  # noqa: E402
 from himal_siren.edge import simulator as S  # noqa: E402
 from himal_siren.edge import train_edge as T  # noqa: E402
 
-RAIN_SCALE_A = 3.0
+DESIGN_STORM_GRID_MM = [30, 45, 60, 75, 90, 120, 150]  # SYNTHETIC burst totals tried for scenario A, smallest first
 
 SCENARIOS = {
     "A_swat_2022_type": {
         "basin": "swat_chakdara", "river": "Swat", "country": "Pakistan",
-        "start": "2022-08-20", "end": "2022-08-29 23:00", "rain_scale": RAIN_SCALE_A, "glof": None,
+        "start": "2022-08-20", "end": "2022-08-29 23:00", "rain_scale": 1.0, "glof": None,
+        "design_storm": {"t0": "2022-08-26 10:00", "hours": 3, "total_mm": None},  # total chosen from the grid
         "u_survive_mult": 1.6, "cloud_down": "2022-08-25 18:00", "mesh_down": None, "travel_steps": 2,
         "template": "Swat flood, late Aug 2022 (rainfall driven)",
     },
@@ -46,6 +58,14 @@ SCENARIOS = {
         "glof": {"t0": "2021-06-15 09:00", "mult": 4.0, "rise_h": 1.0},
         "u_survive_mult": 0.8, "cloud_down": "2021-06-15 06:00", "mesh_down": "2021-06-15 10:45", "travel_steps": 4,
         "template": "Melamchi debris flood, 15 June 2021 (landslide-dam breach, little rain)",
+    },
+    "C_rasuwa_2026_type": {
+        "basin": "rasuwa_bhotekoshi", "river": "Bhote Koshi", "country": "Nepal",
+        "start": "2026-08-20", "end": "2026-08-27 23:00", "rain_scale": 1.0, "rain_window_only": True,
+        "glof": {"t0": "2026-08-26 03:00", "mult": 5.0, "rise_h": 0.5},
+        "u_survive_mult": 0.8, "cloud_down": None, "mesh_down": "2026-08-26 04:30", "travel_steps": 3,
+        "template": "Rasuwa flash flood, 26 Aug 2026 (sudden surge from across the border, no matching rain); "
+                    "surge time and 45 min travel time are design choices (estimate, to verify)",
     },
 }
 
@@ -59,8 +79,25 @@ def cloud_prob(bid: str) -> pd.Series:
     return d[d.basin_id == bid].set_index("date")["prob_exceed"]
 
 
+def rain_for(sc: dict) -> pd.Series:
+    if sc.get("rain_window_only"):
+        # outside the cached 1996 to 2025 record: fetch just this window (same cache as rasuwa_case)
+        from himal_siren.data.rasuwa_case import hourly_rain
+
+        r = hourly_rain(sc["basin"], sc["start"][:10], sc["end"][:10])
+    else:
+        r = T.rain_hourly(sc["basin"])
+    r = r[sc["start"]:sc["end"]] * sc["rain_scale"]
+    ds = sc.get("design_storm")
+    if ds and ds.get("total_mm"):
+        idx = pd.date_range(ds["t0"], periods=ds["hours"], freq="h")
+        r = r.copy()
+        r.loc[idx] = r.reindex(idx).fillna(0).values + ds["total_mm"] / ds["hours"]
+    return r
+
+
 def run_one(name: str, sc: dict, model, tfl: bytes, thr_q: float, thr_rule: float, dy: float) -> dict:
-    rain = T.rain_hourly(sc["basin"])[sc["start"]:sc["end"]] * sc["rain_scale"]
+    rain = rain_for(sc)
     cat = S.Catchment()
     dq = dy * cat.area_km2
     glof = None
@@ -77,6 +114,9 @@ def run_one(name: str, sc: dict, model, tfl: bytes, thr_q: float, thr_rule: floa
     d["reading"], _ = S.sense(d.stage_true.values, S.Sensor(battery_dropouts_per_month=0), rng)
     d["danger"] = d.q > dq
     d.attrs.update(u.attrs)
+    burst_u, burst_val = S.burst_packets(u.stage_true.values, u.reading.values, surv_u,
+                                         washed_at=u.attrs.get("washed_at_step"))
+    u["reading"] = np.where(burst_u & u.reading.isna().values, burst_val, u.reading.values)
     probs = {}
     for k, f in (("U", u), ("D", d)):
         X, _, t_end = T.windows(f)
@@ -92,11 +132,15 @@ def run_one(name: str, sc: dict, model, tfl: bytes, thr_q: float, thr_rule: floa
     state, prev = State(), Level.NORMAL
     rows, transitions = [], []
     sil_latch = False
+    burst_latch = -10**9
     langs = MSG.LANGS_BY_COUNTRY[sc["country"]]
     for i, t in enumerate(d.index):
         cloud_up = cloud_down is None or t < cloud_down
         mesh_up = mesh_down is None or t < mesh_down
         sil_latch = sil_latch or bool(sil_u[i])
+        if burst_u[i]:
+            burst_latch = i
+        burst_on = mesh_up and i - burst_latch < 4 * S.STEPS_PER_H  # a burst packet counts for 4 h
         if mesh_up:
             es = np.nanmax([probs["U"][i], probs["D"][i]]) if not (np.isnan(probs["U"][i]) and np.isnan(probs["D"][i])) else None
         else:
@@ -104,7 +148,7 @@ def run_one(name: str, sc: dict, model, tfl: bytes, thr_q: float, thr_rule: floa
         day = t.normalize() - pd.Timedelta(days=1)  # yesterday's issued daily forecast
         cpv = float(cp.get(day)) if day in cp.index else None
         ev = Evidence(cloud_up=cloud_up, mesh_up=mesh_up, cloud_prob=cpv, edge_score=es,
-                      silent_while_rising=sil_latch and mesh_up)
+                      silent_while_rising=sil_latch and mesh_up, upstream_burst=burst_on)
         state = step(state, ev)
         if state.changed:
             transitions.append({"time": t.strftime("%Y-%m-%d %H:%M"), "level": state.level.name, "mode": state.mode,
@@ -128,15 +172,30 @@ def run_one(name: str, sc: dict, model, tfl: bytes, thr_q: float, thr_rule: floa
         "danger_onset_at_village": d.index[onset[0]].strftime("%Y-%m-%d %H:%M") if len(onset) else None,
         "u_washed_away_at": u.index[u.attrs["washed_at_step"]].strftime("%Y-%m-%d %H:%M") if u.attrs.get("washed_at_step") is not None else None,
         "first_level_time": first_lv, "rate_of_rise_rule_first_alert": rule_first,
+        "u_burst_packets": [u.index[k].strftime("%Y-%m-%d %H:%M") for k in np.where(burst_u)[0]],
+        "design_storm": sc.get("design_storm"), "travel_min": sc["travel_steps"] * S.DT_MIN,
         "cloud_down_at": sc["cloud_down"], "mesh_down_at": sc["mesh_down"],
         "transitions": transitions, "series": rows,
     }
-    if res["danger_onset_at_village"] and first_lv["WARNING"]:
-        res["warning_lead_min"] = (pd.Timestamp(res["danger_onset_at_village"]) - pd.Timestamp(first_lv["WARNING"])).total_seconds() / 60
-    if res["danger_onset_at_village"] and first_lv["EVACUATE"]:
-        res["evacuate_lead_min"] = (pd.Timestamp(res["danger_onset_at_village"]) - pd.Timestamp(first_lv["EVACUATE"])).total_seconds() / 60
-    if res["danger_onset_at_village"] and rule_first:
-        res["rule_lead_min"] = (pd.Timestamp(res["danger_onset_at_village"]) - pd.Timestamp(rule_first)).total_seconds() / 60
+    # lead time = start of the continuous alert episode (level >= X) that is in force at danger onset
+    if res["danger_onset_at_village"]:
+        k = int(onset[0])
+        lv = [Level[r["level"]] for r in rows]
+        for name_, L in (("watch", Level.WATCH), ("warning", Level.WARNING), ("evacuate", Level.EVACUATE)):
+            if lv[k] >= L:
+                j = k
+                while j > 0 and lv[j - 1] >= L:
+                    j -= 1
+                res[f"{name_}_issued_at"] = rows[j]["t"]
+                res[f"{name_}_lead_min"] = (k - j) * S.DT_MIN
+            else:
+                later = next((jj for jj in range(k, len(rows)) if lv[jj] >= L), None)
+                res[f"{name_}_issued_at"] = rows[later]["t"] if later is not None else None
+                res[f"{name_}_lead_min"] = -(later - k) * S.DT_MIN if later is not None else None
+        if rule_d.any():
+            rk = np.where(rule_d)[0]
+            before = rk[(rk <= k) & (rk >= k - 2 * S.STEPS_PER_H)]  # rule alerts in the 2 h before onset
+            res["rule_lead_min"] = float((k - before.min()) * S.DT_MIN) if len(before) else None
     plot(name, res, C.FIGURES / f"edge_scenario_{name}.png")
     return res
 
@@ -154,11 +213,12 @@ def plot(name, res, path):
         ax.axvline(pd.Timestamp(res["u_washed_away_at"]), color="#7030a0", lw=1.5, label="U washed away (silent)")
     colors = {"WATCH": "#ffd966", "WARNING": "#f4b183", "EVACUATE": "#ff0000"}
     for lv, c in colors.items():
-        if res["first_level_time"][lv]:
-            ax.axvline(pd.Timestamp(res["first_level_time"][lv]), color=c, lw=2, label=f"first {lv}")
+        t_ = res.get(f"{lv.lower()}_issued_at") or res["first_level_time"][lv]
+        if t_:
+            ax.axvline(pd.Timestamp(t_), color=c, lw=2, label=f"{lv} issued")
     ax.set_ylabel("stage (m)")
     ax.legend(fontsize=6.5, loc="upper left")
-    ax.set_title(f"SYNTHETIC scenario {name}: template {res['template']}", fontsize=8.5, loc="left")
+    ax.set_title(f"SYNTHETIC scenario {name}: template {res['template'].split(' (')[0]}", fontsize=8.5, loc="left")
     ax2.bar(s.t, s.rain, width=1 / 96, color="#5b9bd5")
     ax2.set_ylabel("rain mm/h", fontsize=8)
     for col, y, lab in (("cloud_up", -0.15, "cloud"), ("mesh_up", -0.3, "mesh")):
@@ -173,7 +233,18 @@ def plot(name, res, path):
 
 
 def run(model, tfl, thr_q, thr_rule, dy) -> dict:
-    out = {name: run_one(name, sc, model, tfl, thr_q, thr_rule, dy) for name, sc in SCENARIOS.items()}
+    out = {}
+    for name, sc in SCENARIOS.items():
+        if sc.get("design_storm"):
+            for mm in DESIGN_STORM_GRID_MM:  # smallest burst that reaches danger (scenario design, logged)
+                sc["design_storm"]["total_mm"] = mm
+                res = run_one(name, sc, model, tfl, thr_q, thr_rule, dy)
+                if res["danger_onset_at_village"]:
+                    break
+            res["design_storm_grid_mm"] = DESIGN_STORM_GRID_MM
+        else:
+            res = run_one(name, sc, model, tfl, thr_q, thr_rule, dy)
+        out[name] = res
     (C.RESULTS / "edge_scenarios.json").write_text(json.dumps(out, default=float))
     summary = {k: {kk: v for kk, v in r.items() if kk not in ("series",)} for k, r in out.items()}
     (C.RESULTS / "edge_scenarios_summary.json").write_text(json.dumps(summary, indent=2, default=float))

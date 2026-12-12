@@ -1,0 +1,775 @@
+{
+  "A_swat_2022_type": {
+    "SYNTHETIC": true,
+    "template": "Swat flood, late Aug 2022 (rainfall driven)",
+    "basin": "swat_chakdara",
+    "river": "Swat",
+    "danger_stage_m": 2.5190753172971676,
+    "danger_onset_at_village": "2022-08-26 12:45",
+    "u_washed_away_at": null,
+    "first_level_time": {
+      "WATCH": "2022-08-26 10:15",
+      "WARNING": "2022-08-26 10:30",
+      "EVACUATE": "2022-08-26 11:00"
+    },
+    "rate_of_rise_rule_first_alert": "2022-08-26 10:45",
+    "u_burst_packets": [],
+    "design_storm": {
+      "t0": "2022-08-26 10:00",
+      "hours": 3,
+      "total_mm": 45
+    },
+    "travel_min": 30,
+    "cloud_down_at": "2022-08-25 18:00",
+    "mesh_down_at": null,
+    "transitions": [
+      {
+        "time": "2022-08-26 10:15",
+        "level": "WATCH",
+        "mode": "B_mesh_only",
+        "channels": [
+          "sms"
+        ],
+        "reasons": [
+          "edge surge score 0.31"
+        ],
+        "messages": [
+          {
+            "lang": "ur",
+            "text": "\u062f\u0631\u06cc\u0627\u0626\u06d2 Swat \u0645\u06cc\u06ba \u0633\u06cc\u0644\u0627\u0628 \u06a9\u0627 \u062e\u062f\u0634\u06c1 \u06c1\u06d2\u06d4 \u0627\u06af\u0644\u06d2 \u0627\u06cc\u06a9 \u0633\u06d2 \u062a\u06cc\u0646 \u062f\u0646 \u0645\u06cc\u06ba \u067e\u0627\u0646\u06cc \u0628\u0691\u06be \u0633\u06a9\u062a\u0627 \u06c1\u06d2\u06d4 \u06c1\u0648\u0634\u06cc\u0627\u0631 \u0631\u06c1\u06cc\u06ba \u0627\u0648\u0631 \u062f\u0631\u06cc\u0627 \u06a9\u06d2 \u06a9\u0646\u0627\u0631\u06d2 \u0633\u06d2 \u062f\u0648\u0631 \u0631\u06c1\u06cc\u06ba\u06d4",
+            "review_status": "machine draft, needs native review"
+          },
+          {
+            "lang": "ps",
+            "text": "\u067e\u0647 Swat \u0633\u06cc\u0646\u062f \u06a9\u06d0 \u062f \u0633\u06d0\u0644\u0627\u0628 \u0627\u0645\u06a9\u0627\u0646 \u0634\u062a\u0647. \u067e\u0647 \u0631\u0627\u062a\u0644\u0648\u0646\u06a9\u0648 \u06cc\u0648 \u062a\u0631 \u062f\u0631\u06d0\u06cc\u0648 \u0648\u0631\u0681\u0648 \u06a9\u06d0 \u0627\u0648\u0628\u0647 \u0632\u06cc\u0627\u062a\u06d0\u062f\u0627\u06cc \u0634\u064a. \u0647\u0648\u069a\u06cc\u0627\u0631 \u0627\u0648\u0633\u0626 \u0627\u0648 \u062f \u0633\u06cc\u0646\u062f \u0644\u0647 \u063a\u0627\u0693\u06d0 \u0644\u0631\u06d0 \u0627\u0648\u0633\u0626.",
+            "review_status": "machine draft, needs native review"
+          },
+          {
+            "lang": "en",
+            "text": "Flood watch for the Swat. Water may rise in the next 1 to 3 days. Stay alert and keep away from the riverbank.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2022-08-26 10:30",
+        "level": "WARNING",
+        "mode": "B_mesh_only",
+        "channels": [
+          "sms",
+          "loudspeaker"
+        ],
+        "reasons": [
+          "edge surge score 0.74"
+        ],
+        "messages": [
+          {
+            "lang": "ur",
+            "text": "\u062f\u0631\u06cc\u0627\u0626\u06d2 Swat \u0645\u06cc\u06ba \u0633\u06cc\u0644\u0627\u0628 \u06a9\u06cc \u0648\u0627\u0631\u0646\u0646\u06af\u06d4 \u067e\u0627\u0646\u06cc \u062a\u06cc\u0632\u06cc \u0633\u06d2 \u0628\u0691\u06be \u0631\u06c1\u0627 \u06c1\u06d2\u06d4 \u0627\u0628\u06be\u06cc \u0627\u0648\u0646\u0686\u06cc \u062c\u06af\u06c1 \u062c\u0627\u0646\u06d2 \u06a9\u06cc \u062a\u06cc\u0627\u0631\u06cc \u06a9\u0631\u06cc\u06ba\u06d4 \u0628\u0686\u0648\u06ba \u0627\u0648\u0631 \u0645\u0648\u06cc\u0634\u06cc\u0648\u06ba \u06a9\u0648 \u062f\u0631\u06cc\u0627 \u0633\u06d2 \u062f\u0648\u0631 \u0631\u06a9\u06be\u06cc\u06ba\u06d4",
+            "review_status": "machine draft, needs native review"
+          },
+          {
+            "lang": "ps",
+            "text": "\u067e\u0647 Swat \u0633\u06cc\u0646\u062f \u06a9\u06d0 \u062f \u0633\u06d0\u0644\u0627\u0628 \u062e\u0628\u0631\u062f\u0627\u0631\u06cc. \u0627\u0648\u0628\u0647 \u067e\u0647 \u0686\u067c\u06a9\u06cd \u0633\u0631\u0647 \u0632\u06cc\u0627\u062a\u06d0\u0696\u064a. \u0647\u0645\u062f\u0627 \u0627\u0648\u0633 \u0644\u0648\u0693 \u0681\u0627\u06cc \u062a\u0647 \u062f \u062a\u0644\u0644\u0648 \u062a\u06cc\u0627\u0631\u06cc \u0648\u0646\u06cc\u0633\u0626. \u0645\u0627\u0634\u0648\u0645\u0627\u0646 \u0627\u0648 \u0685\u0627\u0631\u0648\u064a \u0644\u0647 \u0633\u06cc\u0646\u062f \u0685\u062e\u0647 \u0644\u0631\u06d0 \u0648\u0633\u0627\u062a\u0626.",
+            "review_status": "machine draft, needs native review"
+          },
+          {
+            "lang": "en",
+            "text": "Flood warning for the Swat. Water is rising fast. Get ready to move to high ground now. Keep children and livestock away from the river.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2022-08-26 11:00",
+        "level": "EVACUATE",
+        "mode": "B_mesh_only",
+        "channels": [
+          "siren",
+          "loudspeaker",
+          "sms"
+        ],
+        "reasons": [
+          "edge surge score 0.88"
+        ],
+        "messages": [
+          {
+            "lang": "ur",
+            "text": "\u0641\u0648\u0631\u0627\u064b \u0646\u06a9\u0644 \u062c\u0627\u0626\u06cc\u06ba! \u062f\u0631\u06cc\u0627\u0626\u06d2 Swat \u0645\u06cc\u06ba \u0633\u06cc\u0644\u0627\u0628 \u0622 \u0631\u06c1\u0627 \u06c1\u06d2\u06d4 \u0641\u0648\u0631\u0627\u064b \u0627\u0648\u0646\u0686\u06cc \u062c\u06af\u06c1 \u067e\u0631 \u062c\u0627\u0626\u06cc\u06ba\u06d4 \u062f\u0631\u06cc\u0627 \u06cc\u0627 \u067e\u0644 \u067e\u0627\u0631 \u0646\u06c1 \u06a9\u0631\u06cc\u06ba\u06d4",
+            "review_status": "machine draft, needs native review"
+          },
+          {
+            "lang": "ps",
+            "text": "\u0633\u0645\u062f\u0633\u062a\u064a \u0648\u0648\u0681\u0626! \u067e\u0647 Swat \u0633\u06cc\u0646\u062f \u06a9\u06d0 \u0633\u06d0\u0644\u0627\u0628 \u0631\u0627\u0681\u064a. \u0647\u0645\u062f\u0627 \u0627\u0648\u0633 \u0644\u0648\u0693 \u0681\u0627\u06cc \u062a\u0647 \u0644\u0627\u0693 \u0634\u0626. \u0633\u06cc\u0646\u062f \u06cc\u0627 \u067e\u0644 \u0645\u0647 \u062a\u06d0\u0631\u0648\u0626.",
+            "review_status": "machine draft, needs native review"
+          },
+          {
+            "lang": "en",
+            "text": "EVACUATE NOW. Flood coming on the Swat. Go to high ground immediately. Do not cross the river or bridges.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2022-08-26 16:45",
+        "level": "WARNING",
+        "mode": "B_mesh_only",
+        "channels": [
+          "sms",
+          "loudspeaker"
+        ],
+        "reasons": [
+          "evidence below EVACUATE for 12 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ur",
+            "text": "\u062f\u0631\u06cc\u0627\u0626\u06d2 Swat \u0645\u06cc\u06ba \u0633\u06cc\u0644\u0627\u0628 \u06a9\u06cc \u0648\u0627\u0631\u0646\u0646\u06af\u06d4 \u067e\u0627\u0646\u06cc \u062a\u06cc\u0632\u06cc \u0633\u06d2 \u0628\u0691\u06be \u0631\u06c1\u0627 \u06c1\u06d2\u06d4 \u0627\u0628\u06be\u06cc \u0627\u0648\u0646\u0686\u06cc \u062c\u06af\u06c1 \u062c\u0627\u0646\u06d2 \u06a9\u06cc \u062a\u06cc\u0627\u0631\u06cc \u06a9\u0631\u06cc\u06ba\u06d4 \u0628\u0686\u0648\u06ba \u0627\u0648\u0631 \u0645\u0648\u06cc\u0634\u06cc\u0648\u06ba \u06a9\u0648 \u062f\u0631\u06cc\u0627 \u0633\u06d2 \u062f\u0648\u0631 \u0631\u06a9\u06be\u06cc\u06ba\u06d4",
+            "review_status": "machine draft, needs native review"
+          },
+          {
+            "lang": "ps",
+            "text": "\u067e\u0647 Swat \u0633\u06cc\u0646\u062f \u06a9\u06d0 \u062f \u0633\u06d0\u0644\u0627\u0628 \u062e\u0628\u0631\u062f\u0627\u0631\u06cc. \u0627\u0648\u0628\u0647 \u067e\u0647 \u0686\u067c\u06a9\u06cd \u0633\u0631\u0647 \u0632\u06cc\u0627\u062a\u06d0\u0696\u064a. \u0647\u0645\u062f\u0627 \u0627\u0648\u0633 \u0644\u0648\u0693 \u0681\u0627\u06cc \u062a\u0647 \u062f \u062a\u0644\u0644\u0648 \u062a\u06cc\u0627\u0631\u06cc \u0648\u0646\u06cc\u0633\u0626. \u0645\u0627\u0634\u0648\u0645\u0627\u0646 \u0627\u0648 \u0685\u0627\u0631\u0648\u064a \u0644\u0647 \u0633\u06cc\u0646\u062f \u0685\u062e\u0647 \u0644\u0631\u06d0 \u0648\u0633\u0627\u062a\u0626.",
+            "review_status": "machine draft, needs native review"
+          },
+          {
+            "lang": "en",
+            "text": "Flood warning for the Swat. Water is rising fast. Get ready to move to high ground now. Keep children and livestock away from the river.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2022-08-26 18:15",
+        "level": "WATCH",
+        "mode": "B_mesh_only",
+        "channels": [
+          "sms"
+        ],
+        "reasons": [
+          "evidence below WARNING for 6 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ur",
+            "text": "\u062f\u0631\u06cc\u0627\u0626\u06d2 Swat \u0645\u06cc\u06ba \u0633\u06cc\u0644\u0627\u0628 \u06a9\u0627 \u062e\u062f\u0634\u06c1 \u06c1\u06d2\u06d4 \u0627\u06af\u0644\u06d2 \u0627\u06cc\u06a9 \u0633\u06d2 \u062a\u06cc\u0646 \u062f\u0646 \u0645\u06cc\u06ba \u067e\u0627\u0646\u06cc \u0628\u0691\u06be \u0633\u06a9\u062a\u0627 \u06c1\u06d2\u06d4 \u06c1\u0648\u0634\u06cc\u0627\u0631 \u0631\u06c1\u06cc\u06ba \u0627\u0648\u0631 \u062f\u0631\u06cc\u0627 \u06a9\u06d2 \u06a9\u0646\u0627\u0631\u06d2 \u0633\u06d2 \u062f\u0648\u0631 \u0631\u06c1\u06cc\u06ba\u06d4",
+            "review_status": "machine draft, needs native review"
+          },
+          {
+            "lang": "ps",
+            "text": "\u067e\u0647 Swat \u0633\u06cc\u0646\u062f \u06a9\u06d0 \u062f \u0633\u06d0\u0644\u0627\u0628 \u0627\u0645\u06a9\u0627\u0646 \u0634\u062a\u0647. \u067e\u0647 \u0631\u0627\u062a\u0644\u0648\u0646\u06a9\u0648 \u06cc\u0648 \u062a\u0631 \u062f\u0631\u06d0\u06cc\u0648 \u0648\u0631\u0681\u0648 \u06a9\u06d0 \u0627\u0648\u0628\u0647 \u0632\u06cc\u0627\u062a\u06d0\u062f\u0627\u06cc \u0634\u064a. \u0647\u0648\u069a\u06cc\u0627\u0631 \u0627\u0648\u0633\u0626 \u0627\u0648 \u062f \u0633\u06cc\u0646\u062f \u0644\u0647 \u063a\u0627\u0693\u06d0 \u0644\u0631\u06d0 \u0627\u0648\u0633\u0626.",
+            "review_status": "machine draft, needs native review"
+          },
+          {
+            "lang": "en",
+            "text": "Flood watch for the Swat. Water may rise in the next 1 to 3 days. Stay alert and keep away from the riverbank.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2022-08-26 19:45",
+        "level": "NORMAL",
+        "mode": "B_mesh_only",
+        "channels": [],
+        "reasons": [
+          "evidence below WATCH for 6 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ur",
+            "text": "\u062f\u0631\u06cc\u0627\u0626\u06d2 Swat \u0645\u06cc\u06ba \u0633\u06cc\u0644\u0627\u0628 \u06a9\u0627 \u062e\u0637\u0631\u06c1 \u0679\u0644 \u06af\u06cc\u0627 \u06c1\u06d2\u06d4 \u062f\u0631\u06cc\u0627 \u06a9\u06d2 \u0642\u0631\u06cc\u0628 \u0627\u062d\u062a\u06cc\u0627\u0637 \u06a9\u0631\u06cc\u06ba\u06d4",
+            "review_status": "machine draft, needs native review"
+          },
+          {
+            "lang": "ps",
+            "text": "\u067e\u0647 Swat \u0633\u06cc\u0646\u062f \u06a9\u06d0 \u062f \u0633\u06d0\u0644\u0627\u0628 \u062e\u0637\u0631 \u062a\u06d0\u0631 \u0634\u0648. \u062f \u0633\u06cc\u0646\u062f \u0633\u0631\u0647 \u0646\u0696\u062f\u06d0 \u0627\u062d\u062a\u06cc\u0627\u0637 \u0648\u06a9\u0693\u0626.",
+            "review_status": "machine draft, needs native review"
+          },
+          {
+            "lang": "en",
+            "text": "The flood danger on the Swat has passed. Stay careful near the river.",
+            "review_status": "final draft"
+          }
+        ]
+      }
+    ],
+    "watch_issued_at": "2022-08-26 10:15",
+    "watch_lead_min": 150,
+    "warning_issued_at": "2022-08-26 10:30",
+    "warning_lead_min": 135,
+    "evacuate_issued_at": "2022-08-26 11:00",
+    "evacuate_lead_min": 105,
+    "rule_lead_min": 120.0,
+    "design_storm_grid_mm": [
+      30,
+      45,
+      60,
+      75,
+      90,
+      120,
+      150
+    ]
+  },
+  "B_melamchi_2021_type": {
+    "SYNTHETIC": true,
+    "template": "Melamchi debris flood, 15 June 2021 (landslide-dam breach, little rain)",
+    "basin": "melamchi_bazaar",
+    "river": "Melamchi",
+    "danger_stage_m": 2.5190753172971676,
+    "danger_onset_at_village": "2021-06-15 10:15",
+    "u_washed_away_at": "2021-06-15 09:15",
+    "first_level_time": {
+      "WATCH": "2021-06-14 10:15",
+      "WARNING": "2021-06-14 10:15",
+      "EVACUATE": "2021-06-15 10:00"
+    },
+    "rate_of_rise_rule_first_alert": "2021-06-15 10:15",
+    "u_burst_packets": [
+      "2021-06-14 10:15",
+      "2021-06-14 10:30",
+      "2021-06-15 09:15"
+    ],
+    "design_storm": null,
+    "travel_min": 60,
+    "cloud_down_at": "2021-06-15 06:00",
+    "mesh_down_at": "2021-06-15 10:45",
+    "transitions": [
+      {
+        "time": "2021-06-14 10:15",
+        "level": "WARNING",
+        "mode": "A_cloud_and_mesh",
+        "channels": [
+          "sms",
+          "loudspeaker"
+        ],
+        "reasons": [
+          "upstream node rapid-rise burst packet"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Melamchi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940\u0915\u094b \u091a\u0947\u0924\u093e\u0935\u0928\u0940\u0964 \u092a\u093e\u0928\u0940 \u091b\u093f\u091f\u094b \u092c\u0922\u094d\u0926\u0948\u091b\u0964 \u0905\u0939\u093f\u0932\u094d\u092f\u0948 \u0905\u0917\u094d\u0932\u094b \u0920\u093e\u0909\u0901\u092e\u093e \u091c\u093e\u0928 \u0924\u092f\u093e\u0930 \u0939\u0941\u0928\u0941\u0939\u094b\u0938\u094d\u0964 \u0915\u0947\u091f\u093e\u0915\u0947\u091f\u0940 \u0930 \u0917\u093e\u0908\u0935\u0938\u094d\u0924\u0941\u0932\u093e\u0908 \u0928\u0926\u0940\u092c\u093e\u091f \u091f\u093e\u0922\u093e \u0930\u093e\u0916\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "Flood warning for the Melamchi. Water is rising fast. Get ready to move to high ground now. Keep children and livestock away from the river.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2021-06-14 15:45",
+        "level": "WATCH",
+        "mode": "A_cloud_and_mesh",
+        "channels": [
+          "sms"
+        ],
+        "reasons": [
+          "evidence below WARNING for 6 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Melamchi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940\u0915\u094b \u0938\u092e\u094d\u092d\u093e\u0935\u0928\u093e \u091b\u0964 \u0906\u0909\u0901\u0926\u094b \u0967 \u0926\u0947\u0916\u093f \u0969 \u0926\u093f\u0928\u092e\u093e \u092a\u093e\u0928\u0940 \u092c\u0922\u094d\u0928 \u0938\u0915\u094d\u091b\u0964 \u0938\u0924\u0930\u094d\u0915 \u0930\u0939\u0928\u0941\u0939\u094b\u0938\u094d \u0930 \u0928\u0926\u0940 \u0915\u093f\u0928\u093e\u0930\u092c\u093e\u091f \u091f\u093e\u0922\u093e \u092c\u0938\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "Flood watch for the Melamchi. Water may rise in the next 1 to 3 days. Stay alert and keep away from the riverbank.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2021-06-14 17:15",
+        "level": "NORMAL",
+        "mode": "A_cloud_and_mesh",
+        "channels": [],
+        "reasons": [
+          "evidence below WATCH for 6 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Melamchi \u0928\u0926\u0940\u0915\u094b \u092c\u093e\u0922\u0940\u0915\u094b \u0916\u0924\u0930\u093e \u091f\u0930\u0947\u0915\u094b \u091b\u0964 \u0928\u0926\u0940 \u0928\u091c\u093f\u0915 \u0938\u093e\u0935\u0927\u093e\u0928\u0940 \u0905\u092a\u0928\u093e\u0909\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "The flood danger on the Melamchi has passed. Stay careful near the river.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2021-06-15 09:15",
+        "level": "WARNING",
+        "mode": "B_mesh_only",
+        "channels": [
+          "sms",
+          "loudspeaker"
+        ],
+        "reasons": [
+          "upstream node rapid-rise burst packet"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Melamchi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940\u0915\u094b \u091a\u0947\u0924\u093e\u0935\u0928\u0940\u0964 \u092a\u093e\u0928\u0940 \u091b\u093f\u091f\u094b \u092c\u0922\u094d\u0926\u0948\u091b\u0964 \u0905\u0939\u093f\u0932\u094d\u092f\u0948 \u0905\u0917\u094d\u0932\u094b \u0920\u093e\u0909\u0901\u092e\u093e \u091c\u093e\u0928 \u0924\u092f\u093e\u0930 \u0939\u0941\u0928\u0941\u0939\u094b\u0938\u094d\u0964 \u0915\u0947\u091f\u093e\u0915\u0947\u091f\u0940 \u0930 \u0917\u093e\u0908\u0935\u0938\u094d\u0924\u0941\u0932\u093e\u0908 \u0928\u0926\u0940\u092c\u093e\u091f \u091f\u093e\u0922\u093e \u0930\u093e\u0916\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "Flood warning for the Melamchi. Water is rising fast. Get ready to move to high ground now. Keep children and livestock away from the river.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2021-06-15 10:00",
+        "level": "EVACUATE",
+        "mode": "B_mesh_only",
+        "channels": [
+          "siren",
+          "loudspeaker",
+          "sms"
+        ],
+        "reasons": [
+          "upstream node rapid-rise burst packet",
+          "node silent while upstream stage rising"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "\u0924\u0941\u0930\u0941\u0928\u094d\u0924\u0948 \u092d\u093e\u0917\u094d\u0928\u0941\u0939\u094b\u0938\u094d! Melamchi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940 \u0906\u0909\u0901\u0926\u0948\u091b\u0964 \u0905\u0939\u093f\u0932\u094d\u092f\u0948 \u0905\u0917\u094d\u0932\u094b \u0920\u093e\u0909\u0901\u092e\u093e \u091c\u093e\u0928\u0941\u0939\u094b\u0938\u094d\u0964 \u0928\u0926\u0940 \u0935\u093e \u092a\u0941\u0932 \u0928\u0924\u0930\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "EVACUATE NOW. Flood coming on the Melamchi. Go to high ground immediately. Do not cross the river or bridges.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2021-06-15 14:45",
+        "level": "WARNING",
+        "mode": "C_local_only",
+        "channels": [
+          "siren_short"
+        ],
+        "reasons": [
+          "evidence below EVACUATE for 12 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Melamchi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940\u0915\u094b \u091a\u0947\u0924\u093e\u0935\u0928\u0940\u0964 \u092a\u093e\u0928\u0940 \u091b\u093f\u091f\u094b \u092c\u0922\u094d\u0926\u0948\u091b\u0964 \u0905\u0939\u093f\u0932\u094d\u092f\u0948 \u0905\u0917\u094d\u0932\u094b \u0920\u093e\u0909\u0901\u092e\u093e \u091c\u093e\u0928 \u0924\u092f\u093e\u0930 \u0939\u0941\u0928\u0941\u0939\u094b\u0938\u094d\u0964 \u0915\u0947\u091f\u093e\u0915\u0947\u091f\u0940 \u0930 \u0917\u093e\u0908\u0935\u0938\u094d\u0924\u0941\u0932\u093e\u0908 \u0928\u0926\u0940\u092c\u093e\u091f \u091f\u093e\u0922\u093e \u0930\u093e\u0916\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "Flood warning for the Melamchi. Water is rising fast. Get ready to move to high ground now. Keep children and livestock away from the river.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2021-06-15 16:15",
+        "level": "WATCH",
+        "mode": "C_local_only",
+        "channels": [],
+        "reasons": [
+          "evidence below WARNING for 6 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Melamchi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940\u0915\u094b \u0938\u092e\u094d\u092d\u093e\u0935\u0928\u093e \u091b\u0964 \u0906\u0909\u0901\u0926\u094b \u0967 \u0926\u0947\u0916\u093f \u0969 \u0926\u093f\u0928\u092e\u093e \u092a\u093e\u0928\u0940 \u092c\u0922\u094d\u0928 \u0938\u0915\u094d\u091b\u0964 \u0938\u0924\u0930\u094d\u0915 \u0930\u0939\u0928\u0941\u0939\u094b\u0938\u094d \u0930 \u0928\u0926\u0940 \u0915\u093f\u0928\u093e\u0930\u092c\u093e\u091f \u091f\u093e\u0922\u093e \u092c\u0938\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "Flood watch for the Melamchi. Water may rise in the next 1 to 3 days. Stay alert and keep away from the riverbank.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2021-06-15 17:45",
+        "level": "NORMAL",
+        "mode": "C_local_only",
+        "channels": [],
+        "reasons": [
+          "evidence below WATCH for 6 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Melamchi \u0928\u0926\u0940\u0915\u094b \u092c\u093e\u0922\u0940\u0915\u094b \u0916\u0924\u0930\u093e \u091f\u0930\u0947\u0915\u094b \u091b\u0964 \u0928\u0926\u0940 \u0928\u091c\u093f\u0915 \u0938\u093e\u0935\u0927\u093e\u0928\u0940 \u0905\u092a\u0928\u093e\u0909\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "The flood danger on the Melamchi has passed. Stay careful near the river.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2021-06-15 19:00",
+        "level": "WARNING",
+        "mode": "C_local_only",
+        "channels": [
+          "siren_short"
+        ],
+        "reasons": [
+          "edge surge score 0.71"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Melamchi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940\u0915\u094b \u091a\u0947\u0924\u093e\u0935\u0928\u0940\u0964 \u092a\u093e\u0928\u0940 \u091b\u093f\u091f\u094b \u092c\u0922\u094d\u0926\u0948\u091b\u0964 \u0905\u0939\u093f\u0932\u094d\u092f\u0948 \u0905\u0917\u094d\u0932\u094b \u0920\u093e\u0909\u0901\u092e\u093e \u091c\u093e\u0928 \u0924\u092f\u093e\u0930 \u0939\u0941\u0928\u0941\u0939\u094b\u0938\u094d\u0964 \u0915\u0947\u091f\u093e\u0915\u0947\u091f\u0940 \u0930 \u0917\u093e\u0908\u0935\u0938\u094d\u0924\u0941\u0932\u093e\u0908 \u0928\u0926\u0940\u092c\u093e\u091f \u091f\u093e\u0922\u093e \u0930\u093e\u0916\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "Flood warning for the Melamchi. Water is rising fast. Get ready to move to high ground now. Keep children and livestock away from the river.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2021-06-15 20:15",
+        "level": "EVACUATE",
+        "mode": "C_local_only",
+        "channels": [
+          "siren"
+        ],
+        "reasons": [
+          "edge surge score 0.90"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "\u0924\u0941\u0930\u0941\u0928\u094d\u0924\u0948 \u092d\u093e\u0917\u094d\u0928\u0941\u0939\u094b\u0938\u094d! Melamchi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940 \u0906\u0909\u0901\u0926\u0948\u091b\u0964 \u0905\u0939\u093f\u0932\u094d\u092f\u0948 \u0905\u0917\u094d\u0932\u094b \u0920\u093e\u0909\u0901\u092e\u093e \u091c\u093e\u0928\u0941\u0939\u094b\u0938\u094d\u0964 \u0928\u0926\u0940 \u0935\u093e \u092a\u0941\u0932 \u0928\u0924\u0930\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "EVACUATE NOW. Flood coming on the Melamchi. Go to high ground immediately. Do not cross the river or bridges.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2021-06-15 23:15",
+        "level": "WARNING",
+        "mode": "C_local_only",
+        "channels": [
+          "siren_short"
+        ],
+        "reasons": [
+          "evidence below EVACUATE for 12 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Melamchi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940\u0915\u094b \u091a\u0947\u0924\u093e\u0935\u0928\u0940\u0964 \u092a\u093e\u0928\u0940 \u091b\u093f\u091f\u094b \u092c\u0922\u094d\u0926\u0948\u091b\u0964 \u0905\u0939\u093f\u0932\u094d\u092f\u0948 \u0905\u0917\u094d\u0932\u094b \u0920\u093e\u0909\u0901\u092e\u093e \u091c\u093e\u0928 \u0924\u092f\u093e\u0930 \u0939\u0941\u0928\u0941\u0939\u094b\u0938\u094d\u0964 \u0915\u0947\u091f\u093e\u0915\u0947\u091f\u0940 \u0930 \u0917\u093e\u0908\u0935\u0938\u094d\u0924\u0941\u0932\u093e\u0908 \u0928\u0926\u0940\u092c\u093e\u091f \u091f\u093e\u0922\u093e \u0930\u093e\u0916\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "Flood warning for the Melamchi. Water is rising fast. Get ready to move to high ground now. Keep children and livestock away from the river.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2021-06-16 00:45",
+        "level": "WATCH",
+        "mode": "C_local_only",
+        "channels": [],
+        "reasons": [
+          "evidence below WARNING for 6 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Melamchi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940\u0915\u094b \u0938\u092e\u094d\u092d\u093e\u0935\u0928\u093e \u091b\u0964 \u0906\u0909\u0901\u0926\u094b \u0967 \u0926\u0947\u0916\u093f \u0969 \u0926\u093f\u0928\u092e\u093e \u092a\u093e\u0928\u0940 \u092c\u0922\u094d\u0928 \u0938\u0915\u094d\u091b\u0964 \u0938\u0924\u0930\u094d\u0915 \u0930\u0939\u0928\u0941\u0939\u094b\u0938\u094d \u0930 \u0928\u0926\u0940 \u0915\u093f\u0928\u093e\u0930\u092c\u093e\u091f \u091f\u093e\u0922\u093e \u092c\u0938\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "Flood watch for the Melamchi. Water may rise in the next 1 to 3 days. Stay alert and keep away from the riverbank.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2021-06-16 02:15",
+        "level": "NORMAL",
+        "mode": "C_local_only",
+        "channels": [],
+        "reasons": [
+          "evidence below WATCH for 6 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Melamchi \u0928\u0926\u0940\u0915\u094b \u092c\u093e\u0922\u0940\u0915\u094b \u0916\u0924\u0930\u093e \u091f\u0930\u0947\u0915\u094b \u091b\u0964 \u0928\u0926\u0940 \u0928\u091c\u093f\u0915 \u0938\u093e\u0935\u0927\u093e\u0928\u0940 \u0905\u092a\u0928\u093e\u0909\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "The flood danger on the Melamchi has passed. Stay careful near the river.",
+            "review_status": "final draft"
+          }
+        ]
+      }
+    ],
+    "watch_issued_at": "2021-06-15 09:15",
+    "watch_lead_min": 60,
+    "warning_issued_at": "2021-06-15 09:15",
+    "warning_lead_min": 60,
+    "evacuate_issued_at": "2021-06-15 10:00",
+    "evacuate_lead_min": 15,
+    "rule_lead_min": 0.0
+  },
+  "C_rasuwa_2026_type": {
+    "SYNTHETIC": true,
+    "template": "Rasuwa flash flood, 26 Aug 2026 (sudden surge from across the border, no matching rain); surge time and 45 min travel time are design choices (estimate, to verify)",
+    "basin": "rasuwa_bhotekoshi",
+    "river": "Bhote Koshi",
+    "danger_stage_m": 2.5190753172971676,
+    "danger_onset_at_village": "2026-08-26 04:00",
+    "u_washed_away_at": "2026-08-26 03:15",
+    "first_level_time": {
+      "WATCH": "2026-08-26 03:15",
+      "WARNING": "2026-08-26 03:15",
+      "EVACUATE": "2026-08-26 04:00"
+    },
+    "rate_of_rise_rule_first_alert": "2026-08-26 04:00",
+    "u_burst_packets": [
+      "2026-08-26 03:15"
+    ],
+    "design_storm": null,
+    "travel_min": 45,
+    "cloud_down_at": null,
+    "mesh_down_at": "2026-08-26 04:30",
+    "transitions": [
+      {
+        "time": "2026-08-26 03:15",
+        "level": "WARNING",
+        "mode": "A_cloud_and_mesh",
+        "channels": [
+          "sms",
+          "loudspeaker"
+        ],
+        "reasons": [
+          "upstream node rapid-rise burst packet"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Bhote Koshi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940\u0915\u094b \u091a\u0947\u0924\u093e\u0935\u0928\u0940\u0964 \u092a\u093e\u0928\u0940 \u091b\u093f\u091f\u094b \u092c\u0922\u094d\u0926\u0948\u091b\u0964 \u0905\u0939\u093f\u0932\u094d\u092f\u0948 \u0905\u0917\u094d\u0932\u094b \u0920\u093e\u0909\u0901\u092e\u093e \u091c\u093e\u0928 \u0924\u092f\u093e\u0930 \u0939\u0941\u0928\u0941\u0939\u094b\u0938\u094d\u0964 \u0915\u0947\u091f\u093e\u0915\u0947\u091f\u0940 \u0930 \u0917\u093e\u0908\u0935\u0938\u094d\u0924\u0941\u0932\u093e\u0908 \u0928\u0926\u0940\u092c\u093e\u091f \u091f\u093e\u0922\u093e \u0930\u093e\u0916\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "Flood warning for the Bhote Koshi. Water is rising fast. Get ready to move to high ground now. Keep children and livestock away from the river.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2026-08-26 04:00",
+        "level": "EVACUATE",
+        "mode": "A_cloud_and_mesh",
+        "channels": [
+          "siren",
+          "loudspeaker",
+          "sms"
+        ],
+        "reasons": [
+          "upstream node rapid-rise burst packet",
+          "node silent while upstream stage rising"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "\u0924\u0941\u0930\u0941\u0928\u094d\u0924\u0948 \u092d\u093e\u0917\u094d\u0928\u0941\u0939\u094b\u0938\u094d! Bhote Koshi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940 \u0906\u0909\u0901\u0926\u0948\u091b\u0964 \u0905\u0939\u093f\u0932\u094d\u092f\u0948 \u0905\u0917\u094d\u0932\u094b \u0920\u093e\u0909\u0901\u092e\u093e \u091c\u093e\u0928\u0941\u0939\u094b\u0938\u094d\u0964 \u0928\u0926\u0940 \u0935\u093e \u092a\u0941\u0932 \u0928\u0924\u0930\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "EVACUATE NOW. Flood coming on the Bhote Koshi. Go to high ground immediately. Do not cross the river or bridges.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2026-08-26 07:30",
+        "level": "WARNING",
+        "mode": "C_local_only",
+        "channels": [
+          "siren_short"
+        ],
+        "reasons": [
+          "evidence below EVACUATE for 12 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Bhote Koshi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940\u0915\u094b \u091a\u0947\u0924\u093e\u0935\u0928\u0940\u0964 \u092a\u093e\u0928\u0940 \u091b\u093f\u091f\u094b \u092c\u0922\u094d\u0926\u0948\u091b\u0964 \u0905\u0939\u093f\u0932\u094d\u092f\u0948 \u0905\u0917\u094d\u0932\u094b \u0920\u093e\u0909\u0901\u092e\u093e \u091c\u093e\u0928 \u0924\u092f\u093e\u0930 \u0939\u0941\u0928\u0941\u0939\u094b\u0938\u094d\u0964 \u0915\u0947\u091f\u093e\u0915\u0947\u091f\u0940 \u0930 \u0917\u093e\u0908\u0935\u0938\u094d\u0924\u0941\u0932\u093e\u0908 \u0928\u0926\u0940\u092c\u093e\u091f \u091f\u093e\u0922\u093e \u0930\u093e\u0916\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "Flood warning for the Bhote Koshi. Water is rising fast. Get ready to move to high ground now. Keep children and livestock away from the river.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2026-08-26 09:00",
+        "level": "WATCH",
+        "mode": "C_local_only",
+        "channels": [],
+        "reasons": [
+          "evidence below WARNING for 6 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Bhote Koshi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940\u0915\u094b \u0938\u092e\u094d\u092d\u093e\u0935\u0928\u093e \u091b\u0964 \u0906\u0909\u0901\u0926\u094b \u0967 \u0926\u0947\u0916\u093f \u0969 \u0926\u093f\u0928\u092e\u093e \u092a\u093e\u0928\u0940 \u092c\u0922\u094d\u0928 \u0938\u0915\u094d\u091b\u0964 \u0938\u0924\u0930\u094d\u0915 \u0930\u0939\u0928\u0941\u0939\u094b\u0938\u094d \u0930 \u0928\u0926\u0940 \u0915\u093f\u0928\u093e\u0930\u092c\u093e\u091f \u091f\u093e\u0922\u093e \u092c\u0938\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "Flood watch for the Bhote Koshi. Water may rise in the next 1 to 3 days. Stay alert and keep away from the riverbank.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2026-08-26 10:30",
+        "level": "NORMAL",
+        "mode": "C_local_only",
+        "channels": [],
+        "reasons": [
+          "evidence below WATCH for 6 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Bhote Koshi \u0928\u0926\u0940\u0915\u094b \u092c\u093e\u0922\u0940\u0915\u094b \u0916\u0924\u0930\u093e \u091f\u0930\u0947\u0915\u094b \u091b\u0964 \u0928\u0926\u0940 \u0928\u091c\u093f\u0915 \u0938\u093e\u0935\u0927\u093e\u0928\u0940 \u0905\u092a\u0928\u093e\u0909\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "The flood danger on the Bhote Koshi has passed. Stay careful near the river.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2026-08-26 11:45",
+        "level": "EVACUATE",
+        "mode": "C_local_only",
+        "channels": [
+          "siren"
+        ],
+        "reasons": [
+          "edge surge score 0.90"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "\u0924\u0941\u0930\u0941\u0928\u094d\u0924\u0948 \u092d\u093e\u0917\u094d\u0928\u0941\u0939\u094b\u0938\u094d! Bhote Koshi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940 \u0906\u0909\u0901\u0926\u0948\u091b\u0964 \u0905\u0939\u093f\u0932\u094d\u092f\u0948 \u0905\u0917\u094d\u0932\u094b \u0920\u093e\u0909\u0901\u092e\u093e \u091c\u093e\u0928\u0941\u0939\u094b\u0938\u094d\u0964 \u0928\u0926\u0940 \u0935\u093e \u092a\u0941\u0932 \u0928\u0924\u0930\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "EVACUATE NOW. Flood coming on the Bhote Koshi. Go to high ground immediately. Do not cross the river or bridges.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2026-08-26 15:45",
+        "level": "WARNING",
+        "mode": "C_local_only",
+        "channels": [
+          "siren_short"
+        ],
+        "reasons": [
+          "evidence below EVACUATE for 12 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Bhote Koshi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940\u0915\u094b \u091a\u0947\u0924\u093e\u0935\u0928\u0940\u0964 \u092a\u093e\u0928\u0940 \u091b\u093f\u091f\u094b \u092c\u0922\u094d\u0926\u0948\u091b\u0964 \u0905\u0939\u093f\u0932\u094d\u092f\u0948 \u0905\u0917\u094d\u0932\u094b \u0920\u093e\u0909\u0901\u092e\u093e \u091c\u093e\u0928 \u0924\u092f\u093e\u0930 \u0939\u0941\u0928\u0941\u0939\u094b\u0938\u094d\u0964 \u0915\u0947\u091f\u093e\u0915\u0947\u091f\u0940 \u0930 \u0917\u093e\u0908\u0935\u0938\u094d\u0924\u0941\u0932\u093e\u0908 \u0928\u0926\u0940\u092c\u093e\u091f \u091f\u093e\u0922\u093e \u0930\u093e\u0916\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "Flood warning for the Bhote Koshi. Water is rising fast. Get ready to move to high ground now. Keep children and livestock away from the river.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2026-08-26 17:15",
+        "level": "WATCH",
+        "mode": "C_local_only",
+        "channels": [],
+        "reasons": [
+          "evidence below WARNING for 6 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Bhote Koshi \u0928\u0926\u0940\u092e\u093e \u092c\u093e\u0922\u0940\u0915\u094b \u0938\u092e\u094d\u092d\u093e\u0935\u0928\u093e \u091b\u0964 \u0906\u0909\u0901\u0926\u094b \u0967 \u0926\u0947\u0916\u093f \u0969 \u0926\u093f\u0928\u092e\u093e \u092a\u093e\u0928\u0940 \u092c\u0922\u094d\u0928 \u0938\u0915\u094d\u091b\u0964 \u0938\u0924\u0930\u094d\u0915 \u0930\u0939\u0928\u0941\u0939\u094b\u0938\u094d \u0930 \u0928\u0926\u0940 \u0915\u093f\u0928\u093e\u0930\u092c\u093e\u091f \u091f\u093e\u0922\u093e \u092c\u0938\u094d\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "Flood watch for the Bhote Koshi. Water may rise in the next 1 to 3 days. Stay alert and keep away from the riverbank.",
+            "review_status": "final draft"
+          }
+        ]
+      },
+      {
+        "time": "2026-08-26 18:45",
+        "level": "NORMAL",
+        "mode": "C_local_only",
+        "channels": [],
+        "reasons": [
+          "evidence below WATCH for 6 ticks"
+        ],
+        "messages": [
+          {
+            "lang": "ne",
+            "text": "Bhote Koshi \u0928\u0926\u0940\u0915\u094b \u092c\u093e\u0922\u0940\u0915\u094b \u0916\u0924\u0930\u093e \u091f\u0930\u0947\u0915\u094b \u091b\u0964 \u0928\u0926\u0940 \u0928\u091c\u093f\u0915 \u0938\u093e\u0935\u0927\u093e\u0928\u0940 \u0905\u092a\u0928\u093e\u0909\u0928\u0941\u0939\u094b\u0938\u094d\u0964",
+            "review_status": "draft, pending native review (Salina)"
+          },
+          {
+            "lang": "en",
+            "text": "The flood danger on the Bhote Koshi has passed. Stay careful near the river.",
+            "review_status": "final draft"
+          }
+        ]
+      }
+    ],
+    "watch_issued_at": "2026-08-26 03:15",
+    "watch_lead_min": 45,
+    "warning_issued_at": "2026-08-26 03:15",
+    "warning_lead_min": 45,
+    "evacuate_issued_at": "2026-08-26 04:00",
+    "evacuate_lead_min": 0,
+    "rule_lead_min": 0.0
+  }
+}

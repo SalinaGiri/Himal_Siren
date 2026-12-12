@@ -1,0 +1,174 @@
+{
+  "SYNTHETIC": "All edge results come from simulated sensor data driven by real ERA5 rainfall. No real sensor data were used.",
+  "setup": {
+    "basins": [
+      "swat_chakdara",
+      "melamchi_bazaar",
+      "bagmati_khokana",
+      "trishuli_betrawati",
+      "chitral_chitral"
+    ],
+    "season": [
+      "06-01",
+      "09-30"
+    ],
+    "sample_minutes": 15,
+    "window_h": 8.0,
+    "label": "danger within the next 120 min",
+    "danger_level_m3s_per_km2": 1.0739808144350158,
+    "danger_percentile_train": 99.7,
+    "p_glof_per_season": 0.35,
+    "p_node_has_survival_limit": 0.5,
+    "episodes": {
+      "train": 90,
+      "val": 25,
+      "test": 25
+    },
+    "cost_ratio": 10,
+    "detection_window_h": 6.0
+  },
+  "model": {
+    "channels": [
+      "dev",
+      "diff",
+      "miss"
+    ],
+    "architecture": "1D CNN: Conv(8,k5) > Conv(8,k5,stride 2) > GlobalMaxPool > Dense(8) > Dense(1), as Conv2D over (time x 1)",
+    "params": 1697,
+    "tflite_int8_bytes": 6992,
+    "tflite_int8_kb": 6.828125,
+    "ram": {
+      "activation_bytes_upper_bound": 1976,
+      "note": "sum of all non-constant tensors (no buffer reuse), an upper bound on the TFLM tensor arena; TFLM typically needs a few KB of interpreter overhead on top"
+    },
+    "esp32_sram_kb": 520,
+    "esp32_sram_source": "ESP32 datasheet (see report/sources.md)"
+  },
+  "thresholds_chosen_on_validation": {
+    "float": 0.5,
+    "int8": 0.5,
+    "rate_of_rise_m_per_h": 0.44
+  },
+  "variant_selection_on_validation": {
+    "variants": [
+      {
+        "variant": "v1_dev_miss_f8",
+        "val_cost_int8": 268,
+        "val_int8": {
+          "events": 36,
+          "hits": 15,
+          "pod": 0.4166666666666667,
+          "false_alarms": 58,
+          "false_alarms_per_node_month": 0.5704918032786889,
+          "median_lead_min": 60.0
+        },
+        "int8_threshold": 0.5,
+        "tflite_bytes": 5304
+      },
+      {
+        "variant": "v2_dev_diff_miss_f16",
+        "val_cost_int8": 247,
+        "val_int8": {
+          "events": 36,
+          "hits": 20,
+          "pod": 0.5555555555555556,
+          "false_alarms": 87,
+          "false_alarms_per_node_month": 0.8557377049180334,
+          "median_lead_min": 97.5
+        },
+        "int8_threshold": 0.5,
+        "tflite_bytes": 6992
+      }
+    ],
+    "chosen": "v2_dev_diff_miss_f16",
+    "rule": "lowest validation cost (C x misses + false alarms), int8 model"
+  },
+  "validation": {
+    "float": {
+      "events": 36,
+      "hits": 21,
+      "pod": 0.5833333333333334,
+      "false_alarms": 84,
+      "false_alarms_per_node_month": 0.8262295081967218,
+      "median_lead_min": 90.0
+    },
+    "int8": {
+      "events": 36,
+      "hits": 20,
+      "pod": 0.5555555555555556,
+      "false_alarms": 87,
+      "false_alarms_per_node_month": 0.8557377049180334,
+      "median_lead_min": 97.5
+    },
+    "rate_of_rise_rule": {
+      "events": 36,
+      "hits": 13,
+      "pod": 0.3611111111111111,
+      "false_alarms": 39,
+      "false_alarms_per_node_month": 0.3836065573770494,
+      "median_lead_min": 45.0
+    }
+  },
+  "test": {
+    "float": {
+      "events": 60,
+      "hits": 19,
+      "pod": 0.31666666666666665,
+      "false_alarms": 104,
+      "false_alarms_per_node_month": 1.0229508196721318,
+      "median_lead_min": 60.0
+    },
+    "int8": {
+      "events": 60,
+      "hits": 19,
+      "pod": 0.31666666666666665,
+      "false_alarms": 103,
+      "false_alarms_per_node_month": 1.0131147540983614,
+      "median_lead_min": 60.0
+    },
+    "rate_of_rise_rule": {
+      "events": 60,
+      "hits": 18,
+      "pod": 0.3,
+      "false_alarms": 41,
+      "false_alarms_per_node_month": 0.4032786885245904,
+      "median_lead_min": 37.5
+    },
+    "burst_mode_packets": {
+      "events": 60,
+      "hits": 13,
+      "pod": 0.21666666666666667,
+      "false_alarms": 8,
+      "false_alarms_per_node_month": 0.07868852459016398,
+      "median_lead_min": 30.0
+    }
+  },
+  "burst_mode": {
+    "rule": "node pings every 1 min between 15-min reports and transmits at once if stage rose >= 0.3 m above its last report; fixed a priori, not tuned",
+    "validation": {
+      "events": 36,
+      "hits": 9,
+      "pod": 0.25,
+      "false_alarms": 13,
+      "false_alarms_per_node_month": 0.12786885245901647,
+      "median_lead_min": 30.0
+    },
+    "approximation": "true stage linearly interpolated between 15-min simulator steps"
+  },
+  "float_vs_int8": {
+    "auc_float": 0.767241391171307,
+    "auc_int8": 0.7662205288300138,
+    "max_abs_prob_diff": 0.05544936656951904,
+    "mean_abs_prob_diff": 0.002609697636216879,
+    "decision_agreement_at_float_thr": 0.9995289684408856
+  },
+  "silence_is_a_signal": {
+    "rule": "silent >= 45 min after >= 0.1 m rise in the prior hour",
+    "washed_away_nodes": 13,
+    "caught_within_2h": 12,
+    "catch_rate": 0.9230769230769231,
+    "caught_before_danger_onset": 3,
+    "false_escalations": 45,
+    "false_escalations_per_node_month": 0.4426229508196724
+  }
+}
