@@ -1,0 +1,71 @@
+{
+  "n_rows": 114158,
+  "features": [
+    "q_lag1",
+    "q_lag2",
+    "q_lag3",
+    "q_lag5",
+    "q_lag7",
+    "q_lag14",
+    "q_log_lag1",
+    "q_rise_1d",
+    "q_rise_3d_ratio",
+    "q_mean_7d",
+    "q_max_30d",
+    "rain_sum_1d",
+    "rain_sum_3d",
+    "rain_sum_7d",
+    "rain_sum_14d",
+    "rain_sum_30d",
+    "rain_max_1h_t",
+    "rain_max_1h_3d",
+    "snowfall_sum_3d",
+    "sm_0_7_lag1",
+    "sm_7_28_lag1",
+    "snowfall_sum_30d_lag1",
+    "t_mean_lag1",
+    "degree_days_7d",
+    "degree_days_30d",
+    "doy_sin",
+    "doy_cos",
+    "lat",
+    "lon",
+    "log_scale",
+    "q2_over_scale"
+  ],
+  "features_using_day_t": [
+    "rain_sum_1d",
+    "rain_sum_3d",
+    "rain_sum_7d",
+    "rain_sum_14d",
+    "rain_sum_30d",
+    "rain_max_1h_t",
+    "rain_max_1h_3d",
+    "snowfall_sum_3d"
+  ],
+  "splits": {
+    "train": 72314,
+    "val": 20086,
+    "test": 21758
+  },
+  "purged_rows": 66,
+  "events_per_split": {
+    "test": 81,
+    "train": 133,
+    "val": 44
+  },
+  "periods": {
+    "train": [
+      "1997-01-01",
+      "2014-12-31"
+    ],
+    "val": [
+      "2015-01-01",
+      "2019-12-31"
+    ],
+    "test": [
+      "2020-01-01",
+      "2025-05-31"
+    ]
+  }
+}

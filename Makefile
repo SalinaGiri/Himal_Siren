@@ -25,6 +25,7 @@ data:
 # so `make all` can never silently skip a step.
 features:
 	$(PY) -m himal_siren.features.build
+	$(PY) -m himal_siren.data.rasuwa_case > /dev/null
 
 train:
 	$(PY) -m himal_siren.models.train
@@ -36,7 +37,8 @@ edge:
 	$(PY) -m himal_siren.edge.train_edge
 
 demo:
-	@echo "demo: not implemented yet (Prompt 5)"; exit 1
+	$(PY) -m himal_siren.report.diagrams
+	$(PY) -m himal_siren.demo.build
 
 report:
 	@echo "report: not implemented yet (Prompt 6)"; exit 1

@@ -1,0 +1,108 @@
+{
+  "note": "Discharge is GloFAS v4 seamless_v4 (operational, forecast-driven), not reanalysis. Rain is ERA5. Reported facts carry their own sources.",
+  "events": [
+    {
+      "id": "rasuwa_2025_glof",
+      "date": "2025-07-08",
+      "what_happened": "Outburst of a previously unnoticed supraglacial lake in Tibet, about 36 km upstream of Rasuwagadhi at about 5,150 m. At least 9 people died and 19 were unaccounted for (Nepal Police, reported 11 July 2025); the Friendship Bridge to Tibet was swept away.",
+      "time_of_day": "morning (Nepal Police via Kathmandu Post); exact time not stated",
+      "sources": [
+        "https://kathmandupost.com/province-no-3/2025/07/11/supraglacial-lake-outburst-in-tibet-caused-bhotekoshi-flooding"
+      ],
+      "window": [
+        "2025-06-15",
+        "2025-07-31"
+      ],
+      "basins": {
+        "rasuwa_bhotekoshi": {
+          "glofas_cell": {
+            "lat": 28.325,
+            "lon": 85.375,
+            "search_window_mean_q_m3s": 67.27
+          },
+          "seamless_q_on_day_m3s": 76.45,
+          "seamless_max_q_day_minus1_to_plus2_m3s": 80.85,
+          "seamless_median_q_prior_month_m3s": 51.83,
+          "ratio_peak_to_prior_median": 1.5599073895427358,
+          "q2_reanalysis_training_m3s": 93.25956598800201,
+          "exceeds_q2": false,
+          "rain_3day_to_event_mm": 16.3,
+          "rain_3day_pctile_vs_training_daily_3day": 77.27411013081837,
+          "max_hourly_rain_day_before_and_of_mm": 1.7,
+          "max_hourly_rain_pctile_vs_training": 92.91146942500761
+        },
+        "trishuli_betrawati": {
+          "glofas_cell": {
+            "lat": 27.975,
+            "lon": 85.125,
+            "search_window_mean_q_m3s": 399.46
+          },
+          "seamless_q_on_day_m3s": 451.9,
+          "seamless_max_q_day_minus1_to_plus2_m3s": 510.68,
+          "seamless_median_q_prior_month_m3s": 354.745,
+          "ratio_peak_to_prior_median": 1.4395692680657937,
+          "q2_reanalysis_training_m3s": 608.9389089871615,
+          "exceeds_q2": false,
+          "rain_3day_to_event_mm": 85.4,
+          "rain_3day_pctile_vs_training_daily_3day": 98.17462731974445,
+          "max_hourly_rain_day_before_and_of_mm": 3.6,
+          "max_hourly_rain_pctile_vs_training": 98.5092789777913
+        }
+      }
+    },
+    {
+      "id": "rasuwa_2026_flash_flood",
+      "date": "2026-08-26",
+      "what_happened": "Flash flood and debris flow down the Bhote Koshi into the Trishuli. Preliminary reports point to an ice-rock avalanche near the Nepal-China border; ICIMOD and partners were still investigating (WMO, 27 August 2026). The Trishuli reportedly rose by as much as nine metres within 30 minutes at Galchhi (WMO). As of 22 September 2026, government authorities reported 1,451 deaths and 5,705 people missing (UNICEF Nepal Humanitarian Situation Report No. 5, citing NDRRMA Situation Report #21).",
+      "time_of_day": "not stated in the sources we could read",
+      "deaths": 1451,
+      "missing": 5705,
+      "casualties_as_of": "2026-09-22",
+      "sources": [
+        "https://www.unicef.org/media/184566/file/Nepal-Humanitarian-Situation-Report-No.5,-22-September-2026.pdf",
+        "https://wmo.int/media/news/flood-tragedy-nepal-highlights-cross-border-and-cascading-risks",
+        "https://nepal.un.org/sites/default/files/2026-09/Nepal_Rasuwa_Flood_Flash_Update_3_28_August_2026.pdf"
+      ],
+      "window": [
+        "2026-08-05",
+        "2026-09-10"
+      ],
+      "basins": {
+        "rasuwa_bhotekoshi": {
+          "glofas_cell": {
+            "lat": 28.325,
+            "lon": 85.375,
+            "search_window_mean_q_m3s": 67.27
+          },
+          "seamless_q_on_day_m3s": 122.03,
+          "seamless_max_q_day_minus1_to_plus2_m3s": 124.6,
+          "seamless_median_q_prior_month_m3s": 127.525,
+          "ratio_peak_to_prior_median": 0.9770633209174671,
+          "q2_reanalysis_training_m3s": 93.25956598800201,
+          "exceeds_q2": true,
+          "rain_3day_to_event_mm": 12.4,
+          "rain_3day_pctile_vs_training_daily_3day": 69.56191055673867,
+          "max_hourly_rain_day_before_and_of_mm": 0.7,
+          "max_hourly_rain_pctile_vs_training": 66.27623973227867
+        },
+        "trishuli_betrawati": {
+          "glofas_cell": {
+            "lat": 27.975,
+            "lon": 85.125,
+            "search_window_mean_q_m3s": 399.46
+          },
+          "seamless_q_on_day_m3s": 571.8,
+          "seamless_max_q_day_minus1_to_plus2_m3s": 586.49,
+          "seamless_median_q_prior_month_m3s": 614.885,
+          "ratio_peak_to_prior_median": 0.9538206331265197,
+          "q2_reanalysis_training_m3s": 608.9389089871615,
+          "exceeds_q2": false,
+          "rain_3day_to_event_mm": 30.700000000000003,
+          "rain_3day_pctile_vs_training_daily_3day": 84.63644660784911,
+          "max_hourly_rain_day_before_and_of_mm": 1.8,
+          "max_hourly_rain_pctile_vs_training": 88.75874657742622
+        }
+      }
+    }
+  ]
+}

@@ -74,8 +74,9 @@ def basin_features(q: pd.Series, met: pd.DataFrame, scale: float) -> pd.DataFram
     prev = m.shift(1)  # everything below uses t-1 or earlier
     f["sm_0_7_lag1"] = prev["soil_moisture_0_to_7cm_mean"].reindex(idx)
     f["sm_7_28_lag1"] = prev["soil_moisture_7_to_28cm_mean"].reindex(idx)
-    f["snow_depth_lag1"] = prev["snow_depth_mean"].reindex(idx)
-    f["snow_depth_change_3d"] = (prev["snow_depth_mean"] - prev["snow_depth_mean"].shift(3)).reindex(idx)
+    # snow depth: Open-Meteo's `era5` model returns null snow_depth everywhere, so we use a 30-day
+    # snowfall accumulation (to t-1) as a snowpack proxy instead
+    f["snowfall_sum_30d_lag1"] = prev["snowfall_sum"].rolling(30).sum().reindex(idx)
     f["t_mean_lag1"] = prev["temperature_2m_mean"].reindex(idx)
     dd = prev["temperature_2m_mean"].clip(lower=0)
     f["degree_days_7d"] = dd.rolling(7).sum().reindex(idx)

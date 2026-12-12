@@ -163,3 +163,15 @@ def test_cache_is_idempotent(tmp_path, monkeypatch):
     second = http.fetch_cached("t", "https://example.invalid", {"a": 1}, "daily")
     assert len(calls) == 1
     pd.testing.assert_frame_equal(first, second)
+
+
+def test_no_feature_is_entirely_missing():
+    p = C.PROCESSED / "features.parquet"
+    if not p.exists():
+        pytest.skip("run make features")
+    from himal_siren.features.build import feature_columns
+
+    df = pd.read_parquet(p)
+    for c in feature_columns(df):
+        assert df[c].notna().any(), f"{c} is all NaN"
+        assert df[c].dtype.kind in "fiub", f"{c} has dtype {df[c].dtype}"
