@@ -243,3 +243,35 @@ alarm episodes on validation).
   0.34, climatology 0.59). Suggested future work: pre-register a cost that includes false-alert
   days, agreed with the community, and use climatology as the seasonal prior (WATCH) with the
   model choosing the days (WARNING).
+
+## Final QA (Prompt 6)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Fresh clone + `make all` + `make test` | PENDING (see below) | fresh clone in the scratchpad, sharing only the cached raw API responses and the venv |
+| Every number in report, devpost, README traces to results/*.json | PASS | `make report` runs report/check_numbers.py: 0 unexplained numbers (results/number_check.json). Whitelist: design constants, section numbers, "18650" battery format |
+| No em dashes anywhere | PASS | grep over all tracked text files: none (the test that checks messages now uses a — escape) |
+| Every external fact has a source in report/sources.md | PASS with caveats | items we could not open are marked "URL to verify" (ICIMOD, UNDP GLOF-II, Nature, ESP32 datasheet); prices and power figures are "estimate, to verify" |
+| Everything synthetic is labelled synthetic | PASS | edge sections, tables, figures, demo tab, video scenes and the design storm in scenario A all say SYNTHETIC |
+| DRAFT marking | PASS | report title, devpost title, README title, demo header badge, video corner mark |
+| Nepali messages render (PDF, demo, video) | PASS | Noto Sans Devanagari embedded in the PDF; demo and video frames checked by eye |
+
+## The 3 weakest points a judge could attack, and how the report answers them
+
+1. **"Your cloud model is scored against a model (GloFAS), and GloFAS misses the very floods you
+   care about."** The report says this in the Summary, Section 2 (reality-gap table: about 26x and
+   60x underestimates) and Section 10. It repositions the cloud layer as days-ahead context for
+   large floods and makes the edge layer the answer for fast floods. Validation against DHM gauges
+   is the first roadmap item. Remaining exposure: 2 basins mismatch published mean flows and 5 are
+   unverified (Section 6).
+2. **"The edge results are all simulated and the firmware has never run on hardware."** Labelled
+   SYNTHETIC everywhere; the simulator is driven by real ERA5 rain; detectors are compared with a
+   simple rate-of-rise baseline; the burst threshold was fixed a priori, not tuned; the pilot plan
+   starts in shadow mode, measuring false alarms on real data before sirens go live. Remaining
+   exposure: no power measurements and no compiled firmware.
+3. **"A day-of-year climatology beats your ML model on your own event metric."** Reported in the
+   Summary, Section 8.2 and the README table, with alert burden (15.7% vs 4.6% of days),
+   probabilistic skill (BSS, PR-AUC) and a validation-only investigation showing that
+   episode-based scoring rewards blanket seasonal alerts; no change was made to the test results.
+   Remaining exposure: a judge may still prefer the simpler method; the report's answer is "use
+   both: climatology for the season, the model for the days".
