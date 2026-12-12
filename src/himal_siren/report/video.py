@@ -249,6 +249,7 @@ def serve_root():
             pass
 
     handler = functools.partial(Quiet, directory=str(C.ROOT))
+    http.server.ThreadingHTTPServer.allow_reuse_address = True
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler)
     th = threading.Thread(target=srv.serve_forever, daemon=True)
     th.start()
@@ -264,7 +265,7 @@ def record(sc: list[dict], out_path, slides: str = "video_slides.html") -> None:
     srv = serve_root()
     ff = imageio_ffmpeg.get_ffmpeg_exe()
     proc = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg",
-                             "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-preset", "medium",
+                             "-i", "-", "-vf", "scale=out_range=tv,format=yuv420p", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-preset", "medium",
                              "-r", str(FPS), "-movflags", "+faststart", str(out_path)], stdin=subprocess.PIPE)
     try:
         with sync_playwright() as p:
@@ -283,6 +284,7 @@ def record(sc: list[dict], out_path, slides: str = "video_slides.html") -> None:
         proc.stdin.close()
         proc.wait()
         srv.shutdown()
+        srv.server_close()
 
 
 def main() -> None:
@@ -296,7 +298,10 @@ def main() -> None:
 if __name__ == "__main__":
     import sys
 
-    if "--scripts-only" in sys.argv:
+    if "--slot-only" in sys.argv:
+        build_html_and_scripts(False)
+        record(build_html_and_scripts(True), C.REPORT / "video_with_news_slot.mp4", "video_slides_with_news_slot.html")
+    elif "--scripts-only" in sys.argv:
         build_html_and_scripts(False)
         build_html_and_scripts(True)
     else:

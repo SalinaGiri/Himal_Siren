@@ -83,7 +83,10 @@ function chart(svg, opts) {
   svg.innerHTML = s;
 }
 
-function renderMsgs(el, msgs) {
+function renderMsgs(el, msgs, key) {
+  // only rebuild when the alert changes, so the fade-in does not restart on every slider step
+  if (key !== undefined && el.dataset.key === String(key)) return;
+  if (key !== undefined) el.dataset.key = String(key);
   el.innerHTML = (msgs || []).map(m => `<div class="msg ${RTL.has(m.lang) ? "rtl" : ""}"><div class="lang">${LANG_NAMES[m.lang] || m.lang}</div>${m.text}${m.review_status && m.review_status !== "final draft" ? `<div class="review">${m.review_status}</div>` : ""}</div>`).join("");
 }
 
@@ -109,7 +112,7 @@ function setupReplay() {
     const lvl = r.days[i].level;
     const el = document.getElementById("replayLevel"); el.className = "level " + lvl; el.textContent = lvl;
     let last = null; r.transitions.forEach(t => { if (t.i <= i) last = t; });
-    renderMsgs(document.getElementById("replayMsgs"), last ? last.messages : []);
+    renderMsgs(document.getElementById("replayMsgs"), last ? last.messages : [], sel.value + ":" + (last ? last.i : -1));
     chart(document.getElementById("replayChart"), {
       x: r.days.map(d => d.date.slice(5)), ylabel: "discharge m3/s (GloFAS)",
       series: [{ y: r.days.map((d, j) => j <= i ? d.q_obs : null), color: "#111", width: 2, label: "observed (GloFAS)" },
@@ -140,7 +143,7 @@ function setupEdge() {
     const el = document.getElementById("edgeLevel"); el.className = "level " + s.level; el.textContent = s.level;
     document.getElementById("edgeMode").textContent = "mode " + s.mode.replace(/_/g, " ");
     let last = null; r.transitions.forEach(t => { if (t.i <= i) last = t; });
-    renderMsgs(document.getElementById("edgeMsgs"), last ? last.messages : []);
+    renderMsgs(document.getElementById("edgeMsgs"), last ? last.messages : [], sel.value + ":" + (last ? last.i : -1));
     chart(document.getElementById("edgeChart"), {
       x: r.series.map(d => d.t.slice(5)), ylabel: "river stage m (SYNTHETIC)",
       series: [{ y: r.series.map((d, j) => j <= i ? d.stage_d : null), color: "#111", width: 2, label: "village stage" },
