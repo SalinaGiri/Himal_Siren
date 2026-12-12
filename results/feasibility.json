@@ -1,0 +1,80 @@
+{
+  "status": "estimate, to verify",
+  "node_usd": 120,
+  "node_without_siren_usd": 100,
+  "gateway_usd": 215,
+  "pilot": {
+    "valleys": 1,
+    "river_nodes": 10,
+    "gateways": 2,
+    "monsoons": 1
+  },
+  "pilot_hardware_usd": 1630,
+  "node_mah_per_day": 33.7,
+  "battery_days_without_sun": 142.0,
+  "items": {
+    "river_node": [
+      {
+        "item": "ESP32 LoRa board (TTGO LoRa32 class)",
+        "usd": 20
+      },
+      {
+        "item": "Waterproof ultrasonic level sensor (radar for wide rivers costs more)",
+        "usd": 10
+      },
+      {
+        "item": "Solar panel 10 W",
+        "usd": 15
+      },
+      {
+        "item": "Two 18650 cells, holder, solar charge controller",
+        "usd": 15
+      },
+      {
+        "item": "IP65 enclosure, antenna, cabling",
+        "usd": 15
+      },
+      {
+        "item": "Mounting pole or bridge bracket, fixings",
+        "usd": 25
+      },
+      {
+        "item": "12 V siren and relay (village nodes only)",
+        "usd": 20
+      }
+    ],
+    "village_gateway": [
+      {
+        "item": "ESP32 LoRa board",
+        "usd": 20
+      },
+      {
+        "item": "GSM/LTE modem with SIM",
+        "usd": 35
+      },
+      {
+        "item": "Amplifier for the mosque or temple loudspeaker",
+        "usd": 40
+      },
+      {
+        "item": "Solar panel 30 W and 12 V battery",
+        "usd": 80
+      },
+      {
+        "item": "Enclosure, mast, antenna",
+        "usd": 40
+      }
+    ]
+  },
+  "power_inputs": {
+    "sleep_current_ma": 1.0,
+    "wake_per_reading_s": 3,
+    "wake_current_ma": 100,
+    "lora_tx_s": 0.3,
+    "lora_tx_current_ma": 120,
+    "burst_ping_s": 0.05,
+    "burst_ping_current_ma": 40,
+    "battery_mah": 6000,
+    "usable_fraction": 0.8
+  }
+}

@@ -1,5 +1,5 @@
 # Himal Siren (DRAFT)
-**Offline-first flash flood and glacial lake outburst warnings for mountain villages in Nepal and northern Pakistan.**
+**Tagline:** Himal Siren: offline-first flash flood and glacial lake outburst warnings for the mountain villages that national systems don't reach.
 
 ## Inspiration
 
@@ -52,3 +52,7 @@ A hardware pilot in one valley with an upstream and a village node; validation a
 ## Respect
 
 The 26 August 2026 Rasuwa flood took 1,451 lives and left 5,705 people missing as of 22 September 2026 (UNICEF Nepal Humanitarian Situation Report No. 5, citing NDRRMA). We refer to it to understand the problem, not to claim our system would have changed that day.
+
+## Built With
+
+python, lightgbm, tensorflow-lite, esp32, lora, fastapi, open-meteo, github-pages, sentinel-2, playwright

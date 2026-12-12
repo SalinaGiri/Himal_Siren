@@ -42,6 +42,7 @@ demo:
 	$(PY) -m himal_siren.demo.build
 
 report:
+	$(PY) -m himal_siren.report.feasibility > /dev/null
 	$(PY) -m himal_siren.report.render
 	$(PY) -m himal_siren.report.check_numbers
 

@@ -112,6 +112,36 @@ then picked by rule from the data (see `data/basins.yaml`).
   summaries suggest ICIMOD's view of the origin may differ from the WMO preliminary account; we
   therefore describe the trigger only as "preliminary" and "under investigation".
 
+## Related work and the 2026 warning chain
+
+- Mongabay, Abhaya Raj Joshi, "During Nepal floods, decentralized, community-based warning saved lives",
+  3 September 2026 (read directly):
+  https://news.mongabay.com/2026/09/during-nepal-floods-decentralized-community-based-warning-saved-lives/
+  Facts used: the Bhotekoshi/Trishuli flood started near Gyirong in China; in areas nearest the border
+  "everything happened in just seven minutes"; DHM learned about the flood from a call by a local
+  official; official SMS alerts went out only in Nepali and, per a University of Geneva researcher,
+  lacked exact locations, severity and actionable instructions; in some downstream areas the SMS was
+  not timely; DHM's legal mandate covers forecasting and warning, not ordering evacuation (DHM
+  official Binod Parajuli); a head teacher in Nuwakot evacuated about 900 students after phone calls
+  shortly before the flood arrived. (The article's casualty figures, as of 3 September, are older than
+  and differ from the UNICEF figures we use.)
+- WMO, "Reducing flood casualties in Nepal" (last updated 17 March 2025, read directly):
+  https://wmo.int/site/science-action/water-resource-monitoring-and-management/reducing-flood-casualties-nepal
+  Facts used: DHM introduced Flood Forecasting and Early Warning Services in 2016 as a community-based
+  system, now extended through SMS, social media, radio, television and email; the South Asian Flash
+  Flood Guidance System extended the scope to flash floods in 2018.
+- UNDP Pakistan, GLOF-II project page (HTTP 403, could not be read; URL to verify):
+  https://www.undp.org/pakistan/projects/scaling-glacial-lake-outburst-flood-glof-risk-reduction-northern-pakistan
+  Used only for: a UNDP and Ministry of Climate Change project installing early warning systems
+  (weather stations, water level gauges, warning posts) in valleys of Gilgit-Baltistan and Khyber
+  Pakhtunkhwa (from search summaries, to verify).
+- "Global prediction of extreme floods in ungauged watersheds", Nature, 2024 (title from search results)
+  (page behind a login redirect, not read; details to verify): https://www.nature.com/articles/s41586-024-07145-1
+  Used only for: AI river forecasting for ungauged basins at global scale (Google Flood Hub).
+- ICIMOD community-based flood early warning (HTTP 403, could not be read; URL to verify):
+  https://icimod.org/success-stories/chapter-1/a-sustainable-model-of-community-based-flood-early-warning
+  Used only for: the existence of community-based flood early warning systems in Nepal built with DHM.
+
 ## Satellite imagery (Sentinel-2)
 
 - Earth Search STAC API (Element 84), https://earth-search.aws.element84.com/v1, collection sentinel-2-l2a, public COGs on AWS (no account).

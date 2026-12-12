@@ -21,7 +21,7 @@ RESULT_FILES = {
     "metrics": "metrics.json", "thr": "threshold_selection.json", "bt": "backtest.json", "edge": "edge_metrics.json",
     "scen": "edge_scenarios_summary.json", "ke": "known_events.json", "gap": "glofas_vs_reported.json",
     "flash": "flash_index_case_study.json", "cells": "cell_verification.json", "dq": "data_quality.json",
-    "train": "train_info.json", "feat": "features_meta.json", "levels": "flood_levels.json", "rasuwa": "rasuwa_case.json",
+    "train": "train_info.json", "feat": "features_meta.json", "levels": "flood_levels.json", "rasuwa": "rasuwa_case.json", "feas": "feasibility.json", "sat": "sentinel_scenes.json",
 }
 
 
@@ -63,7 +63,7 @@ CSS = """
 @font-face { font-family: "Noto Sans Devanagari"; src: url("fonts/NotoSansDevanagari-Regular.ttf") format("truetype"); }
 .ne { font-family: "Noto Sans Devanagari", sans-serif; }
 @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
-body { font-family: "Georgia", "Times New Roman", "Noto Sans Devanagari", serif; font-size: 10.2pt; line-height: 1.38; color: #1d2733; }
+body { font-family: "Georgia", "Times New Roman", "Noto Sans Devanagari", serif; font-size: 9.6pt; line-height: 1.32; color: #1d2733; }
 h1 { font-family: Helvetica, Arial, sans-serif; font-size: 20pt; margin: 0 0 4pt; color: #0f2236; }
 h2 { font-family: Helvetica, Arial, sans-serif; font-size: 13pt; margin: 14pt 0 4pt; color: #1f4e79; border-bottom: 1px solid #d9e0e7; padding-bottom: 2pt; }
 h3 { font-family: Helvetica, Arial, sans-serif; font-size: 11pt; margin: 10pt 0 3pt; }
@@ -71,7 +71,7 @@ p, li { text-align: justify; }
 table { border-collapse: collapse; width: 100%; font-size: 8.4pt; margin: 6pt 0; font-family: Helvetica, Arial, sans-serif; }
 th, td { border: 1px solid #c9d3dd; padding: 2.5pt 4pt; text-align: left; }
 th { background: #eef2f6; }
-img { max-width: 100%; display: block; margin: 6pt auto; }
+img { max-width: 78%; display: block; margin: 4pt auto; }
 .fig { font-size: 8.6pt; color: #5d6b7a; text-align: center; margin-bottom: 8pt; }
 .draft { color: #c0392b; font-weight: bold; }
 blockquote { border-left: 3px solid #c0392b; margin: 6pt 0; padding: 2pt 8pt; color: #333; background: #fbf3f2; }

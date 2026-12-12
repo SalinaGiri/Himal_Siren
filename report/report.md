@@ -12,15 +12,25 @@ On 26 August 2026 a flash flood and debris flow came down the Bhote Koshi from n
 
 We open with this event because it is the clearest picture of the problem we are trying to help with, not because a hackathon project could have prevented it. We cannot know what any system would have changed on that day, and we make no such claim.
 
-![What daily GloFAS and ERA5 rainfall saw](../figures/rasuwa_what_was_seen.png)
+<img src="../figures/rasuwa_what_was_seen.png" alt="What daily GloFAS and ERA5 rainfall saw" style="width:66%">
 
 <p class="fig">Figure 1. Daily GloFAS discharge (operational seamless_v4 series, which is forecast-driven, because the reanalysis ends in May 2025) and ERA5 rainfall around the 2025 and 2026 Rasuwa floods (red lines). Neither shows the floods.</p>
 
-![Before and after](../figures/rasuwa_before_after.png)
+<img src="../figures/rasuwa_before_after.png" alt="Before and after" style="width:70%">
 
 <p class="fig">Figure 2. The Bhote Koshi valley from Rasuwagadhi to Syaphrubesi, 30 November 2025 and 30 November 2026 (Sentinel-2, same season and time of day, same contrast stretch). After the flood the bright active channel is much wider along the whole reach, consistent with fresh sediment and scoured banks (our visual reading, not a measurement). The white patch on the right of the 2026 image is seasonal snow. Contains modified Copernicus Sentinel data 2025/2026. Scene IDs in report/sources.md.</p>
 
 What the global data saw: at our Rasuwa Bhote Koshi cell, daily GloFAS discharge on 26 August 2026 was 122 m3/s, 0.98 times the median of the previous month: no signal. ERA5 rainfall in the three days up to the flood was 12.4 mm, around the 70th percentile of the training years: no rainfall trigger either. The 2025 outburst looks the same (1.56 times the prior median). A surge that starts as ice, rock or a lake failing above the border, with no unusual rain, is invisible to daily models by construction. The only thing that can see it in time is something in or next to the river, upstream, that keeps working when the network does not. That is the edge layer of Himal Siren.
+
+## Inspiration
+
+I come from Sindhupalchok, where people I closely know have been caught in floods and lost their lives in a matter of seconds. As a computer science student studying thousands of miles away, I felt I could only do so much and raise so much awareness. So I decided to take the solution into my own hands.
+
+When this hackathon asked for solutions to real problems, one of the biggest problems to strike my country couldn't help but cross my mind: 26 August 2026, when a flash flood tore down the Bhote Koshi in Rasuwa, not far from home. In a single day, colorful, lovely villages turned into a dreadful grey disaster, left with nothing but mud and the souls of the people who lived there.
+
+In a flood like this, a second is worth more than a million. So I decided to build Himal Siren, a system that gives mountain villages the warning they never got, even when the network goes down.
+
+If only someone could have told them. So I decided to be the one who could.
 
 ## 2. Problem understanding
 
@@ -38,7 +48,7 @@ What the global data saw: at our Rasuwa Bhote Koshi cell, daily GloFAS discharge
 
 **The reality gap.** We checked what GloFAS v4, the global flood model behind many national systems, shows for two well documented floods.
 
-![GloFAS vs reported](../figures/glofas_vs_reported.png)
+<img src="../figures/glofas_vs_reported.png" alt="GloFAS vs reported" style="width:66%">
 
 <p class="fig">Figure 3. GloFAS daily discharge vs reported peak flows. Reported values are sourced in report/sources.md.</p>
 
@@ -53,13 +63,22 @@ Neither flood even crossed GloFAS's own 2-year level at our cells. This is not a
 
 1. **Two layers that fail independently.** The cloud layer gives days of notice for large floods; the edge layer gives minutes of notice for surges. An alert engine combines them and degrades gracefully: cloud + mesh (mode A), mesh only (mode B), each node alone with its own siren (mode C).
 2. **Silence is a signal.** A river sensor that stops reporting while the water was rising is treated as evidence of a dangerous surge, not as missing data. In the SYNTHETIC test set this rule flagged 12 of 13 washed-away nodes within 2 hours.
-3. **Burst mode, a last packet before destruction.** Between its 15-minute reports, the node pings the river every minute and transmits at once if the water rose 0.3 m. This was added after our first simulation showed an upstream node being destroyed before it could report anything (Section 7.3).
+3. **Burst mode, a last packet before destruction.** Between its 15-minute reports, the node pings the river every minute and transmits at once if the water rose 0.3 m. This was added after our first simulation showed an upstream node being destroyed before it could report anything (Section 8.5).
 4. **Honest evaluation by design.** No leakage (features for day t use data up to t-1, except observed rainfall on day t, documented), thresholds fit only on training years and tuned only on validation years, three baselines everywhere, held-out basins, bootstrap confidence intervals, and a published list of the floods the system misses.
 5. **Built for the places it serves.** Messages in Nepali, Urdu, Pashto and English, rendered from templates by the alert level; solar-powered sensor nodes under 64 KB of model memory; a static demo that runs from a phone without a server.
 
-## 4. System architecture
+## 4. Related work and the gap
 
-![Architecture](../figures/architecture.png)
+- **National services.** Nepal's Department of Hydrology and Meteorology (DHM) has run flood forecasting and early warning services since 2016, reaching people by SMS, social media, radio, television and email, and added flash flood guidance in 2018 (WMO). In Pakistan, a UNDP and Ministry of Climate Change project has installed early warning systems in glacial valleys of Gilgit-Baltistan and Khyber Pakhtunkhwa (UNDP, to verify).
+- **Community-based systems.** ICIMOD and DHM have built community-based flood early warning systems in which upstream caretakers and simple sensors warn villages downstream by phone and siren (ICIMOD, to verify).
+- **Global models.** GloFAS and AI river models (such as the global ungauged-basin model behind Google Flood Hub, Nature 2024) give days of notice on rivers, at daily resolution.
+- **What 26 August 2026 showed.** Reporting after the Rasuwa flood (Mongabay, 3 September 2026) found that the flood started near Gyirong in China; that DHM learned of it from a phone call by a local official; that official SMS alerts went out only in Nepali and lacked locations, severity and instructions; that DHM has no legal authority to order evacuations; and that informal phone calls saved lives, including about 900 students evacuated from a school in Nuwakot. Near the border, "everything happened in just seven minutes".
+
+**The gap Himal Siren addresses.** Daily models cannot see minute-scale surges; national SMS depends on a forecaster learning about the flood and on networks that may be down; community systems depend on people being awake and reachable. Himal Siren adds an automatic upstream sensor that keeps working offline, a last-packet burst mode, silence-as-signal, messages that say what to do in the languages people speak, and a cloud layer that sets the context days ahead. It is meant to feed the existing chain (DHM, local disaster committees, community volunteers), not to replace it. For villages within minutes of the border no system can give much warning; the gain is for the communities further down the valley.
+
+## 5. System architecture
+
+<img src="../figures/architecture.png" alt="Architecture" style="width:86%">
 
 <p class="fig">Figure 4. Himal Siren architecture. Red dashed paths keep working when the network fails.</p>
 
@@ -77,11 +96,22 @@ Neither flood even crossed GloFAS's own 2-year level at our cells. This is not a
 | WARNING (चेतावनी) | <span class="ne">चेतावनी! खोलामा बाढी आउने खतरा छ। कागजात, औषधि र जरुरी सामान तयार राख्नुहोस्। बालबालिका, वृद्ध र अपाङ्गता भएका व्यक्तिलाई सुरक्षित ठाउँमा सार्न सुरु गर्नुहोस्।</span> | Warning! There is a danger of flooding in the river. Keep documents, medicines and essential items ready. Start moving children, older people and people with disabilities to a safe place. |
 | EVACUATE (तुरुन्त सुरक्षित स्थानमा जानुहोस्) | <span class="ne">खतरा! बाढी आउँदैछ। अहिले नै अग्लो ठाउँमा जानुहोस्। सामान छोड्नुहोस्, ज्यान बचाउनुहोस्। खोला र पुल नजिक नजानुहोस्।</span> | Danger! A flood is coming. Go to high ground right now. Leave your belongings, save your life. Do not go near the river or bridges. |
 
-![Degraded modes](../figures/degraded_modes.png)
+**Design decisions and alternatives considered.**
+
+| Decision | Alternatives considered | Why we chose it |
+|---|---|---|
+| LightGBM on engineered features | LSTM over raw sequences | 114,158 rows and 133 training floods: small data, fast, explainable with SHAP, easy to audit for leakage |
+| One model for all basins, scaled by training mean flow | one model per basin | more floods to learn from; allows the leave-one-basin-out test |
+| Threshold chosen by a cost ratio on validation years | fixed probability of 0.5 | a missed flood costs far more than a false alarm; the ratio is explicit and can be changed by the authority |
+| Tiny 1D CNN, int8, on the node | thresholds only; send raw data to the cloud | works with no network; we also keep the simple rate-of-rise rule as a baseline and as a fallback |
+| LoRa mesh | GSM only; satellite | GSM fails in storms; LoRa needs no operator and reaches several km per hop; satellite is costly per node |
+| Cloud can raise at most WARNING | let the cloud evacuate | a 1 to 3 day forecast is not precise enough to move people; evacuation needs river evidence and the authority's decision |
+
+<img src="../figures/degraded_modes.png" alt="Degraded modes" style="width:60%">
 
 <p class="fig">Figure 5. Alert levels and degraded modes.</p>
 
-## 5. Data
+## 6. Data
 
 | Basin | Country | River at station | GloFAS cell verification |
 |---|---|---|---|
@@ -103,7 +133,7 @@ Neither flood even crossed GloFAS's own 2-year level at our cells. This is not a
 - **Quality:** no gaps longer than 3 days, no negative flows, at least 25 years per basin (results/data_quality.md).
 - **Splits:** train 1997-01-01 to 2014-12-31, validation 2015-01-01 to 2019-12-31, test 2020-01-01 to 2025-05-31, with a 3-day purge at each boundary. Flood events: discharge above the basin's 2-year level from a Gumbel fit on training years; 133 training, 44 validation and 81 test events.
 
-## 6. Cloud layer: method
+## 7. Cloud layer: method
 
 **Features** (31): discharge lags (1 to 14 days), rises and rolling statistics, all up to day t-1; rainfall sums over 1 to 30 days and the maximum hourly rain, **including day t** (the single documented exception: rainfall for day t is observed before the t+1 to t+3 forecast is issued); snowfall, soil moisture, temperature and degree-days up to t-1; season; and static basin descriptors. Leakage tests check that changing any future value never changes a past feature.
 
@@ -111,9 +141,9 @@ Neither flood even crossed GloFAS's own 2-year level at our cells. This is not a
 
 **Baselines** (same thresholding on validation): persistence (yesterday's flow above the 2-year level), day-of-year climatology (training-year frequency of exceedance), and a rainfall threshold rule (training-year percentile of 3-day rain).
 
-## 7. Results
+## 8. Results
 
-### 7.1 Discharge forecasts (test 2020-01-01 to 2025-05-31, never used for training or tuning)
+### 8.1 Discharge forecasts (test 2020-01-01 to 2025-05-31, never used for training or tuning)
 
 | Lead | Median NSE model | Median NSE persistence | Median NSE climatology | Basins where model beats persistence |
 |---|---|---|---|---|
@@ -123,7 +153,7 @@ Neither flood even crossed GloFAS's own 2-year level at our cells. This is not a
 
 The 95% bootstrap interval (resampling basin-years) for the 1-day median NSE is 0.953 to 0.974. The advantage over persistence grows with lead time. The model is weakest on the Bagmati (NSE 0.57), the flashiest of our rivers, where it still far outperforms persistence (0.06). On the Rasuwa Bhote Koshi persistence is slightly better at 1 day (0.964 vs 0.950). Very high NSE values on the largest rivers (Kabul, Swat) were audited for leakage: persistence scores almost as high there, because these daily series are very smooth.
 
-### 7.2 Flood alerts: model vs baselines
+### 8.2 Flood alerts: model vs baselines
 
 | Method | POD | FAR | CSI | False alarms per basin-season | Share of days on alert | False alert days per basin-year | Median lead (days) |
 |---|---|---|---|---|---|---|---|
@@ -139,13 +169,13 @@ The 95% bootstrap interval (resampling basin-years) for the 1-day median NSE is 
 
 **Unseen rivers.** Trained without a basin and tested on it, the model keeps a similar POD (0.65) but beats persistence on discharge in only 7 of 11 basins (median NSE 0.934). It still uses the held-out river's own training-period mean flow for scaling, so this is "a new river with some history", not a truly ungauged one.
 
-**Uncertainty.** Conformal 80% intervals cover 78.5% of test days overall, but only 40.4% of days above the 2-year level: the intervals are too narrow exactly when it matters. This is a known limitation of a single, global calibration and is listed in Section 9.
+**Uncertainty.** Conformal 80% intervals cover 78.5% of test days overall, but only 40.4% of days above the 2-year level: the intervals are too narrow exactly when it matters. This is a known limitation of a single, global calibration and is listed in Section 10.
 
 <img src="../figures/threshold_tradeoff.png" alt="Threshold trade-off" style="width:55%">
 
 <p class="fig">Figure 6. Probability of detection vs false alarm ratio on the validation years, and the thresholds chosen for each cost ratio.</p>
 
-### 7.3 Backtests: floods it caught and floods it missed
+### 8.3 Backtests: floods it caught and floods it missed
 
 | River and peak | Peak vs 2-year level | First alert | Lead |
 |---|---|---|---|
@@ -158,11 +188,11 @@ The 95% bootstrap interval (resampling basin-years) for the 1-day median NSE is 
 
 The two showcase floods we had hoped to use (Kabul at Nowshera, August 2022; Bagmati, September 2024) were **missed**: both only just crossed the 2-year level in GloFAS, and the model's probability stayed below the threshold. The long leads on some monsoon events reflect events that last for weeks, not a week of skill. Swat 2022 and Melamchi 2021 cannot be backtested at all, because GloFAS does not show them (Section 2).
 
-![Backtest](../figures/backtest_trishuli_betrawati_2024-07-12.png)
+<img src="../figures/backtest_trishuli_betrawati_2024-07-12.png" alt="Backtest" style="width:62%">
 
 <p class="fig">Figure 7. Trishuli, July 2024 (test period). Note that the 1-day forecast follows the sharp peak a day late: daily models are slow on fast rises.</p>
 
-### 7.4 A rainfall flash flood index (qualitative case study)
+### 8.4 A rainfall flash flood index (qualitative case study)
 
 For flash floods that GloFAS misses, we built a simple index from rainfall intensity (1-hour and 24-hour, day t) and antecedent soil moisture (day t-1), with thresholds set on training-year percentiles and never tuned on any event. Results are a case study, not a skill score:
 
@@ -174,7 +204,7 @@ For flash floods that GloFAS misses, we built a simple index from rainfall inten
 
 The index reached ELEVATED before both floods, but ELEVATED happens on many days every year, so on its own it is a reason to watch, not to evacuate.
 
-### 7.5 Edge layer (all results SYNTHETIC)
+### 8.5 Edge layer (all results SYNTHETIC)
 
 **SYNTHETIC.** We have no real sensor data. We simulate river nodes driven by **real** ERA5 hourly rainfall for 5 basins, with a two-reservoir rainfall-runoff model, a rating curve, sensor noise, drift, packet loss, battery dropouts, nodes washed away, and random outburst pulses. Seasons are split by year exactly like the cloud layer. These numbers show that the pipeline works and how detectors compare; they are not field performance.
 
@@ -197,48 +227,77 @@ The int8 model matches the float model (decision agreement 0.9995, AUC 0.766 vs 
 
 In B and C the upstream node is destroyed within a single 15-minute interval. In our first version it therefore never reported a rise, the silence rule could not fire, and the village was warned only after the water arrived. Burst mode changed this: the node's last packet raises WARNING across the mesh immediately. In C, EVACUATE still comes only when the water reaches the village; giving EVACUATE on a large burst alone would add up to 45 minutes, but we have no data to set that threshold and did not tune one on this scenario.
 
-![Scenario C](../figures/edge_scenario_C_rasuwa_2026_type.png)
+<img src="../figures/edge_scenario_C_rasuwa_2026_type.png" alt="Scenario C" style="width:60%">
 
 <p class="fig">Figure 8. SYNTHETIC scenario C (Rasuwa 2026 type). Real ERA5 rain; simulated river and sensors.</p>
 
 **Fits on the ESP32.** The int8 model is 6,992 bytes, with an upper bound of 1,976 bytes for activations, against 520 KB of SRAM on the ESP32.
 
-## 8. Real-world feasibility
+## 9. Real-world feasibility
 
-**Hardware per river node** (prices are estimates, to verify): ESP32 LoRa board, ultrasonic or radar level sensor, 10 to 20 W solar panel, 18650 battery pack, enclosure and mounting, siren relay. Order of magnitude: well under 100 US dollars per node without the siren (estimate, to verify). A village gateway adds a GSM modem and a loudspeaker or siren driver.
+**Bill of materials** (all prices are estimates, to verify; no supplier quotes were checked):
 
-**Power.** The node sleeps between readings; the model runs in milliseconds once every 15 minutes, and the 1-minute burst check is a single ping without radio. Measured power on hardware is still to be done (Section 9).
+| River node | US$ |
+|---|---|
+| ESP32 LoRa board (TTGO LoRa32 class) | 20 |
+| Waterproof ultrasonic level sensor (radar for wide rivers costs more) | 10 |
+| Solar panel 10 W | 15 |
+| Two 18650 cells, holder, solar charge controller | 15 |
+| IP65 enclosure, antenna, cabling | 15 |
+| Mounting pole or bridge bracket, fixings | 25 |
+| 12 V siren and relay (village nodes only) | 20 |
+| **Total per node** (without siren: 100) | **120** |
 
-**Deployment path.**
-1. Pilot with one valley: an upstream node near a known source (for example a glacier outlet or a border crossing), a node at the village, a gateway at a school or health post.
-2. Co-design messages, siren patterns and evacuation routes with the community, local government and Nepal Red Cross or Pakistan Red Crescent volunteers; native speakers review every message (Urdu and Pashto messages are machine drafts today).
-3. Hand the cloud feed to the national agencies (Department of Hydrology and Meteorology in Nepal, NDMA and PMD in Pakistan) as an additional input, never as a replacement for official warnings.
-4. Cross-border data: upstream nodes in a neighbouring country need agreements between governments; where that is impossible, the first node goes at the border on our side, as in scenario C.
+| Village gateway | US$ |
+|---|---|
+| ESP32 LoRa board | 20 |
+| GSM/LTE modem with SIM | 35 |
+| Amplifier for the mosque or temple loudspeaker | 40 |
+| Solar panel 30 W and 12 V battery | 80 |
+| Enclosure, mast, antenna | 40 |
+| **Total per gateway** | **215** |
 
-**Maintenance and trust.** Nodes report battery and health; silence during dry weather is flagged as maintenance, not as danger. False alarms are tracked per village and season, because a system people ignore is worse than none.
+**Power budget** (estimate, to verify on hardware). With a dev-board sleep current of 1.0 mA, a 3 s wake every 15 minutes, a LoRa packet each time and a one-minute burst ping, a node uses about 33.7 mAh per day, so two 18650 cells last about 142 days without any sun; a 10 W panel recharges a day's use in minutes of good light. Monsoon cloud makes the battery, not the panel, the real buffer.
 
-**Ethics.** Data on who lives where and who received an alert stays local. The system must never delay or contradict an official evacuation order.
+**Pilot plan.** 1 valley, 10 river nodes, 2 gateways, 1 monsoon, hardware about 1,630 US dollars (estimate, to verify):
+1. Choose the valley with the municipality and DHM; place nodes from the highest safe upstream site (glacier outlet, tributary junction or the border bridge) down to the villages, so each village has at least one node 30 minutes or more upstream where geography allows.
+2. Co-design messages, siren patterns and evacuation routes with residents, the municipal disaster committee and Nepal Red Cross or Pakistan Red Crescent volunteers. Run drills before the monsoon.
+3. Run the system in "shadow mode" for the first weeks: alerts go to the committee and DHM, not to sirens, so false alarm rates can be measured on real data before sirens are switched on.
+4. Evaluate after the season: detection, false alarms per node-month, lead times, battery and uptime, and how people responded.
 
-## 9. Limitations and next steps
+**Governance.** DHM forecasts and warns but does not order evacuations (Mongabay, 3 September 2026); that power sits with district, provincial and central disaster management committees. Himal Siren therefore sends WATCH and WARNING to the committee and DHM as well as to residents, and EVACUATE follows rules the committee agrees in advance (for example: a burst packet plus silence from the upstream node). In Pakistan the equivalent partners are the provincial disaster management authorities and PMD. Upstream nodes across a border need agreements between governments; where that is not possible, the first node goes at the border on our side, as in scenario C.
 
-- **The target is a model, not the river.** Skill is measured against GloFAS reanalysis. Real gauges (DHM, WAPDA) are needed to validate, and several of our cells cannot be matched to a published mean flow.
-- **Climatology beats our classifier on CSI.** We need an event metric that counts alert burden, and a model that uses the season as a prior.
-- **Uncertainty is too narrow in floods** (coverage 40.4% above the 2-year level). Next: conformal calibration conditioned on flow level.
-- **Edge results are SYNTHETIC.** The next step is a hardware pilot and real sensor data; the firmware is written but not compiled or tested on hardware, and power draw is not measured.
-- **Daily data cannot see minute-scale floods.** Cloud lead times are whole days; the edge layer has to do the rest.
+**Maintenance and trust.** Nodes report battery and health; silence in dry weather is flagged as maintenance, not danger. A local caretaker per valley checks nodes before the monsoon. False alarms are tracked per village and season, because a system people ignore is worse than none.
 
-## 10. Reproducibility
+**Ethics.** Data on who lives where and who received an alert stays local. The system must never delay or contradict an official order.
+
+## 10. Limitations, threats to validity and mitigations
+
+| Threat | Effect | Mitigation |
+|---|---|---|
+| Target is GloFAS reanalysis, not gauges | skill is skill at forecasting a model; several cells unverified or mismatched | validate against DHM and WAPDA gauges; flagged cells listed in Section 6 |
+| Daily resolution | lead times are whole days; fast floods invisible | the edge layer covers minutes; the cloud sets context only |
+| Climatology beats our classifier on CSI | the model is not best on every metric | report alert burden; combine season prior and model |
+| Intervals too narrow in floods (coverage 40.4% above the 2-year level) | false confidence at peaks | flow-dependent conformal calibration (next step) |
+| Edge data are SYNTHETIC | real noise, debris and failures will differ | shadow-mode pilot before sirens; firmware not yet tested on hardware |
+| Translation | wrong or unclear messages | Nepali reviewed by a native speaker; Urdu and Pashto flagged until reviewed |
+| Sensor theft and vandalism | silent nodes, false silence alarms | community ownership, caretaker, mounting on bridges or public buildings, health reports separate dry-weather silence from flood silence |
+| Alert fatigue | people ignore sirens | cost ratio set with the community, shadow mode, false alarms tracked per village |
+| Debris and sediment | sensor fouled or destroyed | radar sensors for debris-prone sites; burst mode and silence rule assume nodes will be lost |
+
+## 11. Roadmap
+
+1. Before the next monsoon: hardware tests of the firmware, power measurements, and a shadow-mode pilot in one valley.
+2. Validation against real gauges with DHM; flow-dependent uncertainty; a season-aware alert rule.
+3. Native review of Urdu and Pashto messages; cell broadcast and radio as extra channels.
+4. Scale to more valleys with municipalities and national agencies.
+
+## 12. AI-use disclosure
+
+This project was built with Claude Code as a pair-programming tool for code, tests, figures and drafts of this report. All numbers come from our own code and results; the Inspiration section and the Nepali messages were written by the team.
+
+## 13. Reproducibility
 
 Everything in this report is generated by `make all` from public data: download with caching, features, models, evaluation, edge simulation, demo and this document. Every number is inserted from results/*.json by script; nothing is typed by hand. Fixed seeds throughout. Code, tests (pytest), firmware and the static demo are in the repository.
-
-## Inspiration
-
-I come from Sindhupalchok, where people I closely know have been caught in floods and lost their lives in a matter of seconds. As a computer science student studying thousands of miles away, I felt I could only do so much and raise so much awareness. So I decided to take the solution into my own hands.
-
-When this hackathon asked for solutions to real problems, one of the biggest problems to strike my country couldn't help but cross my mind: 26 August 2026, when a flash flood tore down the Bhote Koshi in Rasuwa, not far from home. In a single day, colorful, lovely villages turned into a dreadful grey disaster, left with nothing but mud and the souls of the people who lived there.
-
-In a flood like this, a second is worth more than a million. So I decided to build Himal Siren, a system that gives mountain villages the warning they never got, even when the network goes down.
-
-If only someone could have told them. So I decided to be the one who could.
 
 **Sources.** See report/sources.md for every external fact, with URLs and access notes.
