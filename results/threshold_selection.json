@@ -1,0 +1,405 @@
+{
+  "rule": "minimise C x misses + false alarms on the validation split (2015 to 2019)",
+  "cost_ratios": [
+    5,
+    10,
+    20
+  ],
+  "chosen_cost_ratio": 10,
+  "chosen_cost_ratio_reason": "C=10: a missed flood in a mountain village can cost lives and is far worse than a false alarm, but warnings that cry wolf many times a season get ignored. C=10 keeps false alarms per basin-season low while still favouring detection; C=5 and C=20 are reported for comparison.",
+  "model_thresholds": {
+    "5": 0.325,
+    "10": 0.125,
+    "20": 0.025
+  },
+  "model_validation_scores": {
+    "5": {
+      "events": 44,
+      "hits": 25,
+      "misses": 19,
+      "false_alarms": 22,
+      "pod": 0.5682,
+      "far": 0.3929,
+      "csi": 0.3788,
+      "false_alarms_per_basin_season": 0.4,
+      "median_lead_days": 3.0,
+      "median_lead_hours": 72.0,
+      "alert_day_fraction": 0.016,
+      "false_alert_days_per_basin_year": 1.7455
+    },
+    "10": {
+      "events": 44,
+      "hits": 33,
+      "misses": 11,
+      "false_alarms": 83,
+      "pod": 0.75,
+      "far": 0.6587,
+      "csi": 0.2598,
+      "false_alarms_per_basin_season": 1.5091,
+      "median_lead_days": 3.0,
+      "median_lead_hours": 72.0,
+      "alert_day_fraction": 0.0331,
+      "false_alert_days_per_basin_year": 6.6364
+    },
+    "20": {
+      "events": 44,
+      "hits": 40,
+      "misses": 4,
+      "false_alarms": 156,
+      "pod": 0.9091,
+      "far": 0.8,
+      "csi": 0.2,
+      "false_alarms_per_basin_season": 2.8364,
+      "median_lead_days": 4.0,
+      "median_lead_hours": 96.0,
+      "alert_day_fraction": 0.0791,
+      "false_alert_days_per_basin_year": 22.4545
+    }
+  },
+  "rainfall_rule_percentile": 99.5,
+  "rainfall_rule_curve": [
+    {
+      "percentile": 90,
+      "pod": 0.7955,
+      "far": 0.9431,
+      "cost": 952
+    },
+    {
+      "percentile": 95,
+      "pod": 0.5909,
+      "far": 0.9351,
+      "cost": 742
+    },
+    {
+      "percentile": 97.5,
+      "pod": 0.4773,
+      "far": 0.8995,
+      "cost": 570
+    },
+    {
+      "percentile": 99,
+      "pod": 0.2955,
+      "far": 0.8556,
+      "cost": 464
+    },
+    {
+      "percentile": 99.5,
+      "pod": 0.2045,
+      "far": 0.7326,
+      "cost": 413
+    },
+    {
+      "percentile": 99.8,
+      "pod": 0.0909,
+      "far": 0.55,
+      "cost": 422
+    }
+  ],
+  "climatology_prob_threshold": 0.025,
+  "curve": [
+    {
+      "threshold": 0.025,
+      "pod": 0.9091,
+      "far": 0.8,
+      "false_alarms": 156,
+      "misses": 4,
+      "cost": 196
+    },
+    {
+      "threshold": 0.05,
+      "pod": 0.8409,
+      "far": 0.7814,
+      "false_alarms": 143,
+      "misses": 7,
+      "cost": 213
+    },
+    {
+      "threshold": 0.075,
+      "pod": 0.7955,
+      "far": 0.7697,
+      "false_alarms": 127,
+      "misses": 9,
+      "cost": 217
+    },
+    {
+      "threshold": 0.1,
+      "pod": 0.75,
+      "far": 0.6963,
+      "false_alarms": 94,
+      "misses": 11,
+      "cost": 204
+    },
+    {
+      "threshold": 0.125,
+      "pod": 0.75,
+      "far": 0.6587,
+      "false_alarms": 83,
+      "misses": 11,
+      "cost": 193
+    },
+    {
+      "threshold": 0.15,
+      "pod": 0.6591,
+      "far": 0.6348,
+      "false_alarms": 73,
+      "misses": 15,
+      "cost": 223
+    },
+    {
+      "threshold": 0.175,
+      "pod": 0.6136,
+      "far": 0.6,
+      "false_alarms": 60,
+      "misses": 17,
+      "cost": 230
+    },
+    {
+      "threshold": 0.2,
+      "pod": 0.5909,
+      "far": 0.5778,
+      "false_alarms": 52,
+      "misses": 18,
+      "cost": 232
+    },
+    {
+      "threshold": 0.225,
+      "pod": 0.5909,
+      "far": 0.5366,
+      "false_alarms": 44,
+      "misses": 18,
+      "cost": 224
+    },
+    {
+      "threshold": 0.25,
+      "pod": 0.5909,
+      "far": 0.5128,
+      "false_alarms": 40,
+      "misses": 18,
+      "cost": 220
+    },
+    {
+      "threshold": 0.275,
+      "pod": 0.5909,
+      "far": 0.4615,
+      "false_alarms": 30,
+      "misses": 18,
+      "cost": 210
+    },
+    {
+      "threshold": 0.3,
+      "pod": 0.5909,
+      "far": 0.4545,
+      "false_alarms": 30,
+      "misses": 18,
+      "cost": 210
+    },
+    {
+      "threshold": 0.325,
+      "pod": 0.5682,
+      "far": 0.3929,
+      "false_alarms": 22,
+      "misses": 19,
+      "cost": 212
+    },
+    {
+      "threshold": 0.35,
+      "pod": 0.5455,
+      "far": 0.3846,
+      "false_alarms": 20,
+      "misses": 20,
+      "cost": 220
+    },
+    {
+      "threshold": 0.375,
+      "pod": 0.5227,
+      "far": 0.38,
+      "false_alarms": 19,
+      "misses": 21,
+      "cost": 229
+    },
+    {
+      "threshold": 0.4,
+      "pod": 0.5227,
+      "far": 0.3333,
+      "false_alarms": 16,
+      "misses": 21,
+      "cost": 226
+    },
+    {
+      "threshold": 0.425,
+      "pod": 0.5227,
+      "far": 0.34,
+      "false_alarms": 17,
+      "misses": 21,
+      "cost": 227
+    },
+    {
+      "threshold": 0.45,
+      "pod": 0.5,
+      "far": 0.3478,
+      "false_alarms": 16,
+      "misses": 22,
+      "cost": 236
+    },
+    {
+      "threshold": 0.475,
+      "pod": 0.4545,
+      "far": 0.3243,
+      "false_alarms": 12,
+      "misses": 24,
+      "cost": 252
+    },
+    {
+      "threshold": 0.5,
+      "pod": 0.4091,
+      "far": 0.3235,
+      "false_alarms": 11,
+      "misses": 26,
+      "cost": 271
+    },
+    {
+      "threshold": 0.525,
+      "pod": 0.3636,
+      "far": 0.3143,
+      "false_alarms": 11,
+      "misses": 28,
+      "cost": 291
+    },
+    {
+      "threshold": 0.55,
+      "pod": 0.3636,
+      "far": 0.2667,
+      "false_alarms": 8,
+      "misses": 28,
+      "cost": 288
+    },
+    {
+      "threshold": 0.575,
+      "pod": 0.2955,
+      "far": 0.25,
+      "false_alarms": 7,
+      "misses": 31,
+      "cost": 317
+    },
+    {
+      "threshold": 0.6,
+      "pod": 0.2727,
+      "far": 0.2308,
+      "false_alarms": 6,
+      "misses": 32,
+      "cost": 326
+    },
+    {
+      "threshold": 0.625,
+      "pod": 0.2727,
+      "far": 0.1538,
+      "false_alarms": 4,
+      "misses": 32,
+      "cost": 324
+    },
+    {
+      "threshold": 0.65,
+      "pod": 0.25,
+      "far": 0.125,
+      "false_alarms": 3,
+      "misses": 33,
+      "cost": 333
+    },
+    {
+      "threshold": 0.675,
+      "pod": 0.2045,
+      "far": 0.0952,
+      "false_alarms": 2,
+      "misses": 35,
+      "cost": 352
+    },
+    {
+      "threshold": 0.7,
+      "pod": 0.2045,
+      "far": 0.0952,
+      "false_alarms": 2,
+      "misses": 35,
+      "cost": 352
+    },
+    {
+      "threshold": 0.725,
+      "pod": 0.1591,
+      "far": 0.1,
+      "false_alarms": 2,
+      "misses": 37,
+      "cost": 372
+    },
+    {
+      "threshold": 0.75,
+      "pod": 0.1364,
+      "far": 0.0625,
+      "false_alarms": 1,
+      "misses": 38,
+      "cost": 381
+    },
+    {
+      "threshold": 0.775,
+      "pod": 0.1364,
+      "far": 0.0625,
+      "false_alarms": 1,
+      "misses": 38,
+      "cost": 381
+    },
+    {
+      "threshold": 0.8,
+      "pod": 0.1364,
+      "far": 0.0,
+      "false_alarms": 0,
+      "misses": 38,
+      "cost": 380
+    },
+    {
+      "threshold": 0.825,
+      "pod": 0.1136,
+      "far": 0.0,
+      "false_alarms": 0,
+      "misses": 39,
+      "cost": 390
+    },
+    {
+      "threshold": 0.85,
+      "pod": 0.0909,
+      "far": 0.0,
+      "false_alarms": 0,
+      "misses": 40,
+      "cost": 400
+    },
+    {
+      "threshold": 0.875,
+      "pod": 0.0909,
+      "far": 0.0,
+      "false_alarms": 0,
+      "misses": 40,
+      "cost": 400
+    },
+    {
+      "threshold": 0.9,
+      "pod": 0.0909,
+      "far": 0.0,
+      "false_alarms": 0,
+      "misses": 40,
+      "cost": 400
+    },
+    {
+      "threshold": 0.925,
+      "pod": 0.0909,
+      "far": 0.0,
+      "false_alarms": 0,
+      "misses": 40,
+      "cost": 400
+    },
+    {
+      "threshold": 0.95,
+      "pod": 0.0909,
+      "far": 0.0,
+      "false_alarms": 0,
+      "misses": 40,
+      "cost": 400
+    }
+  ]
+}

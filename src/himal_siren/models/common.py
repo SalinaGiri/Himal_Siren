@@ -131,8 +131,13 @@ def score_events(rows: pd.DataFrame, alert: pd.Series, events: pd.DataFrame) -> 
         if not any(a0 <= w1 and a1 >= w0 for w0, w1 in windows):
             fa += 1
     years = max(rows.date.dt.year.nunique(), 1)
+    # descriptive only (never used for selection): how much of the time the method is on alert,
+    # and how many alert days fall outside every event window. Episode counting alone flatters
+    # methods that stay on alert for whole seasons.
+    out_days = sum(1 for d in adates if not any(w0 <= d <= w1 for w0, w1 in windows))
     return {"hits": hits, "misses": misses, "false_alarms": fa, "episodes": len(eps), "leads": leads,
-            "years": years, "per_event": per_event}
+            "years": years, "per_event": per_event, "alert_days": len(adates), "days": len(rows),
+            "alert_days_outside_events": out_days}
 
 
 def summarise_scores(parts: list[dict]) -> dict:
@@ -150,6 +155,9 @@ def summarise_scores(parts: list[dict]) -> dict:
         "false_alarms_per_basin_season": fa / yrs if yrs else None,
         "median_lead_days": float(np.median(leads)) if leads else None,
         "median_lead_hours": float(np.median(leads)) * 24 if leads else None,
+        "alert_day_fraction": (sum(p.get("alert_days", 0) for p in parts) / sum(p.get("days", 0) for p in parts))
+        if sum(p.get("days", 0) for p in parts) else None,
+        "false_alert_days_per_basin_year": sum(p.get("alert_days_outside_events", 0) for p in parts) / yrs if yrs else None,
     }
 
 

@@ -1,0 +1,2010 @@
+{
+  "notes": {
+    "test_period": [
+      "2020-01-01",
+      "2025-05-31"
+    ],
+    "event_definition": "GloFAS discharge above the basin's 2-year level (Gumbel fit, training years)",
+    "lead_time_resolution": "daily data: lead times are whole days; hours = days x 24",
+    "lobo": "model never trained on the held-out river; its discharge is scaled by its own training-period mean, so this tests unseen rivers with some history, not fully ungauged ones",
+    "source": "GloFAS v4 reanalysis is the target: these are skills against a model, not gauges"
+  },
+  "temporal_test": {
+    "regression": {
+      "t+1": {
+        "overall": {
+          "median_nse": 0.9636,
+          "median_kge": 0.9359,
+          "median_nse_persistence": 0.9587,
+          "median_kge_persistence": 0.9794,
+          "median_nse_climatology": 0.8011,
+          "median_kge_climatology": 0.6577,
+          "median_skill_vs_persistence": 0.3967,
+          "median_skill_vs_climatology": 0.7714,
+          "basins_beating_persistence_nse": 10,
+          "basins": 11
+        },
+        "per_basin": {
+          "bagmati_khokana": {
+            "nse": 0.566,
+            "kge": 0.5455,
+            "nse_persistence": 0.0573,
+            "kge_persistence": 0.5287,
+            "nse_climatology": 0.3133,
+            "kge_climatology": 0.3558,
+            "skill_vs_persistence": 0.5396,
+            "skill_vs_climatology": 0.368,
+            "n": 1977
+          },
+          "bhotekoshi_barhabise": {
+            "nse": 0.9383,
+            "kge": 0.8594,
+            "nse_persistence": 0.9081,
+            "kge_persistence": 0.9541,
+            "nse_climatology": 0.7907,
+            "kge_climatology": 0.5863,
+            "skill_vs_persistence": 0.3281,
+            "skill_vs_climatology": 0.705,
+            "n": 1977
+          },
+          "chitral_chitral": {
+            "nse": 0.978,
+            "kge": 0.9867,
+            "nse_persistence": 0.9635,
+            "kge_persistence": 0.9817,
+            "nse_climatology": 0.9038,
+            "kge_climatology": 0.9409,
+            "skill_vs_persistence": 0.3967,
+            "skill_vs_climatology": 0.7714,
+            "n": 1977
+          },
+          "hunza_danyore": {
+            "nse": 0.9399,
+            "kge": 0.9359,
+            "nse_persistence": 0.9117,
+            "kge_persistence": 0.9559,
+            "nse_climatology": 0.7821,
+            "kge_climatology": 0.6824,
+            "skill_vs_persistence": 0.3194,
+            "skill_vs_climatology": 0.7242,
+            "n": 1977
+          },
+          "kabul_nowshera": {
+            "nse": 0.991,
+            "kge": 0.988,
+            "nse_persistence": 0.9849,
+            "kge_persistence": 0.9924,
+            "nse_climatology": 0.7315,
+            "kge_climatology": 0.8093,
+            "skill_vs_persistence": 0.4031,
+            "skill_vs_climatology": 0.9664,
+            "n": 1977
+          },
+          "kunhar_garhi_habibullah": {
+            "nse": 0.9752,
+            "kge": 0.979,
+            "nse_persistence": 0.9587,
+            "kge_persistence": 0.9794,
+            "nse_climatology": 0.8426,
+            "kge_climatology": 0.8266,
+            "skill_vs_persistence": 0.3994,
+            "skill_vs_climatology": 0.8426,
+            "n": 1977
+          },
+          "melamchi_bazaar": {
+            "nse": 0.9458,
+            "kge": 0.9208,
+            "nse_persistence": 0.8941,
+            "kge_persistence": 0.9471,
+            "nse_climatology": 0.8065,
+            "kge_climatology": 0.6577,
+            "skill_vs_persistence": 0.4878,
+            "skill_vs_climatology": 0.7196,
+            "n": 1977
+          },
+          "rasuwa_bhotekoshi": {
+            "nse": 0.95,
+            "kge": 0.8259,
+            "nse_persistence": 0.9642,
+            "kge_persistence": 0.9821,
+            "nse_climatology": 0.8011,
+            "kge_climatology": 0.5353,
+            "skill_vs_persistence": -0.3954,
+            "skill_vs_climatology": 0.7486,
+            "n": 1977
+          },
+          "seti_pokhara": {
+            "nse": 0.9636,
+            "kge": 0.9624,
+            "nse_persistence": 0.9155,
+            "kge_persistence": 0.9578,
+            "nse_climatology": 0.7352,
+            "kge_climatology": 0.613,
+            "skill_vs_persistence": 0.5693,
+            "skill_vs_climatology": 0.8626,
+            "n": 1977
+          },
+          "swat_chakdara": {
+            "nse": 0.9935,
+            "kge": 0.9961,
+            "nse_persistence": 0.9895,
+            "kge_persistence": 0.9946,
+            "nse_climatology": 0.9,
+            "kge_climatology": 0.8995,
+            "skill_vs_persistence": 0.3786,
+            "skill_vs_climatology": 0.9347,
+            "n": 1977
+          },
+          "trishuli_betrawati": {
+            "nse": 0.9753,
+            "kge": 0.9112,
+            "nse_persistence": 0.9644,
+            "kge_persistence": 0.9822,
+            "nse_climatology": 0.8462,
+            "kge_climatology": 0.6378,
+            "skill_vs_persistence": 0.3049,
+            "skill_vs_climatology": 0.8392,
+            "n": 1977
+          }
+        }
+      },
+      "t+2": {
+        "overall": {
+          "median_nse": 0.9568,
+          "median_kge": 0.896,
+          "median_nse_persistence": 0.9257,
+          "median_kge_persistence": 0.9629,
+          "median_nse_climatology": 0.801,
+          "median_kge_climatology": 0.6577,
+          "median_skill_vs_persistence": 0.3487,
+          "median_skill_vs_climatology": 0.7257,
+          "basins_beating_persistence_nse": 11,
+          "basins": 11
+        },
+        "per_basin": {
+          "bagmati_khokana": {
+            "nse": 0.3767,
+            "kge": 0.3778,
+            "nse_persistence": -0.1893,
+            "kge_persistence": 0.4054,
+            "nse_climatology": 0.3135,
+            "kge_climatology": 0.3559,
+            "skill_vs_persistence": 0.4759,
+            "skill_vs_climatology": 0.092,
+            "n": 1976
+          },
+          "bhotekoshi_barhabise": {
+            "nse": 0.9133,
+            "kge": 0.8284,
+            "nse_persistence": 0.8868,
+            "kge_persistence": 0.9434,
+            "nse_climatology": 0.7907,
+            "kge_climatology": 0.5863,
+            "skill_vs_persistence": 0.2336,
+            "skill_vs_climatology": 0.5855,
+            "n": 1976
+          },
+          "chitral_chitral": {
+            "nse": 0.9571,
+            "kge": 0.9707,
+            "nse_persistence": 0.9363,
+            "kge_persistence": 0.9681,
+            "nse_climatology": 0.9037,
+            "kge_climatology": 0.9409,
+            "skill_vs_persistence": 0.3268,
+            "skill_vs_climatology": 0.5546,
+            "n": 1976
+          },
+          "hunza_danyore": {
+            "nse": 0.8994,
+            "kge": 0.8854,
+            "nse_persistence": 0.847,
+            "kge_persistence": 0.9235,
+            "nse_climatology": 0.7821,
+            "kge_climatology": 0.6824,
+            "skill_vs_persistence": 0.3427,
+            "skill_vs_climatology": 0.5386,
+            "n": 1976
+          },
+          "kabul_nowshera": {
+            "nse": 0.9815,
+            "kge": 0.9788,
+            "nse_persistence": 0.9716,
+            "kge_persistence": 0.9857,
+            "nse_climatology": 0.7314,
+            "kge_climatology": 0.8092,
+            "skill_vs_persistence": 0.3487,
+            "skill_vs_climatology": 0.9312,
+            "n": 1976
+          },
+          "kunhar_garhi_habibullah": {
+            "nse": 0.9568,
+            "kge": 0.9678,
+            "nse_persistence": 0.9257,
+            "kge_persistence": 0.9629,
+            "nse_climatology": 0.8425,
+            "kge_climatology": 0.8266,
+            "skill_vs_persistence": 0.4187,
+            "skill_vs_climatology": 0.7257,
+            "n": 1976
+          },
+          "melamchi_bazaar": {
+            "nse": 0.9174,
+            "kge": 0.8823,
+            "nse_persistence": 0.8667,
+            "kge_persistence": 0.9334,
+            "nse_climatology": 0.8065,
+            "kge_climatology": 0.6577,
+            "skill_vs_persistence": 0.3805,
+            "skill_vs_climatology": 0.5733,
+            "n": 1976
+          },
+          "rasuwa_bhotekoshi": {
+            "nse": 0.9571,
+            "kge": 0.8611,
+            "nse_persistence": 0.9513,
+            "kge_persistence": 0.9756,
+            "nse_climatology": 0.801,
+            "kge_climatology": 0.5353,
+            "skill_vs_persistence": 0.1205,
+            "skill_vs_climatology": 0.7846,
+            "n": 1976
+          },
+          "seti_pokhara": {
+            "nse": 0.9294,
+            "kge": 0.9136,
+            "nse_persistence": 0.8825,
+            "kge_persistence": 0.9413,
+            "nse_climatology": 0.7351,
+            "kge_climatology": 0.613,
+            "skill_vs_persistence": 0.3987,
+            "skill_vs_climatology": 0.7334,
+            "n": 1976
+          },
+          "swat_chakdara": {
+            "nse": 0.9893,
+            "kge": 0.9933,
+            "nse_persistence": 0.9803,
+            "kge_persistence": 0.99,
+            "nse_climatology": 0.8999,
+            "kge_climatology": 0.8995,
+            "skill_vs_persistence": 0.4557,
+            "skill_vs_climatology": 0.8931,
+            "n": 1976
+          },
+          "trishuli_betrawati": {
+            "nse": 0.9635,
+            "kge": 0.896,
+            "nse_persistence": 0.9494,
+            "kge_persistence": 0.9747,
+            "nse_climatology": 0.8461,
+            "kge_climatology": 0.6378,
+            "skill_vs_persistence": 0.2796,
+            "skill_vs_climatology": 0.763,
+            "n": 1976
+          }
+        }
+      },
+      "t+3": {
+        "overall": {
+          "median_nse": 0.9402,
+          "median_kge": 0.8851,
+          "median_nse_persistence": 0.8937,
+          "median_kge_persistence": 0.9469,
+          "median_nse_climatology": 0.801,
+          "median_kge_climatology": 0.6577,
+          "median_skill_vs_persistence": 0.3361,
+          "median_skill_vs_climatology": 0.6317,
+          "basins_beating_persistence_nse": 11,
+          "basins": 11
+        },
+        "per_basin": {
+          "bagmati_khokana": {
+            "nse": 0.3396,
+            "kge": 0.3428,
+            "nse_persistence": -0.3007,
+            "kge_persistence": 0.3498,
+            "nse_climatology": 0.314,
+            "kge_climatology": 0.3564,
+            "skill_vs_persistence": 0.4923,
+            "skill_vs_climatology": 0.0373,
+            "n": 1975
+          },
+          "bhotekoshi_barhabise": {
+            "nse": 0.9064,
+            "kge": 0.8155,
+            "nse_persistence": 0.8763,
+            "kge_persistence": 0.9382,
+            "nse_climatology": 0.7906,
+            "kge_climatology": 0.5863,
+            "skill_vs_persistence": 0.2431,
+            "skill_vs_climatology": 0.5528,
+            "n": 1975
+          },
+          "chitral_chitral": {
+            "nse": 0.9402,
+            "kge": 0.9511,
+            "nse_persistence": 0.91,
+            "kge_persistence": 0.955,
+            "nse_climatology": 0.9037,
+            "kge_climatology": 0.9409,
+            "skill_vs_persistence": 0.3361,
+            "skill_vs_climatology": 0.3794,
+            "n": 1975
+          },
+          "hunza_danyore": {
+            "nse": 0.8601,
+            "kge": 0.853,
+            "nse_persistence": 0.7914,
+            "kge_persistence": 0.8957,
+            "nse_climatology": 0.782,
+            "kge_climatology": 0.6824,
+            "skill_vs_persistence": 0.3294,
+            "skill_vs_climatology": 0.3583,
+            "n": 1975
+          },
+          "kabul_nowshera": {
+            "nse": 0.971,
+            "kge": 0.9685,
+            "nse_persistence": 0.9576,
+            "kge_persistence": 0.9787,
+            "nse_climatology": 0.7312,
+            "kge_climatology": 0.8091,
+            "skill_vs_persistence": 0.3164,
+            "skill_vs_climatology": 0.8922,
+            "n": 1975
+          },
+          "kunhar_garhi_habibullah": {
+            "nse": 0.942,
+            "kge": 0.9613,
+            "nse_persistence": 0.8937,
+            "kge_persistence": 0.9469,
+            "nse_climatology": 0.8425,
+            "kge_climatology": 0.8266,
+            "skill_vs_persistence": 0.454,
+            "skill_vs_climatology": 0.6317,
+            "n": 1975
+          },
+          "melamchi_bazaar": {
+            "nse": 0.9049,
+            "kge": 0.864,
+            "nse_persistence": 0.8491,
+            "kge_persistence": 0.9246,
+            "nse_climatology": 0.8064,
+            "kge_climatology": 0.6577,
+            "skill_vs_persistence": 0.3698,
+            "skill_vs_climatology": 0.5089,
+            "n": 1975
+          },
+          "rasuwa_bhotekoshi": {
+            "nse": 0.9446,
+            "kge": 0.8304,
+            "nse_persistence": 0.9426,
+            "kge_persistence": 0.9713,
+            "nse_climatology": 0.801,
+            "kge_climatology": 0.5353,
+            "skill_vs_persistence": 0.0342,
+            "skill_vs_climatology": 0.7215,
+            "n": 1975
+          },
+          "seti_pokhara": {
+            "nse": 0.9074,
+            "kge": 0.89,
+            "nse_persistence": 0.8575,
+            "kge_persistence": 0.9288,
+            "nse_climatology": 0.7351,
+            "kge_climatology": 0.6129,
+            "skill_vs_persistence": 0.3501,
+            "skill_vs_climatology": 0.6505,
+            "n": 1975
+          },
+          "swat_chakdara": {
+            "nse": 0.9842,
+            "kge": 0.9917,
+            "nse_persistence": 0.9701,
+            "kge_persistence": 0.9849,
+            "nse_climatology": 0.8999,
+            "kge_climatology": 0.8995,
+            "skill_vs_persistence": 0.4715,
+            "skill_vs_climatology": 0.842,
+            "n": 1975
+          },
+          "trishuli_betrawati": {
+            "nse": 0.9553,
+            "kge": 0.8851,
+            "nse_persistence": 0.9396,
+            "kge_persistence": 0.9698,
+            "nse_climatology": 0.8461,
+            "kge_climatology": 0.6378,
+            "skill_vs_persistence": 0.2602,
+            "skill_vs_climatology": 0.7098,
+            "n": 1975
+          }
+        }
+      }
+    },
+    "events": {
+      "model": {
+        "overall": {
+          "events": 81,
+          "hits": 54,
+          "misses": 27,
+          "false_alarms": 78,
+          "pod": 0.6667,
+          "far": 0.6,
+          "csi": 0.3396,
+          "false_alarms_per_basin_season": 1.1818,
+          "median_lead_days": 3.0,
+          "median_lead_hours": 72.0,
+          "alert_day_fraction": 0.0459,
+          "false_alert_days_per_basin_year": 6.0303
+        },
+        "per_basin": {
+          "bagmati_khokana": {
+            "events": 2,
+            "hits": 1,
+            "misses": 1,
+            "false_alarms": 5,
+            "pod": 0.5,
+            "far": 0.8333,
+            "csi": 0.1429,
+            "false_alarms_per_basin_season": 0.8333,
+            "median_lead_days": 1.0,
+            "median_lead_hours": 24.0,
+            "alert_day_fraction": 0.0061,
+            "false_alert_days_per_basin_year": 1.8333
+          },
+          "bhotekoshi_barhabise": {
+            "events": 17,
+            "hits": 11,
+            "misses": 6,
+            "false_alarms": 12,
+            "pod": 0.6471,
+            "far": 0.48,
+            "csi": 0.3793,
+            "false_alarms_per_basin_season": 2.0,
+            "median_lead_days": 3.0,
+            "median_lead_hours": 72.0,
+            "alert_day_fraction": 0.0455,
+            "false_alert_days_per_basin_year": 7.6667
+          },
+          "chitral_chitral": {
+            "events": 3,
+            "hits": 2,
+            "misses": 1,
+            "false_alarms": 4,
+            "pod": 0.6667,
+            "far": 0.5714,
+            "csi": 0.2857,
+            "false_alarms_per_basin_season": 0.6667,
+            "median_lead_days": 1.5,
+            "median_lead_hours": 36.0,
+            "alert_day_fraction": 0.0142,
+            "false_alert_days_per_basin_year": 3.3333
+          },
+          "hunza_danyore": {
+            "events": 6,
+            "hits": 5,
+            "misses": 1,
+            "false_alarms": 7,
+            "pod": 0.8333,
+            "far": 0.5833,
+            "csi": 0.3846,
+            "false_alarms_per_basin_season": 1.1667,
+            "median_lead_days": 3.0,
+            "median_lead_hours": 72.0,
+            "alert_day_fraction": 0.0339,
+            "false_alert_days_per_basin_year": 6.5
+          },
+          "kabul_nowshera": {
+            "events": 3,
+            "hits": 1,
+            "misses": 2,
+            "false_alarms": 6,
+            "pod": 0.3333,
+            "far": 0.6667,
+            "csi": 0.1111,
+            "false_alarms_per_basin_season": 1.0,
+            "median_lead_days": 5.0,
+            "median_lead_hours": 120.0,
+            "alert_day_fraction": 0.0308,
+            "false_alert_days_per_basin_year": 3.5
+          },
+          "kunhar_garhi_habibullah": {
+            "events": 1,
+            "hits": 1,
+            "misses": 0,
+            "false_alarms": 5,
+            "pod": 1.0,
+            "far": 0.8333,
+            "csi": 0.1667,
+            "false_alarms_per_basin_season": 0.8333,
+            "median_lead_days": 2.0,
+            "median_lead_hours": 48.0,
+            "alert_day_fraction": 0.0182,
+            "false_alert_days_per_basin_year": 5.5
+          },
+          "melamchi_bazaar": {
+            "events": 11,
+            "hits": 4,
+            "misses": 7,
+            "false_alarms": 10,
+            "pod": 0.3636,
+            "far": 0.7143,
+            "csi": 0.1905,
+            "false_alarms_per_basin_season": 1.6667,
+            "median_lead_days": 3.0,
+            "median_lead_hours": 72.0,
+            "alert_day_fraction": 0.0283,
+            "false_alert_days_per_basin_year": 7.1667
+          },
+          "rasuwa_bhotekoshi": {
+            "events": 11,
+            "hits": 8,
+            "misses": 3,
+            "false_alarms": 1,
+            "pod": 0.7273,
+            "far": 0.1429,
+            "csi": 0.6667,
+            "false_alarms_per_basin_season": 0.1667,
+            "median_lead_days": 8.0,
+            "median_lead_hours": 192.0,
+            "alert_day_fraction": 0.1355,
+            "false_alert_days_per_basin_year": 4.3333
+          },
+          "seti_pokhara": {
+            "events": 12,
+            "hits": 9,
+            "misses": 3,
+            "false_alarms": 16,
+            "pod": 0.75,
+            "far": 0.7273,
+            "csi": 0.3214,
+            "false_alarms_per_basin_season": 2.6667,
+            "median_lead_days": 4.0,
+            "median_lead_hours": 96.0,
+            "alert_day_fraction": 0.0794,
+            "false_alert_days_per_basin_year": 16.5
+          },
+          "swat_chakdara": {
+            "events": 1,
+            "hits": 1,
+            "misses": 0,
+            "false_alarms": 9,
+            "pod": 1.0,
+            "far": 0.9,
+            "csi": 0.1,
+            "false_alarms_per_basin_season": 1.5,
+            "median_lead_days": 4.0,
+            "median_lead_hours": 96.0,
+            "alert_day_fraction": 0.0131,
+            "false_alert_days_per_basin_year": 3.1667
+          },
+          "trishuli_betrawati": {
+            "events": 14,
+            "hits": 11,
+            "misses": 3,
+            "false_alarms": 3,
+            "pod": 0.7857,
+            "far": 0.25,
+            "csi": 0.6471,
+            "false_alarms_per_basin_season": 0.5,
+            "median_lead_days": 3.0,
+            "median_lead_hours": 72.0,
+            "alert_day_fraction": 0.0996,
+            "false_alert_days_per_basin_year": 6.8333
+          }
+        }
+      },
+      "persistence": {
+        "overall": {
+          "events": 81,
+          "hits": 18,
+          "misses": 63,
+          "false_alarms": 35,
+          "pod": 0.2222,
+          "far": 0.3571,
+          "csi": 0.1552,
+          "false_alarms_per_basin_season": 0.5303,
+          "median_lead_days": 3.0,
+          "median_lead_hours": 72.0,
+          "alert_day_fraction": 0.0249,
+          "false_alert_days_per_basin_year": 1.2273
+        },
+        "per_basin": {
+          "bagmati_khokana": {
+            "events": 2,
+            "hits": 0,
+            "misses": 2,
+            "false_alarms": 2,
+            "pod": 0.0,
+            "far": 1.0,
+            "csi": 0.0,
+            "false_alarms_per_basin_season": 0.3333,
+            "median_lead_days": null,
+            "median_lead_hours": null,
+            "alert_day_fraction": 0.001,
+            "false_alert_days_per_basin_year": 0.3333
+          },
+          "bhotekoshi_barhabise": {
+            "events": 17,
+            "hits": 3,
+            "misses": 14,
+            "false_alarms": 8,
+            "pod": 0.1765,
+            "far": 0.381,
+            "csi": 0.12,
+            "false_alarms_per_basin_season": 1.3333,
+            "median_lead_days": 5.0,
+            "median_lead_hours": 120.0,
+            "alert_day_fraction": 0.0278,
+            "false_alert_days_per_basin_year": 2.8333
+          },
+          "chitral_chitral": {
+            "events": 3,
+            "hits": 0,
+            "misses": 3,
+            "false_alarms": 2,
+            "pod": 0.0,
+            "far": 0.6667,
+            "csi": 0.0,
+            "false_alarms_per_basin_season": 0.3333,
+            "median_lead_days": null,
+            "median_lead_hours": null,
+            "alert_day_fraction": 0.0025,
+            "false_alert_days_per_basin_year": 0.5
+          },
+          "hunza_danyore": {
+            "events": 6,
+            "hits": 2,
+            "misses": 4,
+            "false_alarms": 0,
+            "pod": 0.3333,
+            "far": 0.0,
+            "csi": 0.3333,
+            "false_alarms_per_basin_season": 0.0,
+            "median_lead_days": 2.0,
+            "median_lead_hours": 48.0,
+            "alert_day_fraction": 0.0111,
+            "false_alert_days_per_basin_year": 1.0
+          },
+          "kabul_nowshera": {
+            "events": 3,
+            "hits": 1,
+            "misses": 2,
+            "false_alarms": 0,
+            "pod": 0.3333,
+            "far": 0.0,
+            "csi": 0.3333,
+            "false_alarms_per_basin_season": 0.0,
+            "median_lead_days": 1.0,
+            "median_lead_hours": 24.0,
+            "alert_day_fraction": 0.0182,
+            "false_alert_days_per_basin_year": 0.5
+          },
+          "kunhar_garhi_habibullah": {
+            "events": 1,
+            "hits": 0,
+            "misses": 1,
+            "false_alarms": 0,
+            "pod": 0.0,
+            "far": 0.0,
+            "csi": 0.0,
+            "false_alarms_per_basin_season": 0.0,
+            "median_lead_days": null,
+            "median_lead_hours": null,
+            "alert_day_fraction": 0.001,
+            "false_alert_days_per_basin_year": 0.1667
+          },
+          "melamchi_bazaar": {
+            "events": 11,
+            "hits": 0,
+            "misses": 11,
+            "false_alarms": 9,
+            "pod": 0.0,
+            "far": 0.6429,
+            "csi": 0.0,
+            "false_alarms_per_basin_season": 1.5,
+            "median_lead_days": null,
+            "median_lead_hours": null,
+            "alert_day_fraction": 0.0086,
+            "false_alert_days_per_basin_year": 1.8333
+          },
+          "rasuwa_bhotekoshi": {
+            "events": 11,
+            "hits": 7,
+            "misses": 4,
+            "false_alarms": 1,
+            "pod": 0.6364,
+            "far": 0.0769,
+            "csi": 0.5833,
+            "false_alarms_per_basin_season": 0.1667,
+            "median_lead_days": 5.0,
+            "median_lead_hours": 120.0,
+            "alert_day_fraction": 0.1183,
+            "false_alert_days_per_basin_year": 1.8333
+          },
+          "seti_pokhara": {
+            "events": 12,
+            "hits": 2,
+            "misses": 10,
+            "false_alarms": 6,
+            "pod": 0.1667,
+            "far": 0.4,
+            "csi": 0.1111,
+            "false_alarms_per_basin_season": 1.0,
+            "median_lead_days": 1.5,
+            "median_lead_hours": 36.0,
+            "alert_day_fraction": 0.0162,
+            "false_alert_days_per_basin_year": 2.0
+          },
+          "swat_chakdara": {
+            "events": 1,
+            "hits": 0,
+            "misses": 1,
+            "false_alarms": 0,
+            "pod": 0.0,
+            "far": 0.0,
+            "csi": 0.0,
+            "false_alarms_per_basin_season": 0.0,
+            "median_lead_days": null,
+            "median_lead_hours": null,
+            "alert_day_fraction": 0.002,
+            "false_alert_days_per_basin_year": 0.1667
+          },
+          "trishuli_betrawati": {
+            "events": 14,
+            "hits": 3,
+            "misses": 11,
+            "false_alarms": 7,
+            "pod": 0.2143,
+            "far": 0.4118,
+            "csi": 0.1429,
+            "false_alarms_per_basin_season": 1.1667,
+            "median_lead_days": 2.0,
+            "median_lead_hours": 48.0,
+            "alert_day_fraction": 0.0672,
+            "false_alert_days_per_basin_year": 2.3333
+          }
+        }
+      },
+      "climatology": {
+        "overall": {
+          "events": 81,
+          "hits": 64,
+          "misses": 17,
+          "false_alarms": 27,
+          "pod": 0.7901,
+          "far": 0.45,
+          "csi": 0.5926,
+          "false_alarms_per_basin_season": 0.4091,
+          "median_lead_days": 4.0,
+          "median_lead_hours": 96.0,
+          "alert_day_fraction": 0.157,
+          "false_alert_days_per_basin_year": 40.6061
+        },
+        "per_basin": {
+          "bagmati_khokana": {
+            "events": 2,
+            "hits": 1,
+            "misses": 1,
+            "false_alarms": 9,
+            "pod": 0.5,
+            "far": 0.9,
+            "csi": 0.0909,
+            "false_alarms_per_basin_season": 1.5,
+            "median_lead_days": 3.0,
+            "median_lead_hours": 72.0,
+            "alert_day_fraction": 0.1011,
+            "false_alert_days_per_basin_year": 32.6667
+          },
+          "bhotekoshi_barhabise": {
+            "events": 17,
+            "hits": 13,
+            "misses": 4,
+            "false_alarms": 0,
+            "pod": 0.7647,
+            "far": 0.0,
+            "csi": 0.7647,
+            "false_alarms_per_basin_season": 0.0,
+            "median_lead_days": 3.0,
+            "median_lead_hours": 72.0,
+            "alert_day_fraction": 0.1213,
+            "false_alert_days_per_basin_year": 24.1667
+          },
+          "chitral_chitral": {
+            "events": 3,
+            "hits": 3,
+            "misses": 0,
+            "false_alarms": 2,
+            "pod": 1.0,
+            "far": 0.4,
+            "csi": 0.6,
+            "false_alarms_per_basin_season": 0.3333,
+            "median_lead_days": 3.0,
+            "median_lead_hours": 72.0,
+            "alert_day_fraction": 0.1517,
+            "false_alert_days_per_basin_year": 47.6667
+          },
+          "hunza_danyore": {
+            "events": 6,
+            "hits": 6,
+            "misses": 0,
+            "false_alarms": 2,
+            "pod": 1.0,
+            "far": 0.4,
+            "csi": 0.75,
+            "false_alarms_per_basin_season": 0.3333,
+            "median_lead_days": 4.0,
+            "median_lead_hours": 96.0,
+            "alert_day_fraction": 0.1466,
+            "false_alert_days_per_basin_year": 41.6667
+          },
+          "kabul_nowshera": {
+            "events": 3,
+            "hits": 2,
+            "misses": 1,
+            "false_alarms": 3,
+            "pod": 0.6667,
+            "far": 0.6,
+            "csi": 0.3333,
+            "false_alarms_per_basin_season": 0.5,
+            "median_lead_days": 4.5,
+            "median_lead_hours": 108.0,
+            "alert_day_fraction": 0.2376,
+            "false_alert_days_per_basin_year": 71.3333
+          },
+          "kunhar_garhi_habibullah": {
+            "events": 1,
+            "hits": 1,
+            "misses": 0,
+            "false_alarms": 4,
+            "pod": 1.0,
+            "far": 0.8,
+            "csi": 0.2,
+            "false_alarms_per_basin_season": 0.6667,
+            "median_lead_days": 4.0,
+            "median_lead_hours": 96.0,
+            "alert_day_fraction": 0.139,
+            "false_alert_days_per_basin_year": 45.0
+          },
+          "melamchi_bazaar": {
+            "events": 11,
+            "hits": 7,
+            "misses": 4,
+            "false_alarms": 2,
+            "pod": 0.6364,
+            "far": 0.4,
+            "csi": 0.5385,
+            "false_alarms_per_basin_season": 0.3333,
+            "median_lead_days": 3.0,
+            "median_lead_hours": 72.0,
+            "alert_day_fraction": 0.1213,
+            "false_alert_days_per_basin_year": 33.3333
+          },
+          "rasuwa_bhotekoshi": {
+            "events": 11,
+            "hits": 9,
+            "misses": 2,
+            "false_alarms": 0,
+            "pod": 0.8182,
+            "far": 0.0,
+            "csi": 0.8182,
+            "false_alarms_per_basin_season": 0.0,
+            "median_lead_days": 9.0,
+            "median_lead_hours": 216.0,
+            "alert_day_fraction": 0.1694,
+            "false_alert_days_per_basin_year": 13.1667
+          },
+          "seti_pokhara": {
+            "events": 12,
+            "hits": 9,
+            "misses": 3,
+            "false_alarms": 1,
+            "pod": 0.75,
+            "far": 0.2,
+            "csi": 0.6923,
+            "false_alarms_per_basin_season": 0.1667,
+            "median_lead_days": 3.0,
+            "median_lead_hours": 72.0,
+            "alert_day_fraction": 0.1542,
+            "false_alert_days_per_basin_year": 40.8333
+          },
+          "swat_chakdara": {
+            "events": 1,
+            "hits": 1,
+            "misses": 0,
+            "false_alarms": 4,
+            "pod": 1.0,
+            "far": 0.8,
+            "csi": 0.2,
+            "false_alarms_per_basin_season": 0.6667,
+            "median_lead_days": 4.0,
+            "median_lead_hours": 96.0,
+            "alert_day_fraction": 0.2174,
+            "false_alert_days_per_basin_year": 70.5
+          },
+          "trishuli_betrawati": {
+            "events": 14,
+            "hits": 12,
+            "misses": 2,
+            "false_alarms": 0,
+            "pod": 0.8571,
+            "far": 0.0,
+            "csi": 0.8571,
+            "false_alarms_per_basin_season": 0.0,
+            "median_lead_days": 4.0,
+            "median_lead_hours": 96.0,
+            "alert_day_fraction": 0.1668,
+            "false_alert_days_per_basin_year": 26.3333
+          }
+        }
+      },
+      "rainfall_rule": {
+        "overall": {
+          "events": 81,
+          "hits": 20,
+          "misses": 61,
+          "false_alarms": 77,
+          "pod": 0.2469,
+          "far": 0.6525,
+          "csi": 0.1266,
+          "false_alarms_per_basin_season": 1.1667,
+          "median_lead_days": 1.0,
+          "median_lead_hours": 24.0,
+          "alert_day_fraction": 0.0104,
+          "false_alert_days_per_basin_year": 2.1667
+        },
+        "per_basin": {
+          "bagmati_khokana": {
+            "events": 2,
+            "hits": 1,
+            "misses": 1,
+            "false_alarms": 8,
+            "pod": 0.5,
+            "far": 0.8,
+            "csi": 0.1,
+            "false_alarms_per_basin_season": 1.3333,
+            "median_lead_days": 1.0,
+            "median_lead_hours": 24.0,
+            "alert_day_fraction": 0.0086,
+            "false_alert_days_per_basin_year": 2.3333
+          },
+          "bhotekoshi_barhabise": {
+            "events": 17,
+            "hits": 2,
+            "misses": 15,
+            "false_alarms": 7,
+            "pod": 0.1176,
+            "far": 0.4118,
+            "csi": 0.0833,
+            "false_alarms_per_basin_season": 1.1667,
+            "median_lead_days": 5.0,
+            "median_lead_hours": 120.0,
+            "alert_day_fraction": 0.0182,
+            "false_alert_days_per_basin_year": 2.3333
+          },
+          "chitral_chitral": {
+            "events": 3,
+            "hits": 0,
+            "misses": 3,
+            "false_alarms": 9,
+            "pod": 0.0,
+            "far": 1.0,
+            "csi": 0.0,
+            "false_alarms_per_basin_season": 1.5,
+            "median_lead_days": null,
+            "median_lead_hours": null,
+            "alert_day_fraction": 0.0091,
+            "false_alert_days_per_basin_year": 3.0
+          },
+          "hunza_danyore": {
+            "events": 6,
+            "hits": 0,
+            "misses": 6,
+            "false_alarms": 9,
+            "pod": 0.0,
+            "far": 1.0,
+            "csi": 0.0,
+            "false_alarms_per_basin_season": 1.5,
+            "median_lead_days": null,
+            "median_lead_hours": null,
+            "alert_day_fraction": 0.0081,
+            "false_alert_days_per_basin_year": 2.6667
+          },
+          "kabul_nowshera": {
+            "events": 3,
+            "hits": 1,
+            "misses": 2,
+            "false_alarms": 12,
+            "pod": 0.3333,
+            "far": 0.9231,
+            "csi": 0.0667,
+            "false_alarms_per_basin_season": 2.0,
+            "median_lead_days": 3.0,
+            "median_lead_hours": 72.0,
+            "alert_day_fraction": 0.0116,
+            "false_alert_days_per_basin_year": 3.3333
+          },
+          "kunhar_garhi_habibullah": {
+            "events": 1,
+            "hits": 0,
+            "misses": 1,
+            "false_alarms": 6,
+            "pod": 0.0,
+            "far": 1.0,
+            "csi": 0.0,
+            "false_alarms_per_basin_season": 1.0,
+            "median_lead_days": null,
+            "median_lead_hours": null,
+            "alert_day_fraction": 0.003,
+            "false_alert_days_per_basin_year": 1.0
+          },
+          "melamchi_bazaar": {
+            "events": 11,
+            "hits": 3,
+            "misses": 8,
+            "false_alarms": 3,
+            "pod": 0.2727,
+            "far": 0.3,
+            "csi": 0.2143,
+            "false_alarms_per_basin_season": 0.5,
+            "median_lead_days": 1.0,
+            "median_lead_hours": 24.0,
+            "alert_day_fraction": 0.0111,
+            "false_alert_days_per_basin_year": 1.5
+          },
+          "rasuwa_bhotekoshi": {
+            "events": 11,
+            "hits": 3,
+            "misses": 8,
+            "false_alarms": 6,
+            "pod": 0.2727,
+            "far": 0.5,
+            "csi": 0.1765,
+            "false_alarms_per_basin_season": 1.0,
+            "median_lead_days": 1.0,
+            "median_lead_hours": 24.0,
+            "alert_day_fraction": 0.0131,
+            "false_alert_days_per_basin_year": 2.3333
+          },
+          "seti_pokhara": {
+            "events": 12,
+            "hits": 5,
+            "misses": 7,
+            "false_alarms": 5,
+            "pod": 0.4167,
+            "far": 0.3846,
+            "csi": 0.2941,
+            "false_alarms_per_basin_season": 0.8333,
+            "median_lead_days": 1.0,
+            "median_lead_hours": 24.0,
+            "alert_day_fraction": 0.0121,
+            "false_alert_days_per_basin_year": 1.3333
+          },
+          "swat_chakdara": {
+            "events": 1,
+            "hits": 0,
+            "misses": 1,
+            "false_alarms": 6,
+            "pod": 0.0,
+            "far": 1.0,
+            "csi": 0.0,
+            "false_alarms_per_basin_season": 1.0,
+            "median_lead_days": null,
+            "median_lead_hours": null,
+            "alert_day_fraction": 0.0046,
+            "false_alert_days_per_basin_year": 1.5
+          },
+          "trishuli_betrawati": {
+            "events": 14,
+            "hits": 5,
+            "misses": 9,
+            "false_alarms": 6,
+            "pod": 0.3571,
+            "far": 0.4615,
+            "csi": 0.25,
+            "false_alarms_per_basin_season": 1.0,
+            "median_lead_days": 1.0,
+            "median_lead_hours": 24.0,
+            "alert_day_fraction": 0.0147,
+            "false_alert_days_per_basin_year": 2.5
+          }
+        }
+      }
+    },
+    "events_by_cost_ratio": {
+      "5": {
+        "events": 81,
+        "hits": 27,
+        "misses": 54,
+        "false_alarms": 38,
+        "pod": 0.3333,
+        "far": 0.4222,
+        "csi": 0.2269,
+        "false_alarms_per_basin_season": 0.5758,
+        "median_lead_days": 3.0,
+        "median_lead_hours": 72.0,
+        "alert_day_fraction": 0.0246,
+        "false_alert_days_per_basin_year": 1.9394
+      },
+      "10": {
+        "events": 81,
+        "hits": 54,
+        "misses": 27,
+        "false_alarms": 78,
+        "pod": 0.6667,
+        "far": 0.6,
+        "csi": 0.3396,
+        "false_alarms_per_basin_season": 1.1818,
+        "median_lead_days": 3.0,
+        "median_lead_hours": 72.0,
+        "alert_day_fraction": 0.0459,
+        "false_alert_days_per_basin_year": 6.0303
+      },
+      "20": {
+        "events": 81,
+        "hits": 73,
+        "misses": 8,
+        "false_alarms": 129,
+        "pod": 0.9012,
+        "far": 0.7457,
+        "csi": 0.3476,
+        "false_alarms_per_basin_season": 1.9545,
+        "median_lead_days": 3.0,
+        "median_lead_hours": 72.0,
+        "alert_day_fraction": 0.0923,
+        "false_alert_days_per_basin_year": 18.9697
+      }
+    },
+    "probabilistic": {
+      "brier": 0.0196,
+      "brier_climatology": 0.0314,
+      "brier_skill_score_vs_climatology": 0.3758,
+      "pr_auc": 0.6432,
+      "pr_auc_climatology": 0.1783,
+      "base_rate": 0.0343,
+      "n": 21725,
+      "reliability": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "n": 20620,
+          "mean_pred": 0.0034,
+          "obs_freq": 0.0091
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "n": 350,
+          "mean_pred": 0.1442,
+          "obs_freq": 0.26
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "n": 174,
+          "mean_pred": 0.2492,
+          "obs_freq": 0.3966
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "n": 158,
+          "mean_pred": 0.3499,
+          "obs_freq": 0.5
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "n": 135,
+          "mean_pred": 0.4518,
+          "obs_freq": 0.6667
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "n": 109,
+          "mean_pred": 0.5437,
+          "obs_freq": 0.7798
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "n": 86,
+          "mean_pred": 0.6469,
+          "obs_freq": 0.7907
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "n": 57,
+          "mean_pred": 0.7507,
+          "obs_freq": 0.807
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "n": 16,
+          "mean_pred": 0.8333,
+          "obs_freq": 0.8125
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "n": 20,
+          "mean_pred": 0.9595,
+          "obs_freq": 0.9
+        }
+      ]
+    },
+    "conformal_coverage": {
+      "t+1": {
+        "nominal": 0.8,
+        "conformal_coverage": 0.7848,
+        "raw_quantile_coverage": 0.7283,
+        "conformal_coverage_above_q2": 0.4041,
+        "n_above_q2": 542
+      },
+      "t+2": {
+        "nominal": 0.8,
+        "conformal_coverage": 0.7853,
+        "raw_quantile_coverage": 0.7279,
+        "conformal_coverage_above_q2": 0.3672,
+        "n_above_q2": 542
+      },
+      "t+3": {
+        "nominal": 0.8,
+        "conformal_coverage": 0.7786,
+        "raw_quantile_coverage": 0.7219,
+        "conformal_coverage_above_q2": 0.3247,
+        "n_above_q2": 542
+      }
+    },
+    "bootstrap_ci": {
+      "pod": {
+        "ci95_low": 0.5682,
+        "ci95_high": 0.7742
+      },
+      "far": {
+        "ci95_low": 0.5076,
+        "ci95_high": 0.6923
+      },
+      "csi": {
+        "ci95_low": 0.2584,
+        "ci95_high": 0.4167
+      },
+      "median_lead_days": {
+        "ci95_low": 3.0,
+        "ci95_high": 4.0
+      },
+      "median_nse_t1": {
+        "ci95_low": 0.9531,
+        "ci95_high": 0.9735
+      }
+    }
+  },
+  "leave_one_basin_out": {
+    "regression": {
+      "t+1": {
+        "overall": {
+          "median_nse": 0.9343,
+          "median_kge": 0.9152,
+          "median_nse_persistence": 0.9587,
+          "median_kge_persistence": 0.9794,
+          "median_nse_climatology": 0.8011,
+          "median_kge_climatology": 0.6577,
+          "median_skill_vs_persistence": 0.1621,
+          "median_skill_vs_climatology": 0.6761,
+          "basins_beating_persistence_nse": 7,
+          "basins": 11
+        },
+        "per_basin": {
+          "bagmati_khokana": {
+            "nse": 0.4193,
+            "kge": 0.4037,
+            "nse_persistence": 0.0573,
+            "kge_persistence": 0.5287,
+            "nse_climatology": 0.3133,
+            "kge_climatology": 0.3558,
+            "skill_vs_persistence": 0.3841,
+            "skill_vs_climatology": 0.1544,
+            "n": 1977
+          },
+          "bhotekoshi_barhabise": {
+            "nse": 0.8497,
+            "kge": 0.6653,
+            "nse_persistence": 0.9081,
+            "kge_persistence": 0.9541,
+            "nse_climatology": 0.7907,
+            "kge_climatology": 0.5863,
+            "skill_vs_persistence": -0.6356,
+            "skill_vs_climatology": 0.2819,
+            "n": 1977
+          },
+          "chitral_chitral": {
+            "nse": 0.9765,
+            "kge": 0.9769,
+            "nse_persistence": 0.9635,
+            "kge_persistence": 0.9817,
+            "nse_climatology": 0.9038,
+            "kge_climatology": 0.9409,
+            "skill_vs_persistence": 0.3568,
+            "skill_vs_climatology": 0.7563,
+            "n": 1977
+          },
+          "hunza_danyore": {
+            "nse": 0.9294,
+            "kge": 0.9549,
+            "nse_persistence": 0.9117,
+            "kge_persistence": 0.9559,
+            "nse_climatology": 0.7821,
+            "kge_climatology": 0.6824,
+            "skill_vs_persistence": 0.2007,
+            "skill_vs_climatology": 0.6761,
+            "n": 1977
+          },
+          "kabul_nowshera": {
+            "nse": 0.9782,
+            "kge": 0.9628,
+            "nse_persistence": 0.9849,
+            "kge_persistence": 0.9924,
+            "nse_climatology": 0.7315,
+            "kge_climatology": 0.8093,
+            "skill_vs_persistence": -0.4454,
+            "skill_vs_climatology": 0.9188,
+            "n": 1977
+          },
+          "kunhar_garhi_habibullah": {
+            "nse": 0.9717,
+            "kge": 0.9765,
+            "nse_persistence": 0.9587,
+            "kge_persistence": 0.9794,
+            "nse_climatology": 0.8426,
+            "kge_climatology": 0.8266,
+            "skill_vs_persistence": 0.3152,
+            "skill_vs_climatology": 0.8205,
+            "n": 1977
+          },
+          "melamchi_bazaar": {
+            "nse": 0.9343,
+            "kge": 0.9152,
+            "nse_persistence": 0.8941,
+            "kge_persistence": 0.9471,
+            "nse_climatology": 0.8065,
+            "kge_climatology": 0.6577,
+            "skill_vs_persistence": 0.3799,
+            "skill_vs_climatology": 0.6606,
+            "n": 1977
+          },
+          "rasuwa_bhotekoshi": {
+            "nse": 0.9092,
+            "kge": 0.7343,
+            "nse_persistence": 0.9642,
+            "kge_persistence": 0.9821,
+            "nse_climatology": 0.8011,
+            "kge_climatology": 0.5353,
+            "skill_vs_persistence": -1.5338,
+            "skill_vs_climatology": 0.5435,
+            "n": 1977
+          },
+          "seti_pokhara": {
+            "nse": 0.8496,
+            "kge": 0.7311,
+            "nse_persistence": 0.9155,
+            "kge_persistence": 0.9578,
+            "nse_climatology": 0.7352,
+            "kge_climatology": 0.613,
+            "skill_vs_persistence": -0.7798,
+            "skill_vs_climatology": 0.4321,
+            "n": 1977
+          },
+          "swat_chakdara": {
+            "nse": 0.991,
+            "kge": 0.9891,
+            "nse_persistence": 0.9895,
+            "kge_persistence": 0.9946,
+            "nse_climatology": 0.9,
+            "kge_climatology": 0.8995,
+            "skill_vs_persistence": 0.1412,
+            "skill_vs_climatology": 0.9097,
+            "n": 1977
+          },
+          "trishuli_betrawati": {
+            "nse": 0.9702,
+            "kge": 0.8896,
+            "nse_persistence": 0.9644,
+            "kge_persistence": 0.9822,
+            "nse_climatology": 0.8462,
+            "kge_climatology": 0.6378,
+            "skill_vs_persistence": 0.1621,
+            "skill_vs_climatology": 0.8062,
+            "n": 1977
+          }
+        }
+      },
+      "t+2": {
+        "overall": {
+          "median_nse": 0.9349,
+          "median_kge": 0.8732,
+          "median_nse_persistence": 0.9257,
+          "median_kge_persistence": 0.9629,
+          "median_nse_climatology": 0.801,
+          "median_kge_climatology": 0.6577,
+          "median_skill_vs_persistence": 0.228,
+          "median_skill_vs_climatology": 0.5554,
+          "basins_beating_persistence_nse": 7,
+          "basins": 11
+        },
+        "per_basin": {
+          "bagmati_khokana": {
+            "nse": 0.3011,
+            "kge": 0.3025,
+            "nse_persistence": -0.1893,
+            "kge_persistence": 0.4054,
+            "nse_climatology": 0.3135,
+            "kge_climatology": 0.3559,
+            "skill_vs_persistence": 0.4123,
+            "skill_vs_climatology": -0.0181,
+            "n": 1976
+          },
+          "bhotekoshi_barhabise": {
+            "nse": 0.8138,
+            "kge": 0.6205,
+            "nse_persistence": 0.8868,
+            "kge_persistence": 0.9434,
+            "nse_climatology": 0.7907,
+            "kge_climatology": 0.5863,
+            "skill_vs_persistence": -0.645,
+            "skill_vs_climatology": 0.1104,
+            "n": 1976
+          },
+          "chitral_chitral": {
+            "nse": 0.9571,
+            "kge": 0.9561,
+            "nse_persistence": 0.9363,
+            "kge_persistence": 0.9681,
+            "nse_climatology": 0.9037,
+            "kge_climatology": 0.9409,
+            "skill_vs_persistence": 0.3263,
+            "skill_vs_climatology": 0.5543,
+            "n": 1976
+          },
+          "hunza_danyore": {
+            "nse": 0.8819,
+            "kge": 0.9009,
+            "nse_persistence": 0.847,
+            "kge_persistence": 0.9235,
+            "nse_climatology": 0.7821,
+            "kge_climatology": 0.6824,
+            "skill_vs_persistence": 0.228,
+            "skill_vs_climatology": 0.4581,
+            "n": 1976
+          },
+          "kabul_nowshera": {
+            "nse": 0.9568,
+            "kge": 0.9426,
+            "nse_persistence": 0.9716,
+            "kge_persistence": 0.9857,
+            "nse_climatology": 0.7314,
+            "kge_climatology": 0.8092,
+            "skill_vs_persistence": -0.5215,
+            "skill_vs_climatology": 0.8394,
+            "n": 1976
+          },
+          "kunhar_garhi_habibullah": {
+            "nse": 0.9438,
+            "kge": 0.943,
+            "nse_persistence": 0.9257,
+            "kge_persistence": 0.9629,
+            "nse_climatology": 0.8425,
+            "kge_climatology": 0.8266,
+            "skill_vs_persistence": 0.2432,
+            "skill_vs_climatology": 0.6429,
+            "n": 1976
+          },
+          "melamchi_bazaar": {
+            "nse": 0.914,
+            "kge": 0.8732,
+            "nse_persistence": 0.8667,
+            "kge_persistence": 0.9334,
+            "nse_climatology": 0.8065,
+            "kge_climatology": 0.6577,
+            "skill_vs_persistence": 0.3545,
+            "skill_vs_climatology": 0.5554,
+            "n": 1976
+          },
+          "rasuwa_bhotekoshi": {
+            "nse": 0.9349,
+            "kge": 0.7904,
+            "nse_persistence": 0.9513,
+            "kge_persistence": 0.9756,
+            "nse_climatology": 0.801,
+            "kge_climatology": 0.5353,
+            "skill_vs_persistence": -0.335,
+            "skill_vs_climatology": 0.673,
+            "n": 1976
+          },
+          "seti_pokhara": {
+            "nse": 0.8601,
+            "kge": 0.7679,
+            "nse_persistence": 0.8825,
+            "kge_persistence": 0.9413,
+            "nse_climatology": 0.7351,
+            "kge_climatology": 0.613,
+            "skill_vs_persistence": -0.191,
+            "skill_vs_climatology": 0.4719,
+            "n": 1976
+          },
+          "swat_chakdara": {
+            "nse": 0.987,
+            "kge": 0.9865,
+            "nse_persistence": 0.9803,
+            "kge_persistence": 0.99,
+            "nse_climatology": 0.8999,
+            "kge_climatology": 0.8995,
+            "skill_vs_persistence": 0.3385,
+            "skill_vs_climatology": 0.8701,
+            "n": 1976
+          },
+          "trishuli_betrawati": {
+            "nse": 0.9571,
+            "kge": 0.8731,
+            "nse_persistence": 0.9494,
+            "kge_persistence": 0.9747,
+            "nse_climatology": 0.8461,
+            "kge_climatology": 0.6378,
+            "skill_vs_persistence": 0.1529,
+            "skill_vs_climatology": 0.7213,
+            "n": 1976
+          }
+        }
+      },
+      "t+3": {
+        "overall": {
+          "median_nse": 0.9205,
+          "median_kge": 0.8652,
+          "median_nse_persistence": 0.8937,
+          "median_kge_persistence": 0.9469,
+          "median_nse_climatology": 0.801,
+          "median_kge_climatology": 0.6577,
+          "median_skill_vs_persistence": 0.2519,
+          "median_skill_vs_climatology": 0.4954,
+          "basins_beating_persistence_nse": 8,
+          "basins": 11
+        },
+        "per_basin": {
+          "bagmati_khokana": {
+            "nse": 0.2578,
+            "kge": 0.2647,
+            "nse_persistence": -0.3007,
+            "kge_persistence": 0.3498,
+            "nse_climatology": 0.314,
+            "kge_climatology": 0.3564,
+            "skill_vs_persistence": 0.4293,
+            "skill_vs_climatology": -0.082,
+            "n": 1975
+          },
+          "bhotekoshi_barhabise": {
+            "nse": 0.7803,
+            "kge": 0.5868,
+            "nse_persistence": 0.8763,
+            "kge_persistence": 0.9382,
+            "nse_climatology": 0.7906,
+            "kge_climatology": 0.5863,
+            "skill_vs_persistence": -0.7763,
+            "skill_vs_climatology": -0.0495,
+            "n": 1975
+          },
+          "chitral_chitral": {
+            "nse": 0.9393,
+            "kge": 0.9401,
+            "nse_persistence": 0.91,
+            "kge_persistence": 0.955,
+            "nse_climatology": 0.9037,
+            "kge_climatology": 0.9409,
+            "skill_vs_persistence": 0.3256,
+            "skill_vs_climatology": 0.3696,
+            "n": 1975
+          },
+          "hunza_danyore": {
+            "nse": 0.8485,
+            "kge": 0.8684,
+            "nse_persistence": 0.7914,
+            "kge_persistence": 0.8957,
+            "nse_climatology": 0.782,
+            "kge_climatology": 0.6824,
+            "skill_vs_persistence": 0.2735,
+            "skill_vs_climatology": 0.3047,
+            "n": 1975
+          },
+          "kabul_nowshera": {
+            "nse": 0.9395,
+            "kge": 0.9319,
+            "nse_persistence": 0.9576,
+            "kge_persistence": 0.9787,
+            "nse_climatology": 0.7312,
+            "kge_climatology": 0.8091,
+            "skill_vs_persistence": -0.427,
+            "skill_vs_climatology": 0.7751,
+            "n": 1975
+          },
+          "kunhar_garhi_habibullah": {
+            "nse": 0.9205,
+            "kge": 0.9371,
+            "nse_persistence": 0.8937,
+            "kge_persistence": 0.9469,
+            "nse_climatology": 0.8425,
+            "kge_climatology": 0.8266,
+            "skill_vs_persistence": 0.2519,
+            "skill_vs_climatology": 0.4954,
+            "n": 1975
+          },
+          "melamchi_bazaar": {
+            "nse": 0.901,
+            "kge": 0.8554,
+            "nse_persistence": 0.8491,
+            "kge_persistence": 0.9246,
+            "nse_climatology": 0.8064,
+            "kge_climatology": 0.6577,
+            "skill_vs_persistence": 0.3439,
+            "skill_vs_climatology": 0.4886,
+            "n": 1975
+          },
+          "rasuwa_bhotekoshi": {
+            "nse": 0.9279,
+            "kge": 0.7804,
+            "nse_persistence": 0.9426,
+            "kge_persistence": 0.9713,
+            "nse_climatology": 0.801,
+            "kge_climatology": 0.5353,
+            "skill_vs_persistence": -0.2568,
+            "skill_vs_climatology": 0.6376,
+            "n": 1975
+          },
+          "seti_pokhara": {
+            "nse": 0.873,
+            "kge": 0.8375,
+            "nse_persistence": 0.8575,
+            "kge_persistence": 0.9288,
+            "nse_climatology": 0.7351,
+            "kge_climatology": 0.6129,
+            "skill_vs_persistence": 0.1086,
+            "skill_vs_climatology": 0.5206,
+            "n": 1975
+          },
+          "swat_chakdara": {
+            "nse": 0.9828,
+            "kge": 0.9857,
+            "nse_persistence": 0.9701,
+            "kge_persistence": 0.9849,
+            "nse_climatology": 0.8999,
+            "kge_climatology": 0.8995,
+            "skill_vs_persistence": 0.4237,
+            "skill_vs_climatology": 0.8278,
+            "n": 1975
+          },
+          "trishuli_betrawati": {
+            "nse": 0.95,
+            "kge": 0.8652,
+            "nse_persistence": 0.9396,
+            "kge_persistence": 0.9698,
+            "nse_climatology": 0.8461,
+            "kge_climatology": 0.6378,
+            "skill_vs_persistence": 0.1711,
+            "skill_vs_climatology": 0.6749,
+            "n": 1975
+          }
+        }
+      }
+    },
+    "events": {
+      "overall": {
+        "events": 81,
+        "hits": 53,
+        "misses": 28,
+        "false_alarms": 91,
+        "pod": 0.6543,
+        "far": 0.5987,
+        "csi": 0.3081,
+        "false_alarms_per_basin_season": 1.3788,
+        "median_lead_days": 3.0,
+        "median_lead_hours": 72.0,
+        "alert_day_fraction": 0.0523,
+        "false_alert_days_per_basin_year": 8.1212
+      },
+      "per_basin": {
+        "bagmati_khokana": {
+          "events": 2,
+          "hits": 0,
+          "misses": 2,
+          "false_alarms": 11,
+          "pod": 0.0,
+          "far": 0.9167,
+          "csi": 0.0,
+          "false_alarms_per_basin_season": 1.8333,
+          "median_lead_days": null,
+          "median_lead_hours": null,
+          "alert_day_fraction": 0.0197,
+          "false_alert_days_per_basin_year": 6.3333
+        },
+        "bhotekoshi_barhabise": {
+          "events": 17,
+          "hits": 12,
+          "misses": 5,
+          "false_alarms": 9,
+          "pod": 0.7059,
+          "far": 0.36,
+          "csi": 0.4615,
+          "false_alarms_per_basin_season": 1.5,
+          "median_lead_days": 3.0,
+          "median_lead_hours": 72.0,
+          "alert_day_fraction": 0.0809,
+          "false_alert_days_per_basin_year": 14.1667
+        },
+        "chitral_chitral": {
+          "events": 3,
+          "hits": 3,
+          "misses": 0,
+          "false_alarms": 6,
+          "pod": 1.0,
+          "far": 0.6667,
+          "csi": 0.3333,
+          "false_alarms_per_basin_season": 1.0,
+          "median_lead_days": 2.0,
+          "median_lead_hours": 48.0,
+          "alert_day_fraction": 0.0248,
+          "false_alert_days_per_basin_year": 6.3333
+        },
+        "hunza_danyore": {
+          "events": 6,
+          "hits": 5,
+          "misses": 1,
+          "false_alarms": 13,
+          "pod": 0.8333,
+          "far": 0.7647,
+          "csi": 0.2632,
+          "false_alarms_per_basin_season": 2.1667,
+          "median_lead_days": 4.0,
+          "median_lead_hours": 96.0,
+          "alert_day_fraction": 0.0485,
+          "false_alert_days_per_basin_year": 10.5
+        },
+        "kabul_nowshera": {
+          "events": 3,
+          "hits": 1,
+          "misses": 2,
+          "false_alarms": 2,
+          "pod": 0.3333,
+          "far": 0.5,
+          "csi": 0.2,
+          "false_alarms_per_basin_season": 0.3333,
+          "median_lead_days": 4.0,
+          "median_lead_hours": 96.0,
+          "alert_day_fraction": 0.0228,
+          "false_alert_days_per_basin_year": 1.5
+        },
+        "kunhar_garhi_habibullah": {
+          "events": 1,
+          "hits": 0,
+          "misses": 1,
+          "false_alarms": 8,
+          "pod": 0.0,
+          "far": 0.8889,
+          "csi": 0.0,
+          "false_alarms_per_basin_season": 1.3333,
+          "median_lead_days": null,
+          "median_lead_hours": null,
+          "alert_day_fraction": 0.0091,
+          "false_alert_days_per_basin_year": 2.8333
+        },
+        "melamchi_bazaar": {
+          "events": 11,
+          "hits": 3,
+          "misses": 8,
+          "false_alarms": 11,
+          "pod": 0.2727,
+          "far": 0.6471,
+          "csi": 0.1364,
+          "false_alarms_per_basin_season": 1.8333,
+          "median_lead_days": 1.0,
+          "median_lead_hours": 24.0,
+          "alert_day_fraction": 0.0116,
+          "false_alert_days_per_basin_year": 2.0
+        },
+        "rasuwa_bhotekoshi": {
+          "events": 11,
+          "hits": 8,
+          "misses": 3,
+          "false_alarms": 1,
+          "pod": 0.7273,
+          "far": 0.1429,
+          "csi": 0.6667,
+          "false_alarms_per_basin_season": 0.1667,
+          "median_lead_days": 7.5,
+          "median_lead_hours": 180.0,
+          "alert_day_fraction": 0.135,
+          "false_alert_days_per_basin_year": 4.1667
+        },
+        "seti_pokhara": {
+          "events": 12,
+          "hits": 12,
+          "misses": 0,
+          "false_alarms": 19,
+          "pod": 1.0,
+          "far": 0.76,
+          "csi": 0.3871,
+          "false_alarms_per_basin_season": 3.1667,
+          "median_lead_days": 3.5,
+          "median_lead_hours": 84.0,
+          "alert_day_fraction": 0.1496,
+          "false_alert_days_per_basin_year": 37.1667
+        },
+        "swat_chakdara": {
+          "events": 1,
+          "hits": 1,
+          "misses": 0,
+          "false_alarms": 8,
+          "pod": 1.0,
+          "far": 0.8889,
+          "csi": 0.1111,
+          "false_alarms_per_basin_season": 1.3333,
+          "median_lead_days": 2.0,
+          "median_lead_hours": 48.0,
+          "alert_day_fraction": 0.0101,
+          "false_alert_days_per_basin_year": 2.5
+        },
+        "trishuli_betrawati": {
+          "events": 14,
+          "hits": 8,
+          "misses": 6,
+          "false_alarms": 3,
+          "pod": 0.5714,
+          "far": 0.1667,
+          "csi": 0.4706,
+          "false_alarms_per_basin_season": 0.5,
+          "median_lead_days": 2.0,
+          "median_lead_hours": 48.0,
+          "alert_day_fraction": 0.0632,
+          "false_alert_days_per_basin_year": 1.8333
+        }
+      }
+    },
+    "probabilistic": {
+      "brier": 0.0253,
+      "brier_climatology": 0.0314,
+      "brier_skill_score_vs_climatology": 0.1928,
+      "pr_auc": 0.4543,
+      "pr_auc_climatology": 0.1783,
+      "base_rate": 0.0343,
+      "n": 21725,
+      "reliability": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.1,
+          "n": 20425,
+          "mean_pred": 0.0038,
+          "obs_freq": 0.0081
+        },
+        {
+          "bin_low": 0.1,
+          "bin_high": 0.2,
+          "n": 429,
+          "mean_pred": 0.1419,
+          "obs_freq": 0.2914
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.3,
+          "n": 201,
+          "mean_pred": 0.2476,
+          "obs_freq": 0.4726
+        },
+        {
+          "bin_low": 0.3,
+          "bin_high": 0.4,
+          "n": 166,
+          "mean_pred": 0.3466,
+          "obs_freq": 0.6205
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.5,
+          "n": 143,
+          "mean_pred": 0.4458,
+          "obs_freq": 0.7063
+        },
+        {
+          "bin_low": 0.5,
+          "bin_high": 0.6,
+          "n": 82,
+          "mean_pred": 0.5455,
+          "obs_freq": 0.5976
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.7,
+          "n": 35,
+          "mean_pred": 0.6456,
+          "obs_freq": 0.5143
+        },
+        {
+          "bin_low": 0.7,
+          "bin_high": 0.8,
+          "n": 37,
+          "mean_pred": 0.7587,
+          "obs_freq": 0.4054
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.9,
+          "n": 107,
+          "mean_pred": 0.8596,
+          "obs_freq": 0.2617
+        },
+        {
+          "bin_low": 0.9,
+          "bin_high": 1.0,
+          "n": 100,
+          "mean_pred": 0.9269,
+          "obs_freq": 0.47
+        }
+      ]
+    },
+    "bootstrap_ci": {
+      "pod": {
+        "ci95_low": 0.5373,
+        "ci95_high": 0.779
+      },
+      "far": {
+        "ci95_low": 0.4957,
+        "ci95_high": 0.705
+      },
+      "csi": {
+        "ci95_low": 0.2256,
+        "ci95_high": 0.3918
+      },
+      "median_lead_days": {
+        "ci95_low": 3.0,
+        "ci95_high": 4.0
+      },
+      "median_nse_t1": {
+        "ci95_low": 0.9251,
+        "ci95_high": 0.9598
+      }
+    }
+  },
+  "shap_mean_abs": {
+    "q_lag1": 0.6491,
+    "doy_cos": 0.3543,
+    "q_mean_7d": 0.1605,
+    "q_log_lag1": 0.1437,
+    "q_lag5": 0.1067,
+    "t_mean_lag1": 0.0956,
+    "q_lag3": 0.0871,
+    "q_lag2": 0.0837,
+    "q2_over_scale": 0.0606,
+    "degree_days_30d": 0.058,
+    "rain_sum_1d": 0.057,
+    "q_lag7": 0.0567,
+    "degree_days_7d": 0.0391,
+    "doy_sin": 0.0318,
+    "rain_max_1h_t": 0.0295,
+    "q_lag14": 0.0295,
+    "sm_7_28_lag1": 0.0276,
+    "q_rise_1d": 0.0264,
+    "snowfall_sum_30d_lag1": 0.0259,
+    "lon": 0.0238,
+    "lat": 0.0236,
+    "rain_sum_30d": 0.0201,
+    "rain_sum_14d": 0.0194,
+    "rain_max_1h_3d": 0.0175,
+    "rain_sum_7d": 0.015,
+    "q_max_30d": 0.0108,
+    "q_rise_3d_ratio": 0.0092,
+    "rain_sum_3d": 0.0089,
+    "sm_0_7_lag1": 0.0065,
+    "log_scale": 0.0056,
+    "snowfall_sum_3d": 0.0033
+  }
+}
