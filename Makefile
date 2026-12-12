@@ -6,7 +6,7 @@ export PYTHONPATH := src
 export TF_USE_LEGACY_KERAS := 1
 export TF_CPP_MIN_LOG_LEVEL := 2
 
-.PHONY: all setup data features train evaluate edge demo report test clean-processed
+.PHONY: video all setup data features train evaluate edge demo report test clean-processed
 
 all: data features train evaluate edge demo report test
 
@@ -45,6 +45,9 @@ report:
 	$(PY) -m himal_siren.report.feasibility > /dev/null
 	$(PY) -m himal_siren.report.render
 	$(PY) -m himal_siren.report.check_numbers
+
+video:
+	$(PY) -m himal_siren.report.video
 
 test:
 	$(PY) -m pytest
