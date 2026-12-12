@@ -43,8 +43,10 @@ Done since the first handoff:
   the demo message cards flickering at every slider step (the fade-in restarted on each redraw);
   fixed in demo/app.js. The slot version failed once because the first run's web server kept its
   port; fixed (server_close, address reuse). Output now forced to standard-range yuv420p.
-- Re-render of BOTH versions started after these fixes (`make video`, about 25 minutes). If the
-  session ended before it finished, just run `make video` again: everything else is committed.
+- Re-render of BOTH versions after these fixes: DONE (`make video`, exit 0).
+  report/video.mp4 2:45.00 (29 MB) and report/video_with_news_slot.mp4 2:50.00 (30 MB),
+  1920x1080, 30 fps, H.264 yuv420p. Frame check: title, slot card, satellite, demo scenes with the
+  reviewed Nepali EVACUATE card rendering correctly, numbers slides. No voice-over yet (silent).
 
 
 How to finish the video (Salina): record report/voiceover_script.md in one take, then run
