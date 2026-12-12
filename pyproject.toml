@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "himal-siren"
+version = "0.1.0"
+description = "Offline-first flash flood and GLOF early warning for small mountain catchments in Nepal and northern Pakistan."
+readme = "README.md"
+requires-python = ">=3.9"  # target 3.11; built and tested on 3.9 (see OVERNIGHT_LOG.md)
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pyarrow>=14",
+    "requests>=2.31",
+    "pyyaml>=6",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+ml = ["scikit-learn>=1.4", "lightgbm>=4.3", "shap>=0.45"]
+edge = ["tensorflow>=2.15"]
+api = ["fastapi>=0.110", "uvicorn>=0.29"]
+report = ["jinja2>=3.1"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
