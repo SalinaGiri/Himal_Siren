@@ -110,7 +110,7 @@ Latest working tag: **v0-safety-net** (also v1-models at 1957f7b, v2-edge at 030
      node nearest the breach washed away (tests "silence is a signal").
    - Both clearly labelled SYNTHETIC, with the real event only as the template.
 
-## Phase A and B progress (02:30 to 03:10)
+## Phase A and B progress (02:30 to 03:00)
 
 - Edge layer committed (f7e5e46), firmware sketch (dab40dd), API (d09364a), diagrams (2303fcc).
 - ERA5 download finished at 02:49 (all 90 chunks, within the daily budget); `make data` rerun from
@@ -144,7 +144,7 @@ Latest working tag: **v0-safety-net** (also v1-models at 1957f7b, v2-edge at 030
 
 (updated below as the run finishes)
 
-### Salina's three additions (03:40 to 04:15)
+### Salina's three additions (done by 03:06)
 
 1. **Inspiration:** stored verbatim in report/inspiration.md and inserted into report and devpost
    (commit fa1d59b). Sindhupalchok connection: one sentence in report Section 2.
