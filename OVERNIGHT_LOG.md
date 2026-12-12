@@ -5,7 +5,7 @@ bottom of each section. Times are Shanghai time, 2026-12-13.
 
 ## HANDOFF (read this first)
 
-Latest working tag: **v0-safety-net** (plus v1-models, v2-edge). Everything on main is committed
+Latest working tag: **v4-report-draft** (also v0-safety-net, v1-models, v2-edge, v3-demo). Tasks a, b and d are done; task c (video) is in progress, see below. Everything on main is committed
 and `pytest` passes (102 tests at the last full run). The report, devpost and README render with
 `make report` and pass the number-traceability check (results/number_check.json).
 
@@ -248,7 +248,7 @@ alarm episodes on validation).
 
 | Check | Result | Evidence |
 |---|---|---|
-| Fresh clone + `make all` + `make test` | PENDING (see below) | fresh clone in the scratchpad, sharing only the cached raw API responses and the venv |
+| Fresh clone + `make all` + `make test` | PASS | fresh `git clone` in the scratchpad, sharing only the cached raw API responses (data/raw) and the venv: `make all` exit 0, 102 tests passed, and results/metrics.json, edge_metrics.json and backtest.json are byte-identical to the main copy. Not tested: a cold run without the API cache (hours, rate-limited) |
 | Every number in report, devpost, README traces to results/*.json | PASS | `make report` runs report/check_numbers.py: 0 unexplained numbers (results/number_check.json). Whitelist: design constants, section numbers, "18650" battery format |
 | No em dashes anywhere | PASS | grep over all tracked text files: none (the test that checks messages now uses a — escape) |
 | Every external fact has a source in report/sources.md | PASS with caveats | items we could not open are marked "URL to verify" (ICIMOD, UNDP GLOF-II, Nature, ESP32 datasheet); prices and power figures are "estimate, to verify" |

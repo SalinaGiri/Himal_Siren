@@ -18,9 +18,9 @@ PY="${PY:-$ROOT/.venv/bin/python}"
 FFMPEG="${FFMPEG:-$("$PY" -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())' 2>/dev/null || command -v ffmpeg)}"
 
 if [[ "$MODE" == "--with-slot" ]]; then
-  VIDEO="$ROOT/report/video_with_news_slot.mp4"; OUT="$ROOT/report/video_final_with_news_slot.mp4"
+  VIDEO="${VIDEO_IN:-$ROOT/report/video_with_news_slot.mp4}"; OUT="${VIDEO_OUT:-$ROOT/report/video_final_with_news_slot.mp4}"
 else
-  VIDEO="$ROOT/report/video.mp4"; OUT="$ROOT/report/video_final.mp4"
+  VIDEO="${VIDEO_IN:-$ROOT/report/video.mp4}"; OUT="${VIDEO_OUT:-$ROOT/report/video_final.mp4}"
 fi
 [[ -f "$VIDEO" ]] || { echo "missing $VIDEO: run make video first"; exit 1; }
 
