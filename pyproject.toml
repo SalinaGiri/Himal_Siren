@@ -20,7 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 ml = ["scikit-learn>=1.4", "lightgbm>=4.3", "shap>=0.45"]
-edge = ["tensorflow>=2.15"]
+edge = ["tensorflow==2.16.2", "tf-keras==2.16.0"]
 api = ["fastapi>=0.110", "uvicorn>=0.29"]
 report = ["jinja2>=3.1"]
 dev = ["pytest>=8"]

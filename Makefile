@@ -3,6 +3,8 @@
 PY ?= .venv/bin/python
 export PYTHONHASHSEED := 0
 export PYTHONPATH := src
+export TF_USE_LEGACY_KERAS := 1
+export TF_CPP_MIN_LOG_LEVEL := 2
 
 .PHONY: all setup data features train evaluate edge demo report test clean-processed
 
@@ -22,16 +24,16 @@ data:
 # Steps below are implemented in later build prompts. They fail loudly until then,
 # so `make all` can never silently skip a step.
 features:
-	@echo "features: not implemented yet (Prompt 2)"; exit 1
+	$(PY) -m himal_siren.features.build
 
 train:
-	@echo "train: not implemented yet (Prompt 3)"; exit 1
+	$(PY) -m himal_siren.models.train
 
 evaluate:
-	@echo "evaluate: not implemented yet (Prompt 3)"; exit 1
+	$(PY) -m himal_siren.models.evaluate
 
 edge:
-	@echo "edge: not implemented yet (Prompt 4)"; exit 1
+	$(PY) -m himal_siren.edge.train_edge
 
 demo:
 	@echo "demo: not implemented yet (Prompt 5)"; exit 1

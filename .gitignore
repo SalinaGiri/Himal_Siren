@@ -7,3 +7,4 @@ __pycache__/
 # raw API cache is reproducible with `make data`
 data/raw/**/*.parquet
 data/processed/*.parquet
+results/models/
