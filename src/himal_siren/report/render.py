@@ -21,7 +21,7 @@ RESULT_FILES = {
     "metrics": "metrics.json", "thr": "threshold_selection.json", "bt": "backtest.json", "edge": "edge_metrics.json",
     "scen": "edge_scenarios_summary.json", "ke": "known_events.json", "gap": "glofas_vs_reported.json",
     "flash": "flash_index_case_study.json", "cells": "cell_verification.json", "dq": "data_quality.json",
-    "train": "train_info.json", "feat": "features_meta.json", "levels": "flood_levels.json", "rasuwa": "rasuwa_case.json", "feas": "feasibility.json", "sat": "sentinel_scenes.json",
+    "train": "train_info.json", "feat": "features_meta.json", "levels": "flood_levels.json", "rasuwa": "rasuwa_case.json", "feas": "feasibility.json", "clinv": "climatology_investigation.json", "sat": "sentinel_scenes.json",
 }
 
 
