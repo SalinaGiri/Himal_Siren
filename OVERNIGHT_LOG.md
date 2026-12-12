@@ -25,16 +25,22 @@ Done (src/himal_siren/report/video.py):
   frame through the iframe), Playwright screenshots piped to ffmpeg (libx264, 1920x1080, 30 fps).
   Preview frames checked by eye: slides, demo iframes, Devanagari all render correctly.
 
-Not done:
-- Full render of report/video.mp4 (never run end to end; about 4,950 frames, expect 10 to 20 min).
-- The 5-second "news footage" slot after the hook, and the two versions (with and without slot).
-- scripts/add_voiceover.sh (ffmpeg: silenceremove at start and end, loudnorm I=-16 TP=-1.5 LRA=11,
-  merge into video_final.mp4, burn subtitles) and the SRT generator from video_script.md
-  (bundled ffmpeg from imageio-ffmpeg has subtitles/libass, loudnorm, silenceremove, xfade: checked).
-- `make video` target.
-- Not yet committed before this handoff: demo fixes (all captured events as replays; the "first
-  alert" line now uses the backtest definition, so Trishuli shows 2024-07-05 like the report).
-  Committed together with this handoff.
+Done since the first handoff:
+- 5-second news-footage slot right after the hook (placeholder card, no narration). Two versions:
+  report/video.mp4 (2:45, no slot) and report/video_with_news_slot.mp4 (2:50).
+  report/video_script.md has start and end columns for both versions.
+- scripts/script_to_srt.py (subtitles from the video_script.md table, either version) and
+  scripts/add_voiceover.sh (trim silence, loudnorm -16 LUFS, pad audio to the video length, burn
+  subtitles -> report/video_final.mp4 or video_final_with_news_slot.mp4). Tested end to end on a
+  synthetic clip (two bugs fixed: an apad/-shortest hang and a silent pipefail exit).
+- `make video` renders both versions. The MP4 files are git-ignored (large); rebuild with
+  `make video`.
+- Full render: see "Video render" below for the result.
+
+How to finish the video (Salina): record report/voiceover_script.md in one take, then run
+`scripts/add_voiceover.sh voice.m4a` (and `--with-slot` for the version with news footage; pause
+5 s after the title line). To use real news footage, replace the slot in an editor or tell the
+next session which licensed clip to cut in.
 
 ### Remaining tasks, in priority order
 
@@ -42,8 +48,7 @@ a. Rerun `make edge` so results/edge_scenarios.json carries the new Nepali texts
    re-renders messages from the current templates), rebuild the demo, tag **v3-demo**.
 b. DRAFT marking check, final QA pass/fail list, "3 weakest points" in this log, re-render the
    report, tag **v4-report-draft**. Keep the report at 12 pages (Salina: 12 is fine).
-c. Finish the video: render video.mp4, add the 5-second news-footage slot right after the hook and
-   render both versions, write scripts/add_voiceover.sh and the SRT generator, `make video`.
+c. Video: code complete; check the rendered files (see "Video render") and record the voice-over.
 d. Investigate why climatology beats the model on event CSI (test: 0.59 vs 0.34), on the
    VALIDATION split only: threshold choice, a model plus climatology blend, the event and
    false-alarm definitions. Change final test results only if justified on validation, and report
