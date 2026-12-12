@@ -1,0 +1,48 @@
+@font-face { font-family: "Noto Sans Devanagari"; src: url("fonts/NotoSansDevanagari-Regular.ttf") format("truetype"); }
+:root { --ink:#1d2733; --muted:#5d6b7a; --line:#d9e0e7; --blue:#1f4e79; --bg:#f6f8fa;
+  --NORMAL:#3a7d44; --WATCH:#c9a227; --WARNING:#d9822b; --EVACUATE:#c0392b; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Noto Sans", "Noto Naskh Arabic", sans-serif; color:var(--ink); background:var(--bg); }
+header { display:flex; justify-content:space-between; align-items:center; padding:12px 24px; background:#0f2236; color:white; position:sticky; top:0; z-index:1000; }
+.brand { font-weight:700; font-size:20px; letter-spacing:.3px; }
+.logo { color:#7fb3e6; }
+.draft { font-size:11px; background:#c0392b; padding:2px 6px; border-radius:4px; margin-left:8px; vertical-align:middle; }
+nav button { background:none; border:none; color:#c9d6e3; font-size:14px; padding:8px 12px; cursor:pointer; border-radius:6px; }
+nav button.active, nav button:hover { background:#1f3a57; color:white; }
+main { max-width:1200px; margin:0 auto; padding:16px 24px 40px; }
+.tab { display:none; } .tab.active { display:block; }
+h2 { margin:8px 0 6px; }
+.lede { color:var(--muted); max-width:900px; }
+.grid2 { display:grid; grid-template-columns: 1.3fr 1fr; gap:20px; align-items:start; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+#map { height:460px; border-radius:10px; border:1px solid var(--line); }
+.tbl { border-collapse:collapse; width:100%; font-size:13px; background:white; border-radius:8px; overflow:hidden; }
+.tbl th, .tbl td { padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; }
+.tbl th { background:#eef2f6; font-weight:600; }
+.badge { display:inline-block; padding:2px 8px; border-radius:10px; color:white; font-size:12px; font-weight:600; }
+.controls { display:flex; gap:10px; align-items:center; margin:8px 0; flex-wrap:wrap; }
+.controls input[type=range] { flex:1; min-width:200px; }
+select, .controls button { font-size:14px; padding:6px 10px; border-radius:6px; border:1px solid var(--line); background:white; cursor:pointer; }
+.mono { font-family: ui-monospace, Menlo, monospace; } .small { font-size:12px; color:var(--muted); }
+.note { color:var(--muted); font-size:13px; max-width:1000px; }
+svg.chart { width:100%; background:white; border:1px solid var(--line); border-radius:10px; }
+.level { font-size:28px; font-weight:800; color:white; text-align:center; padding:14px; border-radius:10px; margin-bottom:10px; transition: background .4s; }
+.level.NORMAL { background:var(--NORMAL); } .level.WATCH { background:var(--WATCH); } .level.WARNING { background:var(--WARNING); } .level.EVACUATE { background:var(--EVACUATE); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { filter: brightness(1.25); } }
+.msgs { display:flex; flex-direction:column; gap:8px; }
+.msg { background:white; border:1px solid var(--line); border-left:4px solid var(--blue); padding:8px 10px; border-radius:6px; font-size:14px; animation: fadein .5s; }
+.msg .lang { font-size:11px; color:var(--muted); text-transform:uppercase; }
+.msg.rtl { direction:rtl; text-align:right; }
+.msg .review { font-size:11px; color:#c0392b; }
+@keyframes fadein { from { opacity:0; transform: translateY(6px);} to { opacity:1; transform:none; } }
+.synth { background:#7030a0; color:white; font-size:12px; padding:2px 8px; border-radius:4px; vertical-align:middle; }
+.netstate { margin-bottom:10px; }
+.pill { display:inline-block; padding:3px 10px; border-radius:12px; font-size:12px; color:white; margin-right:4px; }
+.pill.up { background:#3a7d44; } .pill.down { background:#c0392b; }
+.cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap:12px; margin:12px 0; }
+.card { background:white; border:1px solid var(--line); border-radius:10px; padding:12px; }
+.card .v { font-size:24px; font-weight:800; color:var(--blue); } .card .k { font-size:12px; color:var(--muted); }
+.card .ci { font-size:12px; color:var(--muted); }
+footer { text-align:center; font-size:12px; color:var(--muted); padding:20px; }
+.axis { stroke:#9aa7b4; stroke-width:1; } .gridl { stroke:#eef2f6; }
+.lbl { font-size:11px; fill:#5d6b7a; }
