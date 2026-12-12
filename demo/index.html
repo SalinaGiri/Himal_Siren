@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Himal Siren demo</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">▲</span> Himal Siren <span class="draft" id="draftTag">DRAFT</span></div>
+  <nav>
+    <button data-tab="map" class="active">Basins</button>
+    <button data-tab="replay">Event replay</button>
+    <button data-tab="edge">Edge replay (synthetic)</button>
+    <button data-tab="validation">Validation</button>
+  </nav>
+</header>
+<main>
+  <section id="tab-map" class="tab active">
+    <h2>Basins and risk level</h2>
+    <p class="lede">Offline-first flash flood and glacial lake outburst warnings for mountain catchments in Nepal and northern Pakistan.
+      Risk level shown is the alert engine's level for the last forecast in the record (<span id="mapDate"></span>), from real model outputs.</p>
+    <div class="grid2">
+      <div id="map"></div>
+      <table id="basinTable" class="tbl"></table>
+    </div>
+  </section>
+
+  <section id="tab-replay" class="tab">
+    <h2>Event replay</h2>
+    <div class="controls">
+      <select id="replaySel"></select>
+      <button id="replayPlay">▶ Play</button>
+      <input type="range" id="replaySlider" min="0" max="0" value="0">
+      <span id="replayDate" class="mono"></span>
+    </div>
+    <p id="replayNote" class="note"></p>
+    <div class="grid2">
+      <div><svg class="chart" id="replayChart" viewBox="0 0 640 340"></svg></div>
+      <div>
+        <div id="replayLevel" class="level NORMAL">NORMAL</div>
+        <div id="replayMsgs" class="msgs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-edge" class="tab">
+    <h2>Edge replay <span class="synth">SYNTHETIC</span></h2>
+    <div class="controls">
+      <select id="edgeSel"></select>
+      <button id="edgePlay">▶ Play</button>
+      <input type="range" id="edgeSlider" min="0" max="0" value="0">
+      <span id="edgeTime" class="mono"></span>
+    </div>
+    <p id="edgeNote" class="note"></p>
+    <div class="grid2">
+      <div><svg class="chart" id="edgeChart" viewBox="0 0 640 340"></svg></div>
+      <div>
+        <div class="netstate"><span id="cloudState" class="pill up">cloud up</span> <span id="meshState" class="pill up">mesh up</span> <span id="nodeU" class="pill up">upstream node reporting</span></div>
+        <div id="edgeLevel" class="level NORMAL">NORMAL</div>
+        <div id="edgeMode" class="mono small"></div>
+        <div id="edgeMsgs" class="msgs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-validation" class="tab">
+    <h2>Validation: real metrics, baselines and confidence intervals</h2>
+    <p class="note">All numbers are read from results/*.json produced by <code>make evaluate</code> and <code>make edge</code>. Target is GloFAS v4 reanalysis discharge, not gauge observations.</p>
+    <div id="validation"></div>
+  </section>
+</main>
+<footer>Data: GloFAS v4 and ERA5 via Open-Meteo. Edge results are SYNTHETIC (simulated sensors driven by real ERA5 rain). Urdu and Pashto messages are machine drafts that need native review.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
