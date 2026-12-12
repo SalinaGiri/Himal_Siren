@@ -106,3 +106,10 @@ def test_render_all_clear_only_after_alert():
     assert out[0]["text"].startswith("The flood danger") and out[1]["review_status"].startswith("machine")
     ev = M.render(Level.EVACUATE, Level.WARNING, "Bagmati", M.LANGS_BY_COUNTRY["Nepal"])
     assert "Bagmati" in ev[0]["text"] and ev[0]["lang"] == "ne"
+
+
+def test_upstream_burst_raises_warning_but_not_in_local_only_mode():
+    s = step(State(), Evidence(upstream_burst=True))
+    assert s.level == Level.WARNING and "burst" in s.reasons[0]
+    s = step(State(), Evidence(upstream_burst=True, mesh_up=False, cloud_up=False))
+    assert s.level == Level.NORMAL  # a burst packet cannot arrive without the mesh

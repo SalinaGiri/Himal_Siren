@@ -67,6 +67,7 @@ class Evidence:
     cloud_prob: float | None = None  # P(exceed 2-year level in next 1 to 3 days)
     edge_score: float | None = None  # max surge score over reporting nodes (or own node in mode C)
     silent_while_rising: bool = False  # a node went quiet while upstream stage was rising
+    upstream_burst: bool = False  # an upstream node sent a burst-mode rapid-rise packet (minute-level check)
 
 
 @dataclass
@@ -101,6 +102,10 @@ def target_level(ev: Evidence, th: Thresholds, mode: str) -> tuple[Level, list[s
         if edge_lvl > Level.NORMAL:
             why.append(f"edge surge score {e:.2f}")
         lvl = max(lvl, edge_lvl)
+    if ev.upstream_burst and mode != Mode.LOCAL_ONLY:
+        # burst packet: the node saw a fast rise between its 15-minute reports and sent at once
+        why.append("upstream node rapid-rise burst packet")
+        lvl = max(lvl, Level.WARNING)
     if ev.silent_while_rising and mode != Mode.LOCAL_ONLY:
         # silence is a signal: a node lost on rising water is treated as evidence, not missing data
         sil = Level.EVACUATE if (ev.cloud_prob or 0) >= th.cloud_warning or lvl >= Level.WARNING else Level.WARNING
