@@ -26,6 +26,9 @@ code { font-size: 8.6pt; }
 <p><img alt="What daily GloFAS and ERA5 rainfall saw" src="../figures/rasuwa_what_was_seen.png" /></p>
 <p class="fig">Figure 1. Daily GloFAS discharge (operational seamless_v4 series, which is forecast-driven, because the reanalysis ends in May 2025) and ERA5 rainfall around the 2025 and 2026 Rasuwa floods (red lines). Neither shows the floods.</p>
 
+<p><img alt="Before and after" src="../figures/rasuwa_before_after.png" /></p>
+<p class="fig">Figure 2. The Bhote Koshi valley from Rasuwagadhi to Syaphrubesi, 30 November 2025 and 30 November 2026 (Sentinel-2, same season and time of day, same contrast stretch). After the flood the bright active channel is much wider along the whole reach, consistent with fresh sediment and scoured banks (our visual reading, not a measurement). The white patch on the right of the 2026 image is seasonal snow. Contains modified Copernicus Sentinel data 2025/2026. Scene IDs in report/sources.md.</p>
+
 <p>What the global data saw: at our Rasuwa Bhote Koshi cell, daily GloFAS discharge on 26 August 2026 was 122 m3/s, 0.98 times the median of the previous month: no signal. ERA5 rainfall in the three days up to the flood was 12.4 mm, around the 70th percentile of the training years: no rainfall trigger either. The 2025 outburst looks the same (1.56 times the prior median). A surge that starts as ice, rock or a lake failing above the border, with no unusual rain, is invisible to daily models by construction. The only thing that can see it in time is something in or next to the river, upstream, that keeps working when the network does not. That is the edge layer of Himal Siren.</p>
 <h2>2. Problem understanding</h2>
 <p><strong>Close to home.</strong> Two of our basins, the Melamchi and the Bhote Koshi at Barhabise, are in Sindhupalchok, the district the author of this project comes from.</p>
@@ -63,7 +66,7 @@ code { font-size: 8.6pt; }
 </table>
 <p><strong>The reality gap.</strong> We checked what GloFAS v4, the global flood model behind many national systems, shows for two well documented floods.</p>
 <p><img alt="GloFAS vs reported" src="../figures/glofas_vs_reported.png" /></p>
-<p class="fig">Figure 2. GloFAS daily discharge vs reported peak flows. Reported values are sourced in report/sources.md.</p>
+<p class="fig">Figure 3. GloFAS daily discharge vs reported peak flows. Reported values are sourced in report/sources.md.</p>
 
 <table>
 <thead>
@@ -103,7 +106,7 @@ code { font-size: 8.6pt; }
 </ol>
 <h2>4. System architecture</h2>
 <p><img alt="Architecture" src="../figures/architecture.png" /></p>
-<p class="fig">Figure 3. Himal Siren architecture. Red dashed paths keep working when the network fails.</p>
+<p class="fig">Figure 4. Himal Siren architecture. Red dashed paths keep working when the network fails.</p>
 
 <p><strong>Cloud layer.</strong> Daily ingestion of GloFAS v4 discharge and ERA5 rainfall, snowfall, soil moisture and temperature (Open-Meteo APIs); leakage-safe features; LightGBM regressors for discharge 1, 2 and 3 days ahead; quantile models calibrated with split-conformal prediction for 80% intervals; and a classifier for "exceeds the 2-year level in the next 1 to 3 days". A FastAPI service exposes <code>/forecast</code>, <code>/alerts</code>, <code>/backtest</code>, <code>/edge/simulate</code>, <code>/validation</code> and <code>/health</code>.</p>
 <p><strong>Edge layer.</strong> An ESP32 LoRa board with an ultrasonic or radar stage sensor, solar panel and battery. Every 15 minutes it takes a median of 5 pings, keeps an 8-hour window in RTC memory, and runs a tiny 1D CNN (int8, 1697 parameters, 6,992 bytes) that scores "danger level within the next 2 hours". Between reports it checks the river every minute for burst mode. It sends readings and scores over LoRa to a village gateway, and drives its own siren relay when it can no longer hear the gateway (3 missed acknowledgements). The firmware sketch is in <code>firmware/</code> (written, not yet compiled on hardware).</p>
@@ -136,7 +139,7 @@ code { font-size: 8.6pt; }
 </tbody>
 </table>
 <p><img alt="Degraded modes" src="../figures/degraded_modes.png" /></p>
-<p class="fig">Figure 4. Alert levels and degraded modes.</p>
+<p class="fig">Figure 5. Alert levels and degraded modes.</p>
 
 <h2>5. Data</h2>
 <table>
@@ -338,7 +341,7 @@ code { font-size: 8.6pt; }
 <p><strong>Unseen rivers.</strong> Trained without a basin and tested on it, the model keeps a similar POD (0.65) but beats persistence on discharge in only 7 of 11 basins (median NSE 0.934). It still uses the held-out river's own training-period mean flow for scaling, so this is "a new river with some history", not a truly ungauged one.</p>
 <p><strong>Uncertainty.</strong> Conformal 80% intervals cover 78.5% of test days overall, but only 40.4% of days above the 2-year level: the intervals are too narrow exactly when it matters. This is a known limitation of a single, global calibration and is listed in Section 9.</p>
 <p><img src="../figures/threshold_tradeoff.png" alt="Threshold trade-off" style="width:55%"></p>
-<p class="fig">Figure 5. Probability of detection vs false alarm ratio on the validation years, and the thresholds chosen for each cost ratio.</p>
+<p class="fig">Figure 6. Probability of detection vs false alarm ratio on the validation years, and the thresholds chosen for each cost ratio.</p>
 
 <h3>7.3 Backtests: floods it caught and floods it missed</h3>
 <table>
@@ -391,7 +394,7 @@ code { font-size: 8.6pt; }
 </table>
 <p>The two showcase floods we had hoped to use (Kabul at Nowshera, August 2022; Bagmati, September 2024) were <strong>missed</strong>: both only just crossed the 2-year level in GloFAS, and the model's probability stayed below the threshold. The long leads on some monsoon events reflect events that last for weeks, not a week of skill. Swat 2022 and Melamchi 2021 cannot be backtested at all, because GloFAS does not show them (Section 2).</p>
 <p><img alt="Backtest" src="../figures/backtest_trishuli_betrawati_2024-07-12.png" /></p>
-<p class="fig">Figure 6. Trishuli, July 2024 (test period). Note that the 1-day forecast follows the sharp peak a day late: daily models are slow on fast rises.</p>
+<p class="fig">Figure 7. Trishuli, July 2024 (test period). Note that the 1-day forecast follows the sharp peak a day late: daily models are slow on fast rises.</p>
 
 <h3>7.4 A rainfall flash flood index (qualitative case study)</h3>
 <p>For flash floods that GloFAS misses, we built a simple index from rainfall intensity (1-hour and 24-hour, day t) and antecedent soil moisture (day t-1), with thresholds set on training-year percentiles and never tuned on any event. Results are a case study, not a skill score:</p>
@@ -507,7 +510,7 @@ code { font-size: 8.6pt; }
 </table>
 <p>In B and C the upstream node is destroyed within a single 15-minute interval. In our first version it therefore never reported a rise, the silence rule could not fire, and the village was warned only after the water arrived. Burst mode changed this: the node's last packet raises WARNING across the mesh immediately. In C, EVACUATE still comes only when the water reaches the village; giving EVACUATE on a large burst alone would add up to 45 minutes, but we have no data to set that threshold and did not tune one on this scenario.</p>
 <p><img alt="Scenario C" src="../figures/edge_scenario_C_rasuwa_2026_type.png" /></p>
-<p class="fig">Figure 7. SYNTHETIC scenario C (Rasuwa 2026 type). Real ERA5 rain; simulated river and sensors.</p>
+<p class="fig">Figure 8. SYNTHETIC scenario C (Rasuwa 2026 type). Real ERA5 rain; simulated river and sensors.</p>
 
 <p><strong>Fits on the ESP32.</strong> The int8 model is 6,992 bytes, with an upper bound of 1,976 bytes for activations, against 520 KB of SRAM on the ESP32.</p>
 <h2>8. Real-world feasibility</h2>

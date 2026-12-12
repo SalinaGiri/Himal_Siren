@@ -42,6 +42,10 @@ We open with this event because it is the clearest picture of the problem we are
 
 <p class="fig">Figure 1. Daily GloFAS discharge (operational seamless_v4 series, which is forecast-driven, because the reanalysis ends in May 2025) and ERA5 rainfall around the 2025 and 2026 Rasuwa floods (red lines). Neither shows the floods.</p>
 
+![Before and after](../figures/rasuwa_before_after.png)
+
+<p class="fig">Figure 2. The Bhote Koshi valley from Rasuwagadhi to Syaphrubesi, 30 November 2025 and 30 November 2026 (Sentinel-2, same season and time of day, same contrast stretch). After the flood the bright active channel is much wider along the whole reach, consistent with fresh sediment and scoured banks (our visual reading, not a measurement). The white patch on the right of the 2026 image is seasonal snow. Contains modified Copernicus Sentinel data 2025/2026. Scene IDs in report/sources.md.</p>
+
 What the global data saw: at our Rasuwa Bhote Koshi cell, daily GloFAS discharge on 26 August 2026 was {{ ras.basins.rasuwa_bhotekoshi.seamless_q_on_day_m3s|n(0) }} m3/s, {{ ras.basins.rasuwa_bhotekoshi.ratio_peak_to_prior_median|n(2) }} times the median of the previous month: no signal. ERA5 rainfall in the three days up to the flood was {{ ras.basins.rasuwa_bhotekoshi.rain_3day_to_event_mm|n(1) }} mm, around the {{ ras.basins.rasuwa_bhotekoshi.rain_3day_pctile_vs_training_daily_3day|n(0) }}th percentile of the training years: no rainfall trigger either. The 2025 outburst looks the same ({{ ras25.basins.rasuwa_bhotekoshi.ratio_peak_to_prior_median|n(2) }} times the prior median). A surge that starts as ice, rock or a lake failing above the border, with no unusual rain, is invisible to daily models by construction. The only thing that can see it in time is something in or next to the river, upstream, that keeps working when the network does not. That is the edge layer of Himal Siren.
 
 ## 2. Problem understanding
@@ -62,7 +66,7 @@ What the global data saw: at our Rasuwa Bhote Koshi cell, daily GloFAS discharge
 
 ![GloFAS vs reported](../figures/glofas_vs_reported.png)
 
-<p class="fig">Figure 2. GloFAS daily discharge vs reported peak flows. Reported values are sourced in report/sources.md.</p>
+<p class="fig">Figure 3. GloFAS daily discharge vs reported peak flows. Reported values are sourced in report/sources.md.</p>
 
 | Flood | Reported peak | Where | GloFAS peak at our cell | Underestimate |
 |---|---|---|---|---|
@@ -84,7 +88,7 @@ Neither flood even crossed GloFAS's own 2-year level at our cells. This is not a
 
 ![Architecture](../figures/architecture.png)
 
-<p class="fig">Figure 3. Himal Siren architecture. Red dashed paths keep working when the network fails.</p>
+<p class="fig">Figure 4. Himal Siren architecture. Red dashed paths keep working when the network fails.</p>
 
 **Cloud layer.** Daily ingestion of GloFAS v4 discharge and ERA5 rainfall, snowfall, soil moisture and temperature (Open-Meteo APIs); leakage-safe features; LightGBM regressors for discharge 1, 2 and 3 days ahead; quantile models calibrated with split-conformal prediction for 80% intervals; and a classifier for "exceeds the 2-year level in the next 1 to 3 days". A FastAPI service exposes `/forecast`, `/alerts`, `/backtest`, `/edge/simulate`, `/validation` and `/health`.
 
@@ -102,7 +106,7 @@ Neither flood even crossed GloFAS's own 2-year level at our cells. This is not a
 
 ![Degraded modes](../figures/degraded_modes.png)
 
-<p class="fig">Figure 4. Alert levels and degraded modes.</p>
+<p class="fig">Figure 5. Alert levels and degraded modes.</p>
 
 ## 5. Data
 
@@ -159,7 +163,7 @@ The 95% bootstrap interval (resampling basin-years) for the 1-day median NSE is 
 
 <img src="../figures/threshold_tradeoff.png" alt="Threshold trade-off" style="width:55%">
 
-<p class="fig">Figure 5. Probability of detection vs false alarm ratio on the validation years, and the thresholds chosen for each cost ratio.</p>
+<p class="fig">Figure 6. Probability of detection vs false alarm ratio on the validation years, and the thresholds chosen for each cost ratio.</p>
 
 ### 7.3 Backtests: floods it caught and floods it missed
 
@@ -173,7 +177,7 @@ The two showcase floods we had hoped to use (Kabul at Nowshera, August 2022; Bag
 
 ![Backtest](../figures/backtest_trishuli_betrawati_2024-07-12.png)
 
-<p class="fig">Figure 6. Trishuli, July 2024 (test period). Note that the 1-day forecast follows the sharp peak a day late: daily models are slow on fast rises.</p>
+<p class="fig">Figure 7. Trishuli, July 2024 (test period). Note that the 1-day forecast follows the sharp peak a day late: daily models are slow on fast rises.</p>
 
 ### 7.4 A rainfall flash flood index (qualitative case study)
 
@@ -214,7 +218,7 @@ In B and C the upstream node is destroyed within a single 15-minute interval. In
 
 ![Scenario C](../figures/edge_scenario_C_rasuwa_2026_type.png)
 
-<p class="fig">Figure 7. SYNTHETIC scenario C (Rasuwa 2026 type). Real ERA5 rain; simulated river and sensors.</p>
+<p class="fig">Figure 8. SYNTHETIC scenario C (Rasuwa 2026 type). Real ERA5 rain; simulated river and sensors.</p>
 
 **Fits on the ESP32.** The int8 model is {{ e.model.tflite_int8_bytes|n(0) }} bytes, with an upper bound of {{ e.model.ram.activation_bytes_upper_bound|n(0) }} bytes for activations, against {{ e.model.esp32_sram_kb }} KB of SRAM on the ESP32.
 
