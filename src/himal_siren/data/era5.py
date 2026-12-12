@@ -71,6 +71,8 @@ def catchment_daily(points: list[pd.DataFrame]) -> pd.DataFrame:
     out["temperature_2m_min"] = t.min()
     out["temperature_2m_max"] = t.max()
     for v in ["soil_moisture_0_to_7cm", "soil_moisture_7_to_28cm", "snow_depth"]:
-        out[f"{v}_mean"] = primary[v].groupby(pday).mean()
+        # ERA5 has tiny negative values (to about -0.004) over very dry soils (e.g. the Kabul point):
+        # a reanalysis artifact, clipped to 0 here so physical bounds hold.
+        out[f"{v}_mean"] = primary[v].clip(lower=0).groupby(pday).mean()
     out.index.name = "date"
     return out.reset_index()

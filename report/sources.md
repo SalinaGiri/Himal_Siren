@@ -75,6 +75,43 @@ then picked by rule from the data (see `data/basins.yaml`).
 - ReliefWeb situation report: https://reliefweb.int/report/nepal/updates-flooding-seti-river-situation-report-01
 - Note: the death toll differs between sources (about 72 per NASA, lower figures elsewhere).
 
+### Rasuwa Bhote Koshi glacial lake outburst, 8 July 2025
+
+- Kathmandu Post, 11 July 2025, "Supraglacial lake outburst in Tibet caused Bhotekoshi flooding":
+  https://kathmandupost.com/province-no-3/2025/07/11/supraglacial-lake-outburst-in-tibet-caused-bhotekoshi-flooding
+  Facts used: flood on Tuesday morning at Rasuwagadhi (the date 8 July 2025 is inferred from "Tuesday");
+  cause a supraglacial lake outburst in Tibet at about 5,150 m, about 36 km upstream of Rasuwagadhi
+  (Department of Hydrology and Meteorology preliminary analysis; ICIMOD); at least 9 dead and 19
+  unaccounted for (Nepal Police, as reported on 11 July 2025); the Friendship Bridge was swept away.
+
+### Rasuwa flash flood, 26 August 2026 (Bhote Koshi into the Trishuli)
+
+- UNICEF Nepal Humanitarian Situation Report No. 5, 22 September 2026 (read directly from the PDF):
+  https://www.unicef.org/media/184566/file/Nepal-Humanitarian-Situation-Report-No.5,-22-September-2026.pdf
+  (identical file also at https://www.unicef.org/nepal/media/31591/file/Nepal-Humanitarian-Situation-Report-No.5,-22-September-2026.pdf).
+  Facts used, all "as of 22 September 2026": government authorities reported 1,451 deaths and 5,705
+  people missing (the report cites NDRRMA, "Rasuwa-Bhotekoshi Flood: Search, Rescue and Relief
+  Response, Situation Report #21", 22 September 2026). 84,270 people affected, including 32,021
+  children and 1,854 persons with disabilities, in 17 municipalities across 6 districts (Flash Appeal
+  estimates of 4 September 2026; the report notes numbers may change).
+- WMO news, "Flood tragedy in Nepal highlights cross-border and cascading risks", updated 27 August 2026:
+  https://wmo.int/media/news/flood-tragedy-nepal-highlights-cross-border-and-cascading-risks
+  Facts used: preliminary trigger an avalanche of ice and rocks in the Tibet Autonomous Region of
+  China near the Nepal border, under investigation by ICIMOD and partners; debris possibly entered
+  the Lende Khola (a Bhote Koshi tributary), a temporary landslide dam not confirmed; persistent heavy
+  rainfall in Nepal over the preceding ten days; the Trishuli at Galchhi rose by up to 9 m within 30
+  minutes and by 7 m at Malekhu; several Trishuli gauges were damaged or washed away.
+- UN Nepal / OCHA Flash Update No. 3, 28 August 2026:
+  https://nepal.un.org/sites/default/files/2026-09/Nepal_Rasuwa_Flood_Flash_Update_3_28_August_2026.pdf
+  Facts used: flash floods swept down the Trishuli corridor into Rasuwa, Nuwakot, Dhading and Gorkha
+  districts on 26 August 2026. The time of day is not stated in any source we could read, so all
+  timings in the SYNTHETIC edge scenario C are design choices (estimate, to verify).
+- Not readable from this machine (recorded for transparency): ICIMOD press release
+  https://www.icimod.org/press-release/major-flash-flood-sweeps-through-nepals-rasuwa-district-raising-fears-of-further-downstream-flooding/
+  (HTTP 403), the Copernicus GloFAS news page (empty response) and an ADRC PDF (TLS error). Search
+  summaries suggest ICIMOD's view of the origin may differ from the WMO preliminary account; we
+  therefore describe the trigger only as "preliminary" and "under investigation".
+
 ## Facts mentioned in basin descriptions, not yet sourced (estimate, to verify)
 
 - Bhote Koshi GLOF events in 1981 and 2016.

@@ -1,0 +1,154 @@
+[
+  {
+    "event": "pakistan_2010",
+    "basin": "swat_chakdara",
+    "window": [
+      "2010-07-27",
+      "2010-08-06"
+    ],
+    "peak_discharge": 611.35,
+    "peak_date": "2010-07-30",
+    "pre_event_30d_median": 292.37,
+    "peak_over_pre_median": 2.09,
+    "peak_percentile_full_record": 99.96,
+    "is_annual_max": true,
+    "annual_max_that_year": 611.35,
+    "annual_max_date": "2010-07-30",
+    "max_3day_rain_mm": 352.4,
+    "max_3day_rain_percentile": 99.99,
+    "verdict": "clear spike"
+  },
+  {
+    "event": "pakistan_2010",
+    "basin": "kabul_nowshera",
+    "window": [
+      "2010-07-27",
+      "2010-08-06"
+    ],
+    "peak_discharge": 3068.02,
+    "peak_date": "2010-07-29",
+    "pre_event_30d_median": 1280.1,
+    "peak_over_pre_median": 2.4,
+    "peak_percentile_full_record": 99.97,
+    "is_annual_max": false,
+    "annual_max_that_year": 3096.42,
+    "annual_max_date": "2010-08-09",
+    "max_3day_rain_mm": 149.7,
+    "max_3day_rain_percentile": 99.99,
+    "verdict": "clear spike"
+  },
+  {
+    "event": "pakistan_2010",
+    "basin": "chitral_chitral",
+    "window": [
+      "2010-07-27",
+      "2010-08-06"
+    ],
+    "peak_discharge": 466.74,
+    "peak_date": "2010-08-06",
+    "pre_event_30d_median": 217.54,
+    "peak_over_pre_median": 2.15,
+    "peak_percentile_full_record": 99.22,
+    "is_annual_max": false,
+    "annual_max_that_year": 532.33,
+    "annual_max_date": "2010-08-08",
+    "max_3day_rain_mm": 89.8,
+    "max_3day_rain_percentile": 99.99,
+    "verdict": "clear spike"
+  },
+  {
+    "event": "melamchi_2021",
+    "basin": "melamchi_bazaar",
+    "window": [
+      "2021-06-13",
+      "2021-06-19"
+    ],
+    "peak_discharge": 47.98,
+    "peak_date": "2021-06-15",
+    "pre_event_30d_median": 19.99,
+    "peak_over_pre_median": 2.4,
+    "peak_percentile_full_record": 74.45,
+    "is_annual_max": false,
+    "annual_max_that_year": 224.94,
+    "annual_max_date": "2021-07-01",
+    "max_3day_rain_mm": 78.5,
+    "max_3day_rain_percentile": 92.34,
+    "verdict": "weak or partial signal"
+  },
+  {
+    "event": "swat_2022",
+    "basin": "swat_chakdara",
+    "window": [
+      "2022-08-24",
+      "2022-08-31"
+    ],
+    "peak_discharge": 251.93,
+    "peak_date": "2022-08-29",
+    "pre_event_30d_median": 202.94,
+    "peak_over_pre_median": 1.24,
+    "peak_percentile_full_record": 90.34,
+    "is_annual_max": true,
+    "annual_max_that_year": 251.93,
+    "annual_max_date": "2022-08-29",
+    "max_3day_rain_mm": 83.9,
+    "max_3day_rain_percentile": 98.62,
+    "verdict": "not detected"
+  },
+  {
+    "event": "swat_2022",
+    "basin": "kabul_nowshera",
+    "window": [
+      "2022-08-24",
+      "2022-08-31"
+    ],
+    "peak_discharge": 1591.21,
+    "peak_date": "2022-08-30",
+    "pre_event_30d_median": 905.78,
+    "peak_over_pre_median": 1.76,
+    "peak_percentile_full_record": 96.87,
+    "is_annual_max": true,
+    "annual_max_that_year": 1591.21,
+    "annual_max_date": "2022-08-30",
+    "max_3day_rain_mm": 40.7,
+    "max_3day_rain_percentile": 99.15,
+    "verdict": "weak or partial signal"
+  },
+  {
+    "event": "kathmandu_2024",
+    "basin": "bagmati_khokana",
+    "window": [
+      "2024-09-26",
+      "2024-09-30"
+    ],
+    "peak_discharge": 662.74,
+    "peak_date": "2024-09-28",
+    "pre_event_30d_median": 43.8,
+    "peak_over_pre_median": 15.13,
+    "peak_percentile_full_record": 99.84,
+    "is_annual_max": true,
+    "annual_max_that_year": 662.74,
+    "annual_max_date": "2024-09-28",
+    "max_3day_rain_mm": 364.0,
+    "max_3day_rain_percentile": 99.89,
+    "verdict": "clear spike"
+  },
+  {
+    "event": "seti_2012",
+    "basin": "seti_pokhara",
+    "window": [
+      "2012-05-04",
+      "2012-05-07"
+    ],
+    "peak_discharge": 16.58,
+    "peak_date": "2012-05-04",
+    "pre_event_30d_median": 25.09,
+    "peak_over_pre_median": 0.66,
+    "peak_percentile_full_record": 21.29,
+    "is_annual_max": false,
+    "annual_max_that_year": 332.43,
+    "annual_max_date": "2012-08-02",
+    "max_3day_rain_mm": 2.9,
+    "max_3day_rain_percentile": 20.62,
+    "verdict": "not detected"
+  }
+]

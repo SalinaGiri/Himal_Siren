@@ -170,4 +170,20 @@ BASIN_SPECS: list[dict] = [
             {"name": "Naran (upper Kunhar)", "lat": 34.95, "lon": 73.75},
         ],
     },
+    {
+        "id": "rasuwa_bhotekoshi",
+        "published_mean_q_m3s": None,
+        "river": "Bhote Koshi (Rasuwa, Kyirong)",
+        "station": "Rasuwagadhi",
+        "country": "Nepal",
+        "station_lat": 28.276,
+        "station_lon": 85.378,
+        "approx_area_km2": 2100,
+        "why": "Added: the Rasuwa Bhote Koshi flows from Kyirong (Tibet) past Rasuwagadhi into the Trishuli "
+        "at Syaphrubesi. Site of the 8 July 2025 glacial lake outburst and the 26 August 2026 flash flood. "
+        "Not the Sindhupalchok Bhote Koshi (bhotekoshi_barhabise), which is a different river.",
+        "era5_points": [
+            {"name": "Kyirong valley (upper catchment, Tibet)", "lat": 28.55, "lon": 85.30},
+        ],
+    },
 ]

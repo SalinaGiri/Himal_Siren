@@ -1,0 +1,697 @@
+{
+  "definition": "Index for basin b on day t (all thresholds are per-basin percentiles of TRAINING years only,\n1997 to 2014; they were fixed before looking at any event and are not tuned on them):",
+  "events": [
+    {
+      "event": "pakistan_2010",
+      "basin": "swat_chakdara",
+      "reported_date": "2010-07-29",
+      "mechanism": "extreme monsoon rainfall (record 274 mm in 24 h at Peshawar)",
+      "case_study": false,
+      "max_level_on_or_before_reported_date": "HIGH",
+      "first_high": "2010-07-28",
+      "first_elevated_or_high": "2010-07-28",
+      "day_before_variant_max_level": "HIGH",
+      "daily": [
+        {
+          "date": "2010-07-22",
+          "intensity_pctile": 85.6,
+          "antecedent_pctile": 52.8,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-23",
+          "intensity_pctile": 54.7,
+          "antecedent_pctile": 57.5,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-24",
+          "intensity_pctile": 76.4,
+          "antecedent_pctile": 42.7,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-25",
+          "intensity_pctile": 45.3,
+          "antecedent_pctile": 31.5,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-26",
+          "intensity_pctile": 87.7,
+          "antecedent_pctile": 26.8,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-27",
+          "intensity_pctile": 99.9,
+          "antecedent_pctile": 35.5,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-28",
+          "intensity_pctile": 100.0,
+          "antecedent_pctile": 84.8,
+          "level": "HIGH"
+        },
+        {
+          "date": "2010-07-29",
+          "intensity_pctile": 100.0,
+          "antecedent_pctile": 100.0,
+          "level": "HIGH"
+        },
+        {
+          "date": "2010-07-30",
+          "intensity_pctile": 99.8,
+          "antecedent_pctile": 100.0,
+          "level": "HIGH"
+        }
+      ]
+    },
+    {
+      "event": "pakistan_2010",
+      "basin": "kabul_nowshera",
+      "reported_date": "2010-07-29",
+      "mechanism": "extreme monsoon rainfall (record 274 mm in 24 h at Peshawar)",
+      "case_study": false,
+      "max_level_on_or_before_reported_date": "HIGH",
+      "first_high": "2010-07-29",
+      "first_elevated_or_high": "2010-07-29",
+      "day_before_variant_max_level": "LOW",
+      "daily": [
+        {
+          "date": "2010-07-22",
+          "intensity_pctile": 59.3,
+          "antecedent_pctile": 55.7,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-23",
+          "intensity_pctile": 59.3,
+          "antecedent_pctile": 51.5,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-24",
+          "intensity_pctile": 48.0,
+          "antecedent_pctile": 40.0,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-25",
+          "intensity_pctile": 70.4,
+          "antecedent_pctile": 29.2,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-26",
+          "intensity_pctile": 91.3,
+          "antecedent_pctile": 25.0,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-27",
+          "intensity_pctile": 99.9,
+          "antecedent_pctile": 24.4,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-28",
+          "intensity_pctile": 100.0,
+          "antecedent_pctile": 39.6,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-29",
+          "intensity_pctile": 100.0,
+          "antecedent_pctile": 99.9,
+          "level": "HIGH"
+        },
+        {
+          "date": "2010-07-30",
+          "intensity_pctile": 54.6,
+          "antecedent_pctile": 100.0,
+          "level": "LOW"
+        }
+      ]
+    },
+    {
+      "event": "pakistan_2010",
+      "basin": "chitral_chitral",
+      "reported_date": "2010-07-29",
+      "mechanism": "extreme monsoon rainfall (record 274 mm in 24 h at Peshawar)",
+      "case_study": false,
+      "max_level_on_or_before_reported_date": "HIGH",
+      "first_high": "2010-07-29",
+      "first_elevated_or_high": "2010-07-29",
+      "day_before_variant_max_level": "LOW",
+      "daily": [
+        {
+          "date": "2010-07-22",
+          "intensity_pctile": 96.5,
+          "antecedent_pctile": 23.3,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-23",
+          "intensity_pctile": 83.8,
+          "antecedent_pctile": 34.5,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-24",
+          "intensity_pctile": 82.6,
+          "antecedent_pctile": 39.3,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-25",
+          "intensity_pctile": 73.1,
+          "antecedent_pctile": 32.0,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-26",
+          "intensity_pctile": 57.6,
+          "antecedent_pctile": 29.6,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-27",
+          "intensity_pctile": 97.4,
+          "antecedent_pctile": 24.3,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-28",
+          "intensity_pctile": 100.0,
+          "antecedent_pctile": 21.7,
+          "level": "LOW"
+        },
+        {
+          "date": "2010-07-29",
+          "intensity_pctile": 100.0,
+          "antecedent_pctile": 91.9,
+          "level": "HIGH"
+        },
+        {
+          "date": "2010-07-30",
+          "intensity_pctile": 84.2,
+          "antecedent_pctile": 99.4,
+          "level": "LOW"
+        }
+      ]
+    },
+    {
+      "event": "melamchi_2021",
+      "basin": "melamchi_bazaar",
+      "reported_date": "2021-06-15",
+      "mechanism": "monsoon rain plus landslide-dam breach upstream, debris flow",
+      "case_study": true,
+      "max_level_on_or_before_reported_date": "ELEVATED",
+      "first_high": null,
+      "first_elevated_or_high": "2021-06-12",
+      "day_before_variant_max_level": "ELEVATED",
+      "daily": [
+        {
+          "date": "2021-06-08",
+          "intensity_pctile": 86.1,
+          "antecedent_pctile": 63.6,
+          "level": "LOW"
+        },
+        {
+          "date": "2021-06-09",
+          "intensity_pctile": 94.4,
+          "antecedent_pctile": 68.3,
+          "level": "LOW"
+        },
+        {
+          "date": "2021-06-10",
+          "intensity_pctile": 87.3,
+          "antecedent_pctile": 75.1,
+          "level": "LOW"
+        },
+        {
+          "date": "2021-06-11",
+          "intensity_pctile": 82.9,
+          "antecedent_pctile": 92.5,
+          "level": "LOW"
+        },
+        {
+          "date": "2021-06-12",
+          "intensity_pctile": 95.6,
+          "antecedent_pctile": 79.5,
+          "level": "ELEVATED"
+        },
+        {
+          "date": "2021-06-13",
+          "intensity_pctile": 80.7,
+          "antecedent_pctile": 89.4,
+          "level": "LOW"
+        },
+        {
+          "date": "2021-06-14",
+          "intensity_pctile": 94.9,
+          "antecedent_pctile": 87.7,
+          "level": "LOW"
+        },
+        {
+          "date": "2021-06-15",
+          "intensity_pctile": 95.8,
+          "antecedent_pctile": 89.8,
+          "level": "ELEVATED"
+        },
+        {
+          "date": "2021-06-16",
+          "intensity_pctile": 77.4,
+          "antecedent_pctile": 99.0,
+          "level": "LOW"
+        }
+      ]
+    },
+    {
+      "event": "swat_2022",
+      "basin": "swat_chakdara",
+      "reported_date": "2022-08-26",
+      "mechanism": "extreme monsoon rainfall",
+      "case_study": true,
+      "max_level_on_or_before_reported_date": "ELEVATED",
+      "first_high": null,
+      "first_elevated_or_high": "2022-08-20",
+      "day_before_variant_max_level": "ELEVATED",
+      "daily": [
+        {
+          "date": "2022-08-19",
+          "intensity_pctile": 54.8,
+          "antecedent_pctile": 88.9,
+          "level": "LOW"
+        },
+        {
+          "date": "2022-08-20",
+          "intensity_pctile": 95.1,
+          "antecedent_pctile": 82.3,
+          "level": "ELEVATED"
+        },
+        {
+          "date": "2022-08-21",
+          "intensity_pctile": 83.6,
+          "antecedent_pctile": 93.1,
+          "level": "LOW"
+        },
+        {
+          "date": "2022-08-22",
+          "intensity_pctile": 52.7,
+          "antecedent_pctile": 95.6,
+          "level": "LOW"
+        },
+        {
+          "date": "2022-08-23",
+          "intensity_pctile": 65.6,
+          "antecedent_pctile": 86.5,
+          "level": "LOW"
+        },
+        {
+          "date": "2022-08-24",
+          "intensity_pctile": 98.7,
+          "antecedent_pctile": 79.1,
+          "level": "ELEVATED"
+        },
+        {
+          "date": "2022-08-25",
+          "intensity_pctile": 98.9,
+          "antecedent_pctile": 92.8,
+          "level": "ELEVATED"
+        },
+        {
+          "date": "2022-08-26",
+          "intensity_pctile": 96.1,
+          "antecedent_pctile": 99.6,
+          "level": "ELEVATED"
+        },
+        {
+          "date": "2022-08-27",
+          "intensity_pctile": 89.8,
+          "antecedent_pctile": 96.5,
+          "level": "LOW"
+        }
+      ]
+    },
+    {
+      "event": "swat_2022",
+      "basin": "kabul_nowshera",
+      "reported_date": "2022-08-26",
+      "mechanism": "extreme monsoon rainfall",
+      "case_study": true,
+      "max_level_on_or_before_reported_date": "HIGH",
+      "first_high": "2022-08-20",
+      "first_elevated_or_high": "2022-08-20",
+      "day_before_variant_max_level": "HIGH",
+      "daily": [
+        {
+          "date": "2022-08-19",
+          "intensity_pctile": 70.4,
+          "antecedent_pctile": 87.6,
+          "level": "LOW"
+        },
+        {
+          "date": "2022-08-20",
+          "intensity_pctile": 99.1,
+          "antecedent_pctile": 83.8,
+          "level": "HIGH"
+        },
+        {
+          "date": "2022-08-21",
+          "intensity_pctile": 91.9,
+          "antecedent_pctile": 85.6,
+          "level": "LOW"
+        },
+        {
+          "date": "2022-08-22",
+          "intensity_pctile": 90.2,
+          "antecedent_pctile": 95.2,
+          "level": "LOW"
+        },
+        {
+          "date": "2022-08-23",
+          "intensity_pctile": 88.0,
+          "antecedent_pctile": 91.5,
+          "level": "LOW"
+        },
+        {
+          "date": "2022-08-24",
+          "intensity_pctile": 96.4,
+          "antecedent_pctile": 89.4,
+          "level": "ELEVATED"
+        },
+        {
+          "date": "2022-08-25",
+          "intensity_pctile": 99.3,
+          "antecedent_pctile": 87.6,
+          "level": "HIGH"
+        },
+        {
+          "date": "2022-08-26",
+          "intensity_pctile": 99.1,
+          "antecedent_pctile": 99.3,
+          "level": "HIGH"
+        },
+        {
+          "date": "2022-08-27",
+          "intensity_pctile": 78.6,
+          "antecedent_pctile": 99.2,
+          "level": "LOW"
+        }
+      ]
+    },
+    {
+      "event": "kathmandu_2024",
+      "basin": "bagmati_khokana",
+      "reported_date": "2024-09-28",
+      "mechanism": "record 24 h rainfall in the Kathmandu valley",
+      "case_study": false,
+      "max_level_on_or_before_reported_date": "HIGH",
+      "first_high": "2024-09-27",
+      "first_elevated_or_high": "2024-09-26",
+      "day_before_variant_max_level": "HIGH",
+      "daily": [
+        {
+          "date": "2024-09-21",
+          "intensity_pctile": 65.6,
+          "antecedent_pctile": 66.7,
+          "level": "LOW"
+        },
+        {
+          "date": "2024-09-22",
+          "intensity_pctile": 34.9,
+          "antecedent_pctile": 72.4,
+          "level": "LOW"
+        },
+        {
+          "date": "2024-09-23",
+          "intensity_pctile": 90.8,
+          "antecedent_pctile": 63.6,
+          "level": "LOW"
+        },
+        {
+          "date": "2024-09-24",
+          "intensity_pctile": 84.4,
+          "antecedent_pctile": 65.3,
+          "level": "LOW"
+        },
+        {
+          "date": "2024-09-25",
+          "intensity_pctile": 86.5,
+          "antecedent_pctile": 69.3,
+          "level": "LOW"
+        },
+        {
+          "date": "2024-09-26",
+          "intensity_pctile": 98.8,
+          "antecedent_pctile": 89.4,
+          "level": "ELEVATED"
+        },
+        {
+          "date": "2024-09-27",
+          "intensity_pctile": 99.6,
+          "antecedent_pctile": 99.7,
+          "level": "HIGH"
+        },
+        {
+          "date": "2024-09-28",
+          "intensity_pctile": 99.8,
+          "antecedent_pctile": 99.9,
+          "level": "HIGH"
+        },
+        {
+          "date": "2024-09-29",
+          "intensity_pctile": 62.1,
+          "antecedent_pctile": 99.8,
+          "level": "LOW"
+        }
+      ]
+    },
+    {
+      "event": "seti_2012",
+      "basin": "seti_pokhara",
+      "reported_date": "2012-05-05",
+      "mechanism": "rock and ice avalanche from Annapurna IV, dam breach, hyperconcentrated flow; no extreme rainfall (pre-monsoon)",
+      "case_study": false,
+      "max_level_on_or_before_reported_date": "LOW",
+      "first_high": null,
+      "first_elevated_or_high": null,
+      "day_before_variant_max_level": "LOW",
+      "daily": [
+        {
+          "date": "2012-04-28",
+          "intensity_pctile": 24.8,
+          "antecedent_pctile": 3.5,
+          "level": "LOW"
+        },
+        {
+          "date": "2012-04-29",
+          "intensity_pctile": 32.0,
+          "antecedent_pctile": 2.9,
+          "level": "LOW"
+        },
+        {
+          "date": "2012-04-30",
+          "intensity_pctile": 20.5,
+          "antecedent_pctile": 2.5,
+          "level": "LOW"
+        },
+        {
+          "date": "2012-05-01",
+          "intensity_pctile": 20.5,
+          "antecedent_pctile": 2.2,
+          "level": "LOW"
+        },
+        {
+          "date": "2012-05-02",
+          "intensity_pctile": 17.4,
+          "antecedent_pctile": 1.6,
+          "level": "LOW"
+        },
+        {
+          "date": "2012-05-03",
+          "intensity_pctile": 58.5,
+          "antecedent_pctile": 1.2,
+          "level": "LOW"
+        },
+        {
+          "date": "2012-05-04",
+          "intensity_pctile": 32.0,
+          "antecedent_pctile": 1.1,
+          "level": "LOW"
+        },
+        {
+          "date": "2012-05-05",
+          "intensity_pctile": 28.2,
+          "antecedent_pctile": 1.5,
+          "level": "LOW"
+        },
+        {
+          "date": "2012-05-06",
+          "intensity_pctile": 17.4,
+          "antecedent_pctile": 1.7,
+          "level": "LOW"
+        }
+      ]
+    }
+  ],
+  "base_rates": {
+    "bagmati_khokana": {
+      "train": {
+        "high_days_per_year": 4.22,
+        "elevated_or_high_days_per_year": 24.78
+      },
+      "validation": {
+        "high_days_per_year": 2.8,
+        "elevated_or_high_days_per_year": 27.82
+      },
+      "test": {
+        "high_days_per_year": 4.99,
+        "elevated_or_high_days_per_year": 30.11
+      }
+    },
+    "bhotekoshi_barhabise": {
+      "train": {
+        "high_days_per_year": 4.22,
+        "elevated_or_high_days_per_year": 21.23
+      },
+      "validation": {
+        "high_days_per_year": 5.4,
+        "elevated_or_high_days_per_year": 23.22
+      },
+      "test": {
+        "high_days_per_year": 7.39,
+        "elevated_or_high_days_per_year": 32.33
+      }
+    },
+    "chitral_chitral": {
+      "train": {
+        "high_days_per_year": 1.89,
+        "elevated_or_high_days_per_year": 15.73
+      },
+      "validation": {
+        "high_days_per_year": 2.6,
+        "elevated_or_high_days_per_year": 19.81
+      },
+      "test": {
+        "high_days_per_year": 2.22,
+        "elevated_or_high_days_per_year": 20.69
+      }
+    },
+    "hunza_danyore": {
+      "train": {
+        "high_days_per_year": 1.39,
+        "elevated_or_high_days_per_year": 13.67
+      },
+      "validation": {
+        "high_days_per_year": 2.0,
+        "elevated_or_high_days_per_year": 14.41
+      },
+      "test": {
+        "high_days_per_year": 2.96,
+        "elevated_or_high_days_per_year": 17.92
+      }
+    },
+    "kabul_nowshera": {
+      "train": {
+        "high_days_per_year": 2.67,
+        "elevated_or_high_days_per_year": 16.61
+      },
+      "validation": {
+        "high_days_per_year": 3.4,
+        "elevated_or_high_days_per_year": 15.81
+      },
+      "test": {
+        "high_days_per_year": 2.96,
+        "elevated_or_high_days_per_year": 16.07
+      }
+    },
+    "kunhar_garhi_habibullah": {
+      "train": {
+        "high_days_per_year": 1.94,
+        "elevated_or_high_days_per_year": 14.11
+      },
+      "validation": {
+        "high_days_per_year": 2.2,
+        "elevated_or_high_days_per_year": 20.41
+      },
+      "test": {
+        "high_days_per_year": 1.85,
+        "elevated_or_high_days_per_year": 15.89
+      }
+    },
+    "melamchi_bazaar": {
+      "train": {
+        "high_days_per_year": 4.72,
+        "elevated_or_high_days_per_year": 24.23
+      },
+      "validation": {
+        "high_days_per_year": 6.4,
+        "elevated_or_high_days_per_year": 28.62
+      },
+      "test": {
+        "high_days_per_year": 7.02,
+        "elevated_or_high_days_per_year": 30.67
+      }
+    },
+    "rasuwa_bhotekoshi": {
+      "train": {
+        "high_days_per_year": 2.89,
+        "elevated_or_high_days_per_year": 21.45
+      },
+      "validation": {
+        "high_days_per_year": 3.4,
+        "elevated_or_high_days_per_year": 24.62
+      },
+      "test": {
+        "high_days_per_year": 6.65,
+        "elevated_or_high_days_per_year": 32.89
+      }
+    },
+    "seti_pokhara": {
+      "train": {
+        "high_days_per_year": 4.61,
+        "elevated_or_high_days_per_year": 21.84
+      },
+      "validation": {
+        "high_days_per_year": 5.8,
+        "elevated_or_high_days_per_year": 26.62
+      },
+      "test": {
+        "high_days_per_year": 6.65,
+        "elevated_or_high_days_per_year": 29.38
+      }
+    },
+    "swat_chakdara": {
+      "train": {
+        "high_days_per_year": 3.5,
+        "elevated_or_high_days_per_year": 18.23
+      },
+      "validation": {
+        "high_days_per_year": 3.4,
+        "elevated_or_high_days_per_year": 17.21
+      },
+      "test": {
+        "high_days_per_year": 2.77,
+        "elevated_or_high_days_per_year": 17.0
+      }
+    },
+    "trishuli_betrawati": {
+      "train": {
+        "high_days_per_year": 3.28,
+        "elevated_or_high_days_per_year": 21.23
+      },
+      "validation": {
+        "high_days_per_year": 3.6,
+        "elevated_or_high_days_per_year": 25.02
+      },
+      "test": {
+        "high_days_per_year": 6.1,
+        "elevated_or_high_days_per_year": 36.95
+      }
+    }
+  }
+}

@@ -1,0 +1,714 @@
+[
+  {
+    "basin": "swat_chakdara",
+    "published": {
+      "value": 280,
+      "station": "Munda (downstream of Chakdara, includes the Panjkora)",
+      "url": "https://en.wikipedia.org/wiki/Swat_River",
+      "comparable": false
+    },
+    "candidates": [
+      {
+        "lat": 34.675,
+        "lon": 71.725,
+        "search_window_mean_q": 293.6,
+        "annual_mean_q_2017_2019": 144.9,
+        "dist_deg": 0.298,
+        "ratio_to_published": 0.52,
+        "is_selected": false
+      },
+      {
+        "lat": 34.625,
+        "lon": 71.875,
+        "search_window_mean_q": 213.3,
+        "annual_mean_q_2017_2019": 100.5,
+        "dist_deg": 0.148,
+        "ratio_to_published": 0.36,
+        "is_selected": false
+      },
+      {
+        "lat": 34.625,
+        "lon": 71.825,
+        "search_window_mean_q": 213.2,
+        "annual_mean_q_2017_2019": 100.5,
+        "dist_deg": 0.198,
+        "ratio_to_published": 0.36,
+        "is_selected": false
+      },
+      {
+        "lat": 34.625,
+        "lon": 71.925,
+        "search_window_mean_q": 213.2,
+        "annual_mean_q_2017_2019": 100.4,
+        "dist_deg": 0.099,
+        "ratio_to_published": 0.36,
+        "is_selected": false
+      },
+      {
+        "lat": 34.625,
+        "lon": 71.775,
+        "search_window_mean_q": 213.2,
+        "annual_mean_q_2017_2019": 100.6,
+        "dist_deg": 0.248,
+        "ratio_to_published": 0.36,
+        "is_selected": false
+      },
+      {
+        "lat": 34.675,
+        "lon": 72.025,
+        "search_window_mean_q": 210.6,
+        "annual_mean_q_2017_2019": 98.0,
+        "dist_deg": 0.029,
+        "ratio_to_published": 0.35,
+        "is_selected": true
+      }
+    ],
+    "interpretation": "Selected cell is the Swat main stem. All top-5 cells are the same river further downstream (about 100 m3/s) or below the Panjkora confluence (145). Even that cell is about half the 280 m3/s published at Munda, so GloFAS runs low on the Swat: the weak 2022 peak is model bias, not a wrong cell.",
+    "status": "partly verified: published figure is for Munda (downstream of Chakdara, includes the Panjkora); selected/published = 0.35"
+  },
+  {
+    "basin": "kabul_nowshera",
+    "published": {
+      "value": 800,
+      "station": "near Nowshera",
+      "url": "https://en.wikipedia.org/wiki/Kabul_River",
+      "comparable": true
+    },
+    "candidates": [
+      {
+        "lat": 33.775,
+        "lon": 72.075,
+        "search_window_mean_q": 5435.1,
+        "annual_mean_q_2017_2019": 2471.8,
+        "dist_deg": 0.247,
+        "ratio_to_published": 3.09,
+        "is_selected": false
+      },
+      {
+        "lat": 33.775,
+        "lon": 72.025,
+        "search_window_mean_q": 5435.1,
+        "annual_mean_q_2017_2019": 2472.1,
+        "dist_deg": 0.233,
+        "ratio_to_published": 3.09,
+        "is_selected": false
+      },
+      {
+        "lat": 33.775,
+        "lon": 72.125,
+        "search_window_mean_q": 5435.0,
+        "annual_mean_q_2017_2019": 2471.8,
+        "dist_deg": 0.269,
+        "ratio_to_published": 3.09,
+        "is_selected": false
+      },
+      {
+        "lat": 33.775,
+        "lon": 72.175,
+        "search_window_mean_q": 5434.9,
+        "annual_mean_q_2017_2019": 2471.8,
+        "dist_deg": 0.298,
+        "ratio_to_published": 3.09,
+        "is_selected": false
+      },
+      {
+        "lat": 33.725,
+        "lon": 71.975,
+        "search_window_mean_q": 5434.5,
+        "annual_mean_q_2017_2019": 2472.0,
+        "dist_deg": 0.28,
+        "ratio_to_published": 3.09,
+        "is_selected": false
+      },
+      {
+        "lat": 34.025,
+        "lon": 71.975,
+        "search_window_mean_q": 970.8,
+        "annual_mean_q_2017_2019": 479.2,
+        "dist_deg": 0.022,
+        "ratio_to_published": 0.6,
+        "is_selected": true
+      }
+    ],
+    "interpretation": "Main stem. Top-5 cells are the Indus below the Kabul confluence (about 2,470 m3/s).",
+    "status": "verified: selected/published = 0.6"
+  },
+  {
+    "basin": "chitral_chitral",
+    "published": {
+      "value": 292,
+      "station": "Chitral City gauge",
+      "url": "https://en.wikipedia.org/wiki/Chitral_River",
+      "comparable": true
+    },
+    "candidates": [
+      {
+        "lat": 35.575,
+        "lon": 71.725,
+        "search_window_mean_q": 212.8,
+        "annual_mean_q_2017_2019": 81.4,
+        "dist_deg": 0.283,
+        "ratio_to_published": 0.28,
+        "is_selected": false
+      },
+      {
+        "lat": 35.575,
+        "lon": 71.775,
+        "search_window_mean_q": 212.7,
+        "annual_mean_q_2017_2019": 81.2,
+        "dist_deg": 0.275,
+        "ratio_to_published": 0.28,
+        "is_selected": false
+      },
+      {
+        "lat": 35.625,
+        "lon": 71.725,
+        "search_window_mean_q": 201.2,
+        "annual_mean_q_2017_2019": 77.0,
+        "dist_deg": 0.234,
+        "ratio_to_published": 0.26,
+        "is_selected": false
+      },
+      {
+        "lat": 35.675,
+        "lon": 71.725,
+        "search_window_mean_q": 201.0,
+        "annual_mean_q_2017_2019": 76.8,
+        "dist_deg": 0.187,
+        "ratio_to_published": 0.26,
+        "is_selected": false
+      },
+      {
+        "lat": 35.725,
+        "lon": 71.725,
+        "search_window_mean_q": 199.8,
+        "annual_mean_q_2017_2019": 76.1,
+        "dist_deg": 0.141,
+        "ratio_to_published": 0.26,
+        "is_selected": false
+      },
+      {
+        "lat": 35.875,
+        "lon": 71.775,
+        "search_window_mean_q": 178.5,
+        "annual_mean_q_2017_2019": 67.1,
+        "dist_deg": 0.029,
+        "ratio_to_published": 0.23,
+        "is_selected": true
+      }
+    ],
+    "interpretation": "Main stem (the top-5 cells are the same river downstream). GloFAS is about 4x below the published 292 m3/s: strong low bias, likely snow and glacier melt under-represented. FLAG.",
+    "status": "MISMATCH: selected/published = 0.23 (outside 0.5 to 2.0)"
+  },
+  {
+    "basin": "hunza_danyore",
+    "published": {
+      "value": 323,
+      "station": "Danyor bridge gauge, above Gilgit confluence",
+      "url": "https://en.wikipedia.org/wiki/Hunza_River",
+      "comparable": true
+    },
+    "candidates": [
+      {
+        "lat": 35.675,
+        "lon": 74.575,
+        "search_window_mean_q": 3555.6,
+        "annual_mean_q_2017_2019": 1455.9,
+        "dist_deg": 0.324,
+        "ratio_to_published": 4.51,
+        "is_selected": false
+      },
+      {
+        "lat": 35.725,
+        "lon": 74.575,
+        "search_window_mean_q": 3516.6,
+        "annual_mean_q_2017_2019": 1440.5,
+        "dist_deg": 0.286,
+        "ratio_to_published": 4.46,
+        "is_selected": false
+      },
+      {
+        "lat": 35.775,
+        "lon": 74.575,
+        "search_window_mean_q": 2488.8,
+        "annual_mean_q_2017_2019": 1008.8,
+        "dist_deg": 0.253,
+        "ratio_to_published": 3.12,
+        "is_selected": false
+      },
+      {
+        "lat": 35.825,
+        "lon": 74.575,
+        "search_window_mean_q": 2488.6,
+        "annual_mean_q_2017_2019": 1008.5,
+        "dist_deg": 0.226,
+        "ratio_to_published": 3.12,
+        "is_selected": false
+      },
+      {
+        "lat": 35.825,
+        "lon": 74.625,
+        "search_window_mean_q": 2488.6,
+        "annual_mean_q_2017_2019": 1008.4,
+        "dist_deg": 0.271,
+        "ratio_to_published": 3.12,
+        "is_selected": false
+      },
+      {
+        "lat": 35.975,
+        "lon": 74.325,
+        "search_window_mean_q": 374.5,
+        "annual_mean_q_2017_2019": 161.8,
+        "dist_deg": 0.067,
+        "ratio_to_published": 0.5,
+        "is_selected": true
+      }
+    ],
+    "interpretation": "Last Hunza-only cell above the Gilgit confluence (manual). Ratio 0.5 is at the edge of the consistent range. Top-5 cells are the Gilgit and Indus.",
+    "status": "verified: selected/published = 0.5"
+  },
+  {
+    "basin": "bagmati_khokana",
+    "published": {
+      "value": 15,
+      "station": "Khokana, 2007 model-validation period only (short record)",
+      "url": "https://elibrary.tucl.edu.np/handle/123456789/14640?mode=full",
+      "comparable": false
+    },
+    "candidates": [
+      {
+        "lat": 27.875,
+        "lon": 85.075,
+        "search_window_mean_q": 527.0,
+        "annual_mean_q_2017_2019": 219.2,
+        "dist_deg": 0.324,
+        "ratio_to_published": 14.61,
+        "is_selected": false
+      },
+      {
+        "lat": 27.325,
+        "lon": 85.375,
+        "search_window_mean_q": 342.9,
+        "annual_mean_q_2017_2019": 125.1,
+        "dist_deg": 0.321,
+        "ratio_to_published": 8.34,
+        "is_selected": false
+      },
+      {
+        "lat": 27.375,
+        "lon": 85.425,
+        "search_window_mean_q": 317.7,
+        "annual_mean_q_2017_2019": 116.6,
+        "dist_deg": 0.292,
+        "ratio_to_published": 7.77,
+        "is_selected": false
+      },
+      {
+        "lat": 27.425,
+        "lon": 85.375,
+        "search_window_mean_q": 230.5,
+        "annual_mean_q_2017_2019": 86.5,
+        "dist_deg": 0.226,
+        "ratio_to_published": 5.77,
+        "is_selected": false
+      },
+      {
+        "lat": 27.425,
+        "lon": 85.325,
+        "search_window_mean_q": 220.6,
+        "annual_mean_q_2017_2019": 83.0,
+        "dist_deg": 0.213,
+        "ratio_to_published": 5.53,
+        "is_selected": false
+      },
+      {
+        "lat": 27.675,
+        "lon": 85.275,
+        "search_window_mean_q": 85.9,
+        "annual_mean_q_2017_2019": 33.4,
+        "dist_deg": 0.043,
+        "ratio_to_published": 2.23,
+        "is_selected": true
+      }
+    ],
+    "interpretation": "Main stem upstream of the valley outlet. The published figure comes from a 2-year thesis record, so this is only partly verified. Top-5 cells are other rivers (Trishuli) or the Bagmati far downstream. FLAG.",
+    "status": "partly verified: published figure is for Khokana, 2007 model-validation period only (short record); selected/published = 2.23"
+  },
+  {
+    "basin": "melamchi_bazaar",
+    "published": {
+      "value": 9.7,
+      "station": "Melamchi River mean annual flow",
+      "url": "https://en.wikipedia.org/wiki/Melamchi_River",
+      "comparable": true
+    },
+    "candidates": [
+      {
+        "lat": 27.575,
+        "lon": 85.675,
+        "search_window_mean_q": 465.8,
+        "annual_mean_q_2017_2019": 207.1,
+        "dist_deg": 0.274,
+        "ratio_to_published": 21.36,
+        "is_selected": false
+      },
+      {
+        "lat": 27.625,
+        "lon": 85.675,
+        "search_window_mean_q": 441.9,
+        "annual_mean_q_2017_2019": 197.1,
+        "dist_deg": 0.228,
+        "ratio_to_published": 20.32,
+        "is_selected": false
+      },
+      {
+        "lat": 27.675,
+        "lon": 85.675,
+        "search_window_mean_q": 271.3,
+        "annual_mean_q_2017_2019": 117.5,
+        "dist_deg": 0.184,
+        "ratio_to_published": 12.11,
+        "is_selected": false
+      },
+      {
+        "lat": 27.725,
+        "lon": 85.725,
+        "search_window_mean_q": 264.5,
+        "annual_mean_q_2017_2019": 114.6,
+        "dist_deg": 0.183,
+        "ratio_to_published": 11.81,
+        "is_selected": false
+      },
+      {
+        "lat": 27.725,
+        "lon": 85.775,
+        "search_window_mean_q": 181.6,
+        "annual_mean_q_2017_2019": 75.4,
+        "dist_deg": 0.226,
+        "ratio_to_published": 7.78,
+        "is_selected": false
+      },
+      {
+        "lat": 27.875,
+        "lon": 85.575,
+        "search_window_mean_q": 69.6,
+        "annual_mean_q_2017_2019": 33.1,
+        "dist_deg": 0.045,
+        "ratio_to_published": 3.41,
+        "is_selected": true
+      }
+    ],
+    "interpretation": "Nearest Melamchi cell. GloFAS is about 3.4x above the published 9.7 m3/s; the published value may refer to the upstream water-supply intake (to verify), and a 0.05 deg cell cannot resolve a 330 km2 catchment well. Top-5 cells are the Indrawati and Sun Koshi. FLAG.",
+    "status": "MISMATCH: selected/published = 3.41 (outside 0.5 to 2.0)"
+  },
+  {
+    "basin": "trishuli_betrawati",
+    "published": null,
+    "candidates": [
+      {
+        "lat": 27.825,
+        "lon": 84.925,
+        "search_window_mean_q": 656.7,
+        "annual_mean_q_2017_2019": 277.8,
+        "dist_deg": 0.298,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 27.825,
+        "lon": 84.975,
+        "search_window_mean_q": 598.5,
+        "annual_mean_q_2017_2019": 251.9,
+        "dist_deg": 0.255,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 27.875,
+        "lon": 84.975,
+        "search_window_mean_q": 539.2,
+        "annual_mean_q_2017_2019": 224.9,
+        "dist_deg": 0.23,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 27.875,
+        "lon": 85.025,
+        "search_window_mean_q": 531.2,
+        "annual_mean_q_2017_2019": 221.1,
+        "dist_deg": 0.186,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 27.875,
+        "lon": 85.075,
+        "search_window_mean_q": 527.0,
+        "annual_mean_q_2017_2019": 219.2,
+        "dist_deg": 0.145,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 27.975,
+        "lon": 85.125,
+        "search_window_mean_q": 399.5,
+        "annual_mean_q_2017_2019": 157.1,
+        "dist_deg": 0.06,
+        "ratio_to_published": null,
+        "is_selected": true
+      }
+    ],
+    "interpretation": "Nearest main-stem cell; top-5 cells are the Trishuli further downstream below tributaries. No published mean found. FLAG (unverified).",
+    "status": "unverified: no published mean flow found"
+  },
+  {
+    "basin": "seti_pokhara",
+    "published": null,
+    "candidates": [
+      {
+        "lat": 27.975,
+        "lon": 84.175,
+        "search_window_mean_q": 288.6,
+        "annual_mean_q_2017_2019": 139.2,
+        "dist_deg": 0.302,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 27.975,
+        "lon": 84.125,
+        "search_window_mean_q": 272.5,
+        "annual_mean_q_2017_2019": 131.7,
+        "dist_deg": 0.274,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 27.975,
+        "lon": 84.075,
+        "search_window_mean_q": 269.2,
+        "annual_mean_q_2017_2019": 130.2,
+        "dist_deg": 0.252,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 27.975,
+        "lon": 84.025,
+        "search_window_mean_q": 265.6,
+        "annual_mean_q_2017_2019": 128.6,
+        "dist_deg": 0.238,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 28.025,
+        "lon": 84.025,
+        "search_window_mean_q": 254.6,
+        "annual_mean_q_2017_2019": 123.6,
+        "dist_deg": 0.189,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 28.175,
+        "lon": 83.975,
+        "search_window_mean_q": 170.3,
+        "annual_mean_q_2017_2019": 81.7,
+        "dist_deg": 0.036,
+        "ratio_to_published": null,
+        "is_selected": true
+      }
+    ],
+    "interpretation": "Nearest main-stem cell; top-5 cells are the Seti well downstream of Pokhara. No published mean found. FLAG (unverified).",
+    "status": "unverified: no published mean flow found"
+  },
+  {
+    "basin": "bhotekoshi_barhabise",
+    "published": null,
+    "candidates": [
+      {
+        "lat": 27.525,
+        "lon": 85.725,
+        "search_window_mean_q": 469.0,
+        "annual_mean_q_2017_2019": 208.4,
+        "dist_deg": 0.311,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 27.575,
+        "lon": 85.675,
+        "search_window_mean_q": 465.8,
+        "annual_mean_q_2017_2019": 207.1,
+        "dist_deg": 0.304,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 27.625,
+        "lon": 85.675,
+        "search_window_mean_q": 441.9,
+        "annual_mean_q_2017_2019": 197.1,
+        "dist_deg": 0.272,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 27.525,
+        "lon": 86.025,
+        "search_window_mean_q": 285.5,
+        "annual_mean_q_2017_2019": 124.7,
+        "dist_deg": 0.291,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 27.575,
+        "lon": 86.025,
+        "search_window_mean_q": 281.6,
+        "annual_mean_q_2017_2019": 123.0,
+        "dist_deg": 0.247,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 27.775,
+        "lon": 85.825,
+        "search_window_mean_q": 174.0,
+        "annual_mean_q_2017_2019": 72.0,
+        "dist_deg": 0.071,
+        "ratio_to_published": null,
+        "is_selected": true
+      }
+    ],
+    "interpretation": "Nearest main-stem cell; top-5 cells are the Sun Koshi below the Indrawati confluence and another river to the east. No published mean found. FLAG (unverified).",
+    "status": "unverified: no published mean flow found"
+  },
+  {
+    "basin": "kunhar_garhi_habibullah",
+    "published": null,
+    "candidates": [
+      {
+        "lat": 34.125,
+        "lon": 73.425,
+        "search_window_mean_q": 933.0,
+        "annual_mean_q_2017_2019": 555.5,
+        "dist_deg": 0.279,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 34.225,
+        "lon": 73.425,
+        "search_window_mean_q": 932.5,
+        "annual_mean_q_2017_2019": 554.3,
+        "dist_deg": 0.181,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 34.175,
+        "lon": 73.425,
+        "search_window_mean_q": 932.1,
+        "annual_mean_q_2017_2019": 554.4,
+        "dist_deg": 0.229,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 34.275,
+        "lon": 73.425,
+        "search_window_mean_q": 930.8,
+        "annual_mean_q_2017_2019": 551.3,
+        "dist_deg": 0.133,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 34.375,
+        "lon": 73.425,
+        "search_window_mean_q": 809.2,
+        "annual_mean_q_2017_2019": 492.9,
+        "dist_deg": 0.051,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 34.375,
+        "lon": 73.375,
+        "search_window_mean_q": 120.7,
+        "annual_mean_q_2017_2019": 56.9,
+        "dist_deg": 0.025,
+        "ratio_to_published": null,
+        "is_selected": true
+      }
+    ],
+    "interpretation": "Kunhar cell; top-5 cells are the Jhelum. No published mean found. FLAG (unverified).",
+    "status": "unverified: no published mean flow found"
+  },
+  {
+    "basin": "rasuwa_bhotekoshi",
+    "published": null,
+    "candidates": [
+      {
+        "lat": 28.075,
+        "lon": 85.175,
+        "search_window_mean_q": 347.8,
+        "annual_mean_q_2017_2019": 131.0,
+        "dist_deg": 0.286,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 28.125,
+        "lon": 85.225,
+        "search_window_mean_q": 322.9,
+        "annual_mean_q_2017_2019": 118.9,
+        "dist_deg": 0.215,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 28.125,
+        "lon": 85.275,
+        "search_window_mean_q": 311.5,
+        "annual_mean_q_2017_2019": 113.1,
+        "dist_deg": 0.183,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 28.175,
+        "lon": 85.275,
+        "search_window_mean_q": 308.0,
+        "annual_mean_q_2017_2019": 111.3,
+        "dist_deg": 0.144,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 28.225,
+        "lon": 85.325,
+        "search_window_mean_q": 205.3,
+        "annual_mean_q_2017_2019": 73.3,
+        "dist_deg": 0.074,
+        "ratio_to_published": null,
+        "is_selected": false
+      },
+      {
+        "lat": 28.325,
+        "lon": 85.375,
+        "search_window_mean_q": 67.3,
+        "annual_mean_q_2017_2019": 21.8,
+        "dist_deg": 0.049,
+        "ratio_to_published": null,
+        "is_selected": true
+      }
+    ],
+    "interpretation": "",
+    "status": "unverified: no published mean flow found"
+  }
+]

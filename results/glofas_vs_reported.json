@@ -1,0 +1,38 @@
+[
+  {
+    "event": "swat_2022",
+    "basin": "swat_chakdara",
+    "reported_date": "2022-08-26",
+    "reported_q_m3s": 6453.0,
+    "reported_raw": "227,899 cusecs",
+    "reported_where": "Swat at Khwazakhela (upstream of Chakdara)",
+    "source": "https://dawn.com/news/1706887",
+    "caveat": "Khwazakhela is upstream of Chakdara, so the flow at Chakdara was likely at least as large (our inference, not a measurement). No published Chakdara peak was found.",
+    "window": [
+      "2022-07-15",
+      "2022-09-30"
+    ],
+    "glofas_peak_q_m3s": 251.9,
+    "glofas_peak_date": "2022-08-29",
+    "glofas_long_term_mean_q_m3s": 105.6,
+    "underestimation_factor": 25.6
+  },
+  {
+    "event": "melamchi_2021",
+    "basin": "melamchi_bazaar",
+    "reported_date": "2021-06-15",
+    "reported_q_m3s": 2893.0,
+    "reported_raw": "about 2,893 m3/s (estimate in a 2024 flood study)",
+    "reported_where": "Melamchi River at the Melamchi town segment",
+    "source": "https://ideas.repec.org/a/spr/nathaz/v120y2024i12d10.1007_s11069-024-06645-7.html",
+    "caveat": "Reported value is a post-event reconstruction of a debris flood, not a gauge reading.",
+    "window": [
+      "2021-05-15",
+      "2021-07-31"
+    ],
+    "glofas_peak_q_m3s": 48.0,
+    "glofas_peak_date": "2021-06-15",
+    "glofas_long_term_mean_q_m3s": 31.6,
+    "underestimation_factor": 60.3
+  }
+]

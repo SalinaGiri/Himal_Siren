@@ -1,0 +1,504 @@
+{
+  "max_gap_days_allowed": 3,
+  "min_years_required": 25,
+  "units": {
+    "discharge": "m3/s",
+    "precipitation": "mm",
+    "rain": "mm",
+    "snowfall": "cm",
+    "temperature_2m": "degC",
+    "soil_moisture_0_to_7cm": "m3/m3",
+    "soil_moisture_7_to_28cm": "m3/m3",
+    "snow_depth": "m"
+  },
+  "sources": {
+    "discharge": "GloFAS v4 reanalysis (consolidated_v4) via Open-Meteo Flood API",
+    "meteorology": "ERA5 (era5) hourly via Open-Meteo Historical Weather API, aggregated to UTC days"
+  },
+  "basins": {
+    "bagmati_khokana": {
+      "discharge": {
+        "start": "1997-01-01",
+        "end": "2025-05-31",
+        "n_days": 10378,
+        "years": 28.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "discharge": 0
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_values": 0,
+        "mean_discharge": 30.81,
+        "max_discharge": 1314.22,
+        "max_discharge_date": "2017-08-12"
+      },
+      "meteorology": {
+        "start": "1996-01-01",
+        "end": "2025-05-31",
+        "n_days": 10744,
+        "years": 29.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "precipitation_sum": 0,
+          "rain_sum": 0,
+          "snowfall_sum": 0,
+          "precip_max_1h": 0,
+          "temperature_2m_mean": 0,
+          "temperature_2m_min": 0,
+          "temperature_2m_max": 0,
+          "soil_moisture_0_to_7cm_mean": 0,
+          "soil_moisture_7_to_28cm_mean": 0,
+          "snow_depth_mean": 10744
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_precipitation": 0,
+        "days_with_incomplete_hours": 0,
+        "mean_annual_precip_mm": 2875.5
+      }
+    },
+    "bhotekoshi_barhabise": {
+      "discharge": {
+        "start": "1997-01-01",
+        "end": "2025-05-31",
+        "n_days": 10378,
+        "years": 28.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "discharge": 0
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_values": 0,
+        "mean_discharge": 72.1,
+        "max_discharge": 594.66,
+        "max_discharge_date": "2017-08-12"
+      },
+      "meteorology": {
+        "start": "1996-01-01",
+        "end": "2025-05-31",
+        "n_days": 10744,
+        "years": 29.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "precipitation_sum": 0,
+          "rain_sum": 0,
+          "snowfall_sum": 0,
+          "precip_max_1h": 0,
+          "temperature_2m_mean": 0,
+          "temperature_2m_min": 0,
+          "temperature_2m_max": 0,
+          "soil_moisture_0_to_7cm_mean": 0,
+          "soil_moisture_7_to_28cm_mean": 0,
+          "snow_depth_mean": 10744
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_precipitation": 0,
+        "days_with_incomplete_hours": 0,
+        "mean_annual_precip_mm": 2107.3
+      }
+    },
+    "chitral_chitral": {
+      "discharge": {
+        "start": "1997-01-01",
+        "end": "2025-05-31",
+        "n_days": 10378,
+        "years": 28.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "discharge": 0
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_values": 0,
+        "mean_discharge": 66.82,
+        "max_discharge": 869.96,
+        "max_discharge_date": "2009-07-27"
+      },
+      "meteorology": {
+        "start": "1996-01-01",
+        "end": "2025-05-31",
+        "n_days": 10744,
+        "years": 29.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "precipitation_sum": 0,
+          "rain_sum": 0,
+          "snowfall_sum": 0,
+          "precip_max_1h": 0,
+          "temperature_2m_mean": 0,
+          "temperature_2m_min": 0,
+          "temperature_2m_max": 0,
+          "soil_moisture_0_to_7cm_mean": 0,
+          "soil_moisture_7_to_28cm_mean": 0,
+          "snow_depth_mean": 10744
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_precipitation": 0,
+        "days_with_incomplete_hours": 0,
+        "mean_annual_precip_mm": 423.0
+      }
+    },
+    "hunza_danyore": {
+      "discharge": {
+        "start": "1997-01-01",
+        "end": "2025-05-31",
+        "n_days": 10378,
+        "years": 28.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "discharge": 0
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_values": 0,
+        "mean_discharge": 167.04,
+        "max_discharge": 1856.8,
+        "max_discharge_date": "2010-08-06"
+      },
+      "meteorology": {
+        "start": "1996-01-01",
+        "end": "2025-05-31",
+        "n_days": 10744,
+        "years": 29.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "precipitation_sum": 0,
+          "rain_sum": 0,
+          "snowfall_sum": 0,
+          "precip_max_1h": 0,
+          "temperature_2m_mean": 0,
+          "temperature_2m_min": 0,
+          "temperature_2m_max": 0,
+          "soil_moisture_0_to_7cm_mean": 0,
+          "soil_moisture_7_to_28cm_mean": 0,
+          "snow_depth_mean": 10744
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_precipitation": 0,
+        "days_with_incomplete_hours": 0,
+        "mean_annual_precip_mm": 686.3
+      }
+    },
+    "kabul_nowshera": {
+      "discharge": {
+        "start": "1997-01-01",
+        "end": "2025-05-31",
+        "n_days": 10378,
+        "years": 28.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "discharge": 0
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_values": 0,
+        "mean_discharge": 518.56,
+        "max_discharge": 3096.42,
+        "max_discharge_date": "2010-08-09"
+      },
+      "meteorology": {
+        "start": "1996-01-01",
+        "end": "2025-05-31",
+        "n_days": 10744,
+        "years": 29.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "precipitation_sum": 0,
+          "rain_sum": 0,
+          "snowfall_sum": 0,
+          "precip_max_1h": 0,
+          "temperature_2m_mean": 0,
+          "temperature_2m_min": 0,
+          "temperature_2m_max": 0,
+          "soil_moisture_0_to_7cm_mean": 0,
+          "soil_moisture_7_to_28cm_mean": 0,
+          "snow_depth_mean": 10744
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_precipitation": 0,
+        "days_with_incomplete_hours": 0,
+        "mean_annual_precip_mm": 479.7
+      }
+    },
+    "kunhar_garhi_habibullah": {
+      "discharge": {
+        "start": "1997-01-01",
+        "end": "2025-05-31",
+        "n_days": 10378,
+        "years": 28.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "discharge": 0
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_values": 0,
+        "mean_discharge": 55.9,
+        "max_discharge": 426.56,
+        "max_discharge_date": "2019-07-10"
+      },
+      "meteorology": {
+        "start": "1996-01-01",
+        "end": "2025-05-31",
+        "n_days": 10744,
+        "years": 29.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "precipitation_sum": 0,
+          "rain_sum": 0,
+          "snowfall_sum": 0,
+          "precip_max_1h": 0,
+          "temperature_2m_mean": 0,
+          "temperature_2m_min": 0,
+          "temperature_2m_max": 0,
+          "soil_moisture_0_to_7cm_mean": 0,
+          "soil_moisture_7_to_28cm_mean": 0,
+          "snow_depth_mean": 10744
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_precipitation": 0,
+        "days_with_incomplete_hours": 0,
+        "mean_annual_precip_mm": 1474.5
+      }
+    },
+    "melamchi_bazaar": {
+      "discharge": {
+        "start": "1997-01-01",
+        "end": "2025-05-31",
+        "n_days": 10378,
+        "years": 28.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "discharge": 0
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_values": 0,
+        "mean_discharge": 31.57,
+        "max_discharge": 294.12,
+        "max_discharge_date": "2017-08-12"
+      },
+      "meteorology": {
+        "start": "1996-01-01",
+        "end": "2025-05-31",
+        "n_days": 10744,
+        "years": 29.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "precipitation_sum": 0,
+          "rain_sum": 0,
+          "snowfall_sum": 0,
+          "precip_max_1h": 0,
+          "temperature_2m_mean": 0,
+          "temperature_2m_min": 0,
+          "temperature_2m_max": 0,
+          "soil_moisture_0_to_7cm_mean": 0,
+          "soil_moisture_7_to_28cm_mean": 0,
+          "snow_depth_mean": 10744
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_precipitation": 0,
+        "days_with_incomplete_hours": 0,
+        "mean_annual_precip_mm": 2900.9
+      }
+    },
+    "rasuwa_bhotekoshi": {
+      "discharge": {
+        "start": "1997-01-01",
+        "end": "2025-05-31",
+        "n_days": 10378,
+        "years": 28.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "discharge": 0
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_values": 0,
+        "mean_discharge": 22.06,
+        "max_discharge": 168.04,
+        "max_discharge_date": "2024-07-11"
+      },
+      "meteorology": {
+        "start": "1996-01-01",
+        "end": "2025-05-31",
+        "n_days": 10744,
+        "years": 29.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "precipitation_sum": 0,
+          "rain_sum": 0,
+          "snowfall_sum": 0,
+          "precip_max_1h": 0,
+          "temperature_2m_mean": 0,
+          "temperature_2m_min": 0,
+          "temperature_2m_max": 0,
+          "soil_moisture_0_to_7cm_mean": 0,
+          "soil_moisture_7_to_28cm_mean": 0,
+          "snow_depth_mean": 10744
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_precipitation": 0,
+        "days_with_incomplete_hours": 0,
+        "mean_annual_precip_mm": 1451.5
+      }
+    },
+    "seti_pokhara": {
+      "discharge": {
+        "start": "1997-01-01",
+        "end": "2025-05-31",
+        "n_days": 10378,
+        "years": 28.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "discharge": 0
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_values": 0,
+        "mean_discharge": 76.66,
+        "max_discharge": 480.95,
+        "max_discharge_date": "2021-07-17"
+      },
+      "meteorology": {
+        "start": "1996-01-01",
+        "end": "2025-05-31",
+        "n_days": 10744,
+        "years": 29.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "precipitation_sum": 0,
+          "rain_sum": 0,
+          "snowfall_sum": 0,
+          "precip_max_1h": 0,
+          "temperature_2m_mean": 0,
+          "temperature_2m_min": 0,
+          "temperature_2m_max": 0,
+          "soil_moisture_0_to_7cm_mean": 0,
+          "soil_moisture_7_to_28cm_mean": 0,
+          "snow_depth_mean": 10744
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_precipitation": 0,
+        "days_with_incomplete_hours": 0,
+        "mean_annual_precip_mm": 4986.9
+      }
+    },
+    "swat_chakdara": {
+      "discharge": {
+        "start": "1997-01-01",
+        "end": "2025-05-31",
+        "n_days": 10378,
+        "years": 28.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "discharge": 0
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_values": 0,
+        "mean_discharge": 105.6,
+        "max_discharge": 764.6,
+        "max_discharge_date": "1998-07-12"
+      },
+      "meteorology": {
+        "start": "1996-01-01",
+        "end": "2025-05-31",
+        "n_days": 10744,
+        "years": 29.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "precipitation_sum": 0,
+          "rain_sum": 0,
+          "snowfall_sum": 0,
+          "precip_max_1h": 0,
+          "temperature_2m_mean": 0,
+          "temperature_2m_min": 0,
+          "temperature_2m_max": 0,
+          "soil_moisture_0_to_7cm_mean": 0,
+          "soil_moisture_7_to_28cm_mean": 0,
+          "snow_depth_mean": 10744
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_precipitation": 0,
+        "days_with_incomplete_hours": 0,
+        "mean_annual_precip_mm": 1695.9
+      }
+    },
+    "trishuli_betrawati": {
+      "discharge": {
+        "start": "1997-01-01",
+        "end": "2025-05-31",
+        "n_days": 10378,
+        "years": 28.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "discharge": 0
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_values": 0,
+        "mean_discharge": 151.92,
+        "max_discharge": 983.01,
+        "max_discharge_date": "2024-07-12"
+      },
+      "meteorology": {
+        "start": "1996-01-01",
+        "end": "2025-05-31",
+        "n_days": 10744,
+        "years": 29.41,
+        "duplicate_dates": 0,
+        "missing_values": {
+          "precipitation_sum": 0,
+          "rain_sum": 0,
+          "snowfall_sum": 0,
+          "precip_max_1h": 0,
+          "temperature_2m_mean": 0,
+          "temperature_2m_min": 0,
+          "temperature_2m_max": 0,
+          "soil_moisture_0_to_7cm_mean": 0,
+          "soil_moisture_7_to_28cm_mean": 0,
+          "snow_depth_mean": 10744
+        },
+        "gaps_total": 0,
+        "gaps_longer_than_max": [],
+        "max_gap_days": 0,
+        "negative_precipitation": 0,
+        "days_with_incomplete_hours": 0,
+        "mean_annual_precip_mm": 2046.0
+      }
+    }
+  }
+}
