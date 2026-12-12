@@ -10,9 +10,16 @@ bottom of each section. Times are Shanghai time, 2026-12-13.
    directly from the PDF. The trigger is described only as "preliminary ... under investigation"
    (WMO, 27 Aug 2026), because ICIMOD's page could not be read and may differ. Please read every
    sentence about this event for tone and accuracy.
-2. **Inspiration section is a placeholder.** Not written for you, as asked.
-3. **Nepali alert messages** are marked "draft, pending native review (Salina)". Urdu and Pashto are
-   machine drafts that need native review.
+2. **Inspiration** is your text, verbatim (report/inspiration.md, included in report and devpost;
+   a script check confirms it is identical in both). The Sindhupalchok sentence I added is in
+   Section 2 of the report: please check its wording ("the district the author of this project
+   comes from").
+3. **Nepali messages:** your WATCH, WARNING and EVACUATE texts are used verbatim. They name no river,
+   so the river name is not in Nepali messages any more (English still names it). The Nepali
+   ALL_CLEAR is still my draft and is flagged as such. The English translations in the report are
+   mine: please check them. Urdu and Pashto remain machine drafts.
+8. **Satellite box** is about 10 km wide by 15 km tall (lon 85.31 to 85.41, lat 28.145 to 28.29),
+   a little larger than 8 to 12 km, because Rasuwagadhi and Syaphrubesi are about 13 km apart.
 4. **Python 3.9, not 3.11.** Installing a newer Python (uv) was blocked by the permission system;
    everything is built and tested on 3.9 in `.venv`. `make setup` still says 3.11.
 5. **Cell verification:** Chitral and Melamchi cells MISMATCH published mean flows; Trishuli, Seti,
@@ -23,7 +30,7 @@ bottom of each section. Times are Shanghai time, 2026-12-13.
 7. **LightGBM needed a manual libomp fix** on this Mac (copied from sklearn, see Failures). A fresh
    machine with Homebrew `libomp` will not need it.
 
-Latest working tag: (none yet, see below)
+Latest working tag: **v0-safety-net** (also v1-models at 1957f7b, v2-edge at 0304bae).
 
 ## Prompt 0: setup (done, 01:30)
 
@@ -136,3 +143,29 @@ Latest working tag: (none yet, see below)
 ## Status and results
 
 (updated below as the run finishes)
+
+### Salina's three additions (03:40 to 04:15)
+
+1. **Inspiration:** stored verbatim in report/inspiration.md and inserted into report and devpost
+   (commit fa1d59b). Sindhupalchok connection: one sentence in report Section 2.
+2. **Nepali messages:** verbatim (commit 01d363a), review status "reviewed by a native speaker";
+   ALL_CLEAR still flagged draft. Noto Sans Devanagari (OFL) bundled in report/fonts and
+   demo/fonts; verified embedded in the PDF and rendered correctly (conjuncts included) in the
+   report table and the demo. The demo now re-renders messages from the current templates, so it
+   cannot show stale text.
+3. **Sentinel-2 before/after** (commit 52716e5). Earth Search STAC, sentinel-2-l2a. Window Oct to
+   Nov was enough (no widening). Chosen scenes: before S2B_45RUM_20251130_0_L2A (2025-11-30 05:10
+   UTC), after S2C_45RUM_20261130_0_L2A (2026-11-30 05:10 UTC); 0% cloud or shadow inside the box
+   by the SCL band. Same day of year and time, so the lighting matches. **Damage is visible:**
+   the bright active channel is much wider along the whole reach (fresh sediment, scoured banks),
+   most clearly near Rasuwagadhi and the Syaphrubesi confluence. Stated as a visual reading, not a
+   measurement. A white patch on the right of the 2026 image is seasonal snow; the caption says so.
+
+### Bugs found and fixed in this block
+
+- demo.json contained bare NaN (invalid JSON): the whole demo failed to load. Fixed; the build now
+  refuses NaN (allow_nan=False).
+- Map markers were invisible: a global svg CSS rule also hit Leaflet's marker layer. Scoped.
+- Edge scenarios: a destroyed node could still send burst packets after the water fell; and lead
+  times were taken from the first-ever alert rather than the alert in force at danger onset
+  (scenario B showed a misleading 1,440 min). Both fixed before any number went into the report.
