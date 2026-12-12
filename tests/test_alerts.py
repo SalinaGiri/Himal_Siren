@@ -94,8 +94,9 @@ def test_templates_complete_and_flagged():
     keys = {"WATCH", "WARNING", "EVACUATE", "ALL_CLEAR"}
     for lang in ("en", "ne", "ur", "ps"):
         assert set(M.TEMPLATES[lang]) == keys
-        for t in M.TEMPLATES[lang].values():
-            assert "{river}" in t
+        for k, t in M.TEMPLATES[lang].items():
+            if not (lang == "ne" and k not in M.NE_DRAFT_KEYS):  # reviewed Nepali texts name no river
+                assert "{river}" in t
             assert "—" not in t  # no em dashes
     assert M.REVIEW_STATUS["ur"] == M.REVIEW_STATUS["ps"] == "machine draft, needs native review"
 
@@ -105,7 +106,10 @@ def test_render_all_clear_only_after_alert():
     out = M.render(Level.NORMAL, Level.WATCH, "Swat", ["en", "ur"])
     assert out[0]["text"].startswith("The flood danger") and out[1]["review_status"].startswith("machine")
     ev = M.render(Level.EVACUATE, Level.WARNING, "Bagmati", M.LANGS_BY_COUNTRY["Nepal"])
-    assert "Bagmati" in ev[0]["text"] and ev[0]["lang"] == "ne"
+    assert ev[0]["lang"] == "ne" and ev[0]["text"].startswith("खतरा! बाढी आउँदैछ।")
+    assert ev[0]["review_status"] == "reviewed by a native speaker" and "Bagmati" in ev[1]["text"]
+    clear = M.render(Level.NORMAL, Level.WATCH, "Bagmati", ["ne"])
+    assert clear[0]["review_status"].startswith("draft")
 
 
 def test_upstream_burst_raises_warning_but_not_in_local_only_mode():

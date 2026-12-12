@@ -12,7 +12,7 @@ from himal_siren.alerts.engine import Level
 
 REVIEW_STATUS = {
     "en": "final draft",
-    "ne": "draft, pending native review (Salina)",
+    "ne": "reviewed by a native speaker",
     "ur": "machine draft, needs native review",
     "ps": "machine draft, needs native review",
 }
@@ -25,9 +25,11 @@ TEMPLATES: dict[str, dict[str, str]] = {
         "ALL_CLEAR": "The flood danger on the {river} has passed. Stay careful near the river.",
     },
     "ne": {
-        "WATCH": "{river} नदीमा बाढीको सम्भावना छ। आउँदो १ देखि ३ दिनमा पानी बढ्न सक्छ। सतर्क रहनुहोस् र नदी किनारबाट टाढा बस्नुहोस्।",
-        "WARNING": "{river} नदीमा बाढीको चेतावनी। पानी छिटो बढ्दैछ। अहिल्यै अग्लो ठाउँमा जान तयार हुनुहोस्। केटाकेटी र गाईवस्तुलाई नदीबाट टाढा राख्नुहोस्।",
-        "EVACUATE": "तुरुन्तै भाग्नुहोस्! {river} नदीमा बाढी आउँदैछ। अहिल्यै अग्लो ठाउँमा जानुहोस्। नदी वा पुल नतर्नुहोस्।",
+        # WATCH, WARNING and EVACUATE: written and reviewed by a native speaker (Salina), used verbatim.
+        # They name no river on purpose. ALL_CLEAR is still our draft (see NE_DRAFT_KEYS).
+        "WATCH": "सावधान! खोलाको पानी बढ्दैछ। तयार रहनुहोस् र खोला नजिक नजानुहोस्। थप सूचनाको लागि सुन्दै रहनुहोस्।",
+        "WARNING": "चेतावनी! खोलामा बाढी आउने खतरा छ। कागजात, औषधि र जरुरी सामान तयार राख्नुहोस्। बालबालिका, वृद्ध र अपाङ्गता भएका व्यक्तिलाई सुरक्षित ठाउँमा सार्न सुरु गर्नुहोस्।",
+        "EVACUATE": "खतरा! बाढी आउँदैछ। अहिले नै अग्लो ठाउँमा जानुहोस्। सामान छोड्नुहोस्, ज्यान बचाउनुहोस्। खोला र पुल नजिक नजानुहोस्।",
         "ALL_CLEAR": "{river} नदीको बाढीको खतरा टरेको छ। नदी नजिक सावधानी अपनाउनुहोस्।",
     },
     "ur": {
@@ -44,6 +46,17 @@ TEMPLATES: dict[str, dict[str, str]] = {
     },
 }
 
+NE_DRAFT_KEYS = {"ALL_CLEAR"}  # not yet reviewed by a native speaker
+NE_LEVEL_NAMES = {"WATCH": "सतर्क", "WARNING": "चेतावनी", "EVACUATE": "तुरुन्त सुरक्षित स्थानमा जानुहोस्"}
+# English translations of the reviewed Nepali messages (our translation, for the report)
+NE_ENGLISH = {
+    "WATCH": "Be careful! The river water is rising. Stay ready and do not go near the river. Keep listening for more information.",
+    "WARNING": "Warning! There is a danger of flooding in the river. Keep documents, medicines and essential items ready. "
+               "Start moving children, older people and people with disabilities to a safe place.",
+    "EVACUATE": "Danger! A flood is coming. Go to high ground right now. Leave your belongings, save your life. "
+                "Do not go near the river or bridges.",
+}
+
 LANGS_BY_COUNTRY = {"Nepal": ["ne", "en"], "Pakistan": ["ur", "ps", "en"]}
 
 
@@ -57,5 +70,6 @@ def render(level: Level, previous: Level, river: str, langs: list[str]) -> list[
     k = key_for(level, previous)
     if k is None:
         return []
-    return [{"lang": lg, "text": TEMPLATES[lg][k].format(river=river), "review_status": REVIEW_STATUS[lg]}
+    return [{"lang": lg, "text": TEMPLATES[lg][k].format(river=river),
+             "review_status": "draft, pending native review" if lg == "ne" and k in NE_DRAFT_KEYS else REVIEW_STATUS[lg]}
             for lg in langs]
