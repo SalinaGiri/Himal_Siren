@@ -112,6 +112,13 @@ then picked by rule from the data (see `data/basins.yaml`).
   summaries suggest ICIMOD's view of the origin may differ from the WMO preliminary account; we
   therefore describe the trigger only as "preliminary" and "under investigation".
 
+## Hardware facts
+
+- ESP32 on-chip SRAM of 520 KB: Espressif ESP32 Series Datasheet,
+  https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf (URL to verify;
+  not fetched during this build).
+- Node and gateway prices in the report are estimates, to verify. No supplier prices were checked.
+
 ## Facts mentioned in basin descriptions, not yet sourced (estimate, to verify)
 
 - Bhote Koshi GLOF events in 1981 and 2016.

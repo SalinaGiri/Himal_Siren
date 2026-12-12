@@ -3,6 +3,28 @@
 Decisions, deviations from the build prompts, and instructions carried forward. Newest at the
 bottom of each section. Times are Shanghai time, 2026-12-13.
 
+## Salina, check this (most important first)
+
+1. **Rasuwa 2026 wording and figures.** Casualty figures come only from UNICEF Nepal Sitrep No. 5
+   (1,451 deaths and 5,705 missing, "as of 22 September 2026", citing NDRRMA Sitrep #21), read
+   directly from the PDF. The trigger is described only as "preliminary ... under investigation"
+   (WMO, 27 Aug 2026), because ICIMOD's page could not be read and may differ. Please read every
+   sentence about this event for tone and accuracy.
+2. **Inspiration section is a placeholder.** Not written for you, as asked.
+3. **Nepali alert messages** are marked "draft, pending native review (Salina)". Urdu and Pashto are
+   machine drafts that need native review.
+4. **Python 3.9, not 3.11.** Installing a newer Python (uv) was blocked by the permission system;
+   everything is built and tested on 3.9 in `.venv`. `make setup` still says 3.11.
+5. **Cell verification:** Chitral and Melamchi cells MISMATCH published mean flows; Trishuli, Seti,
+   Sindhupalchok Bhote Koshi, Kunhar and Rasuwa Bhote Koshi are unverified (no published mean found).
+   See results/cell_verification.md.
+6. **Edge results are SYNTHETIC** throughout (simulated sensors driven by real ERA5 rain).
+   Scenario timings for Rasuwa (surge at 03:00 UTC, 45 min travel) are design choices, not facts.
+7. **LightGBM needed a manual libomp fix** on this Mac (copied from sklearn, see Failures). A fresh
+   machine with Homebrew `libomp` will not need it.
+
+Latest working tag: (none yet, see below)
+
 ## Prompt 0: setup (done, 01:30)
 
 - Repo layout, `pyproject.toml`, `Makefile` (data, features, train, evaluate, edge, demo, report,
@@ -80,6 +102,36 @@ bottom of each section. Times are Shanghai time, 2026-12-13.
      sudden pulse with no matching rainfall (the dam fails), large sediment-laden surge, and the
      node nearest the breach washed away (tests "silence is a signal").
    - Both clearly labelled SYNTHETIC, with the real event only as the template.
+
+## Phase A and B progress (02:30 to 03:10)
+
+- Edge layer committed (f7e5e46), firmware sketch (dab40dd), API (d09364a), diagrams (2303fcc).
+- ERA5 download finished at 02:49 (all 90 chunks, within the daily budget); `make data` rerun from
+  cache with the 0.3 deg verification, Rasuwa basin, reality gap. Data tests: all pass.
+- **Rasuwa Bhote Koshi basin added** (`rasuwa_bhotekoshi`, cell 28.325, 85.375, about 5 km upstream
+  of Rasuwagadhi on the Kyirong valley axis). Unverified: no published mean flow found. Its ERA5
+  primary point snaps to the same 0.25 deg cell as Trishuli's (28.50, 85.25).
+- **Rasuwa what-was-seen case** (results/rasuwa_case.json, figures/rasuwa_what_was_seen.png).
+  Both events are after the GloFAS reanalysis ends, so discharge is `seamless_v4`
+  (forecast-driven), labelled everywhere. Daily GloFAS and ERA5 show no signal for either event.
+  Caveat: seamless_v4 flow sits above the reanalysis 2-year level for the whole month at the Rasuwa
+  cell, so "exceeds_q2" there is a product mismatch, not a warning signal.
+
+### Failures and fallbacks
+
+- ERA5 `soil_moisture_0_to_7cm` has tiny negative values (to -0.004) at the Kabul point on 266
+  days: clipped at 0 in aggregation (reanalysis artifact). Test kept strict.
+- **ERA5 snow depth is null everywhere** on Open-Meteo `era5` (all 55 chunks that carry it).
+  Training failed on the all-NaN columns. Fallback: dropped snow-depth features, added
+  `snowfall_sum_30d_lag1` (snowpack proxy, t-1). New test fails if any feature is all NaN.
+- Edge scenario A (Swat type) never reached danger even with ERA5 rain x3 (peak stage 2.03 m vs
+  2.52 m danger). Decision: stop scaling ERA5 and instead insert a labelled SYNTHETIC design storm
+  (3 h burst on 26 Aug 2022), choosing the smallest total from a fixed grid that reaches danger.
+- Edge scenario B (Melamchi type) warned 15 min AFTER danger: the upstream node was destroyed
+  within one 15-min sample, so it never reported a rise and the silence rule could not fire.
+  Decision: add **burst mode** (node pings every minute, transmits at once on a 0.3 m rise above
+  its last report; threshold fixed a priori, not tuned). Its false alarms are measured on the
+  SYNTHETIC test set and reported next to the other detectors. Firmware: see firmware/README.md.
 
 ## Status and results
 

@@ -41,7 +41,8 @@ demo:
 	$(PY) -m himal_siren.demo.build
 
 report:
-	@echo "report: not implemented yet (Prompt 6)"; exit 1
+	$(PY) -m himal_siren.report.render
+	$(PY) -m himal_siren.report.check_numbers
 
 test:
 	$(PY) -m pytest

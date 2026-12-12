@@ -1,0 +1,50 @@
+{% set t = R.metrics.temporal_test %}
+{% set mo = t.events.model.overall %}
+{% set cl = t.events.climatology.overall %}
+{% set r1 = t.regression['t+1'].overall %}
+{% set e = R.edge %}
+# Himal Siren {% if draft %}(DRAFT){% endif %}
+
+Offline-first flash flood and glacial lake outburst flood (GLOF) early warning for small mountain
+catchments in Nepal and northern Pakistan. Entry for the Global AI & Robotics Hackathon 2026.
+
+- **Cloud layer:** LightGBM forecasts of daily discharge and 2-year flood exceedance 1 to 3 days ahead
+  from GloFAS v4 and ERA5, for {{ R.basins|length }} basins.
+- **Edge layer:** ESP32 river nodes run a {{ e.model.tflite_int8_bytes|n(0) }}-byte int8 surge model and relay over
+  LoRa to sirens, loudspeakers and SMS in Nepali, Urdu, Pashto and English. Keeps working when the internet
+  and cloud are down. **Edge results are SYNTHETIC** (simulated sensors driven by real ERA5 rain).
+
+## Key results (test period, generated from results/*.json)
+
+| | Model | Best baseline |
+|---|---|---|
+| Median NSE, 1 day ahead | {{ r1.median_nse|n(3) }} | persistence {{ r1.median_nse_persistence|n(3) }} |
+| Flood POD | {{ mo.pod|n(2) }} | climatology {{ cl.pod|n(2) }} |
+| Flood CSI | {{ mo.csi|n(2) }} | climatology {{ cl.csi|n(2) }} (climatology wins) |
+| Share of days on alert | {{ mo.alert_day_fraction|n(3, pct=True) }} | climatology {{ cl.alert_day_fraction|n(3, pct=True) }} |
+
+Full results, limitations and sources: `report/report.pdf`, `report/sources.md`.
+
+## Reproduce
+
+```
+make setup   # Python venv (built and tested on 3.9; target 3.11)
+make all     # data > features > train > evaluate > edge > demo > report
+make test
+```
+
+Data come from the Open-Meteo Flood and Archive APIs (free tier, cached under data/raw). The first run
+downloads about 10 years of chunks per point and can take hours because of rate limits.
+
+## Layout
+
+`src/himal_siren/` (data, features, models, edge, alerts, api, demo, report), `results/` (all metrics,
+JSON), `figures/`, `report/`, `firmware/` (ESP32 sketch, not yet compiled on hardware), `demo/` (static
+site), `tests/`.
+
+## Run the demo and API
+
+```
+make demo && python -m http.server -d demo 8000     # open http://localhost:8000
+PYTHONPATH=src uvicorn himal_siren.api.app:app       # http://localhost:8000/docs
+```

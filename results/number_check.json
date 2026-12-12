@@ -1,0 +1,8 @@
+{
+  "unexplained_numbers": {
+    "report.md": [],
+    "devpost.md": [],
+    "README.md": []
+  },
+  "rule": "every number must come from results/*.json, basins.yaml, sources.md, or the design-constant whitelist"
+}

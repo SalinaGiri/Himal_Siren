@@ -1,0 +1,57 @@
+{% set t = R.metrics.temporal_test %}
+{% set mo = t.events.model.overall %}
+{% set cl = t.events.climatology.overall %}
+{% set r1 = t.regression['t+1'].overall %}
+{% set e = R.edge %}
+{% set sc = R.scen %}
+{% set gap = R.gap %}
+{% set ras = R.rasuwa.events[1] %}
+# Himal Siren {% if draft %}(DRAFT){% endif %}
+
+**Offline-first flash flood and glacial lake outburst warnings for mountain villages in Nepal and northern Pakistan.**
+
+## Inspiration
+
+{{ inspiration }}
+
+## What it does
+
+Himal Siren warns mountain villages about floods on two timescales. A cloud model forecasts river flow and the chance of a flood 1 to 3 days ahead for {{ R.basins|length }} river basins. Small solar-powered river sensors run a tiny AI model that spots sudden surges every 15 minutes and sound sirens, loudspeakers and SMS in Nepali, Urdu, Pashto and English. If the internet, the cloud or the radio mesh fails, each layer keeps working on its own. A sensor that goes silent while the river is rising is treated as a warning, and a sensor about to be swept away sends one last packet.
+
+## How we built it
+
+- **Data:** GloFAS v4 river discharge (1997 to May 2025) and ERA5 rainfall, snowfall, soil moisture and temperature from the Open-Meteo APIs, with caching, validation and a check of every river cell against published mean flows.
+- **Cloud model:** LightGBM regressors and a flood classifier with strict no-leakage features, thresholds tuned only on validation years, conformal 80% intervals, and three baselines (persistence, climatology, a rainfall rule).
+- **Edge model:** a 1D CNN trained on SYNTHETIC river-sensor data driven by real ERA5 rain, quantised to int8 TensorFlow Lite ({{ e.model.tflite_int8_bytes|n(0) }} bytes) and exported as a C header for an ESP32 sketch with LoRa.
+- **Alert engine:** four levels with hysteresis and three degraded modes; message templates in four languages.
+- **Delivery:** FastAPI endpoints and a static web demo with event and edge replays.
+
+## Results (test period 2020 to May 2025, never used for training or tuning)
+
+- 1-day discharge forecasts beat persistence in {{ r1.basins_beating_persistence_nse }} of {{ r1.basins }} basins (median NSE {{ r1.median_nse|n(3) }} vs {{ r1.median_nse_persistence|n(3) }}).
+- The flood classifier detected {{ mo.pod|n(2, pct=True) }} of {{ mo.events }} floods (median lead {{ mo.median_lead_days|n(0) }} days). **A seasonal climatology baseline scores higher on our event metric (CSI {{ cl.csi|n(2) }} vs {{ mo.csi|n(2) }})** but is on alert on {{ cl.alert_day_fraction|n(3, pct=True) }} of days vs {{ mo.alert_day_fraction|n(3, pct=True) }}.
+- GloFAS underestimates the 2022 Swat flood by about {{ gap[0].underestimation_factor|n(0) }} times and does not show the 2026 Rasuwa flood at all: daily global models cannot see these floods, which is why the edge layer exists.
+- SYNTHETIC edge scenarios based on Swat 2022, Melamchi 2021 and Rasuwa 2026 give the village {{ sc.C_rasuwa_2026_type.warning_lead_min }} to {{ sc.A_swat_2022_type.warning_lead_min }} minutes of WARNING before the water arrives.
+
+## Challenges we ran into
+
+- The floods we cared most about are invisible in global data, so we had to change what the cloud model is for and build the edge layer around that.
+- Our first edge simulation warned a village 15 minutes too late, because the upstream sensor was destroyed between two readings. Burst mode fixed it.
+- Free API limits, a missing snow depth variable, and a TensorFlow Lite converter that needed the legacy Keras API.
+
+## Accomplishments that we're proud of
+
+- An honest evaluation: baselines everywhere, held-out basins, bootstrap intervals, and a published list of what the system misses, including where a simple baseline beats us.
+- An int8 model that fits easily on a 5-dollar class microcontroller (estimate, to verify).
+
+## What we learned
+
+A good flood model is not enough when the flood arrives in 30 minutes and the network is gone. The design has to start from what fails.
+
+## What's next for Himal Siren
+
+A hardware pilot in one valley with an upstream and a village node; validation against real gauges with DHM; native-speaker review of every message; conformal intervals that hold in floods.
+
+## Respect
+
+The 26 August 2026 Rasuwa flood took {{ ras.deaths|n(0) }} lives and left {{ ras.missing|n(0) }} people missing as of 22 September 2026 (UNICEF Nepal Humanitarian Situation Report No. 5, citing NDRRMA). We refer to it to understand the problem, not to claim our system would have changed that day.

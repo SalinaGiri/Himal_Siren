@@ -1,0 +1,253 @@
+{% set t = R.metrics.temporal_test %}
+{% set ev = t.events %}
+{% set mo = ev.model.overall %}
+{% set cl = ev.climatology.overall %}
+{% set pe = ev.persistence.overall %}
+{% set rr = ev.rainfall_rule.overall %}
+{% set ci = t.bootstrap_ci %}
+{% set r1 = t.regression['t+1'].overall %}
+{% set r3 = t.regression['t+3'].overall %}
+{% set lobo = R.metrics.leave_one_basin_out %}
+{% set lo = lobo.events.overall %}
+{% set lr1 = lobo.regression['t+1'].overall %}
+{% set pr = t.probabilistic %}
+{% set cov = t.conformal_coverage['t+1'] %}
+{% set e = R.edge %}
+{% set et = e.test %}
+{% set sc = R.scen %}
+{% set ras = R.rasuwa.events[1] %}
+{% set ras25 = R.rasuwa.events[0] %}
+{% set nb = R.basins|length %}
+{% set n_np = R.basins|selectattr("country", "equalto", "Nepal")|list|length %}
+{% set n_pk = R.basins|selectattr("country", "equalto", "Pakistan")|list|length %}
+{% set gap = R.gap %}
+{% set thr = R.thr %}
+# Himal Siren: offline-first flash flood and glacial lake outburst warning for mountain villages {% if draft %}(DRAFT){% endif %}
+
+**Solution Report, Global AI & Robotics Hackathon 2026, ML & AI domain.** {% if draft %}<span class="draft">DRAFT: generated overnight from results/*.json; to be reviewed by the team before submission.</span>{% endif %}
+
+## Summary
+
+Himal Siren is a two-layer early warning system for small, steep river valleys in Nepal and northern Pakistan. A **cloud layer** forecasts daily river discharge and the chance of exceeding the 2-year flood level 1 to 3 days ahead, using LightGBM on GloFAS v4 discharge and ERA5 meteorology for {{ nb }} basins ({{ n_np }} in Nepal, {{ n_pk }} in Pakistan). An **edge layer** of low-cost ESP32 river sensors runs a {{ (e.model.tflite_int8_bytes / 1024)|n(1) }} KB int8 neural network, watches for sudden surges every 15 minutes, and relays alerts over a LoRa mesh to sirens, mosque and temple loudspeakers and SMS in Nepali, Urdu, Pashto and English. When the internet, the cloud, or the mesh fail, each layer below keeps working on its own.
+
+Three findings shape the design. (1) Daily global products **cannot see** the floods that kill people in these valleys: GloFAS peaked at {{ gap[0].glofas_peak_q_m3s|n(0) }} m3/s at Chakdara during the August 2022 Swat flood, against a reported {{ gap[0].reported_q_m3s|n(0) }} m3/s upstream, an underestimate of about {{ gap[0].underestimation_factor|n(0) }} times. (2) On the floods GloFAS does represent, our model beats persistence on 1-day discharge forecasts in {{ r1.basins_beating_persistence_nse }} of {{ r1.basins }} basins (median NSE {{ r1.median_nse|n(3) }} vs {{ r1.median_nse_persistence|n(3) }}), and detects {{ mo.pod|n(2, pct=True) }} of 2-year floods in a test period it never saw; **but a simple seasonal climatology baseline scores better on our event metric** while being on alert {{ (cl.alert_day_fraction / mo.alert_day_fraction)|n(0) }} times as many days. We report this rather than hide it. (3) Fast surges from glacier and landslide failures need sensors in the river, not better daily models. In simulation (clearly labelled SYNTHETIC), an upstream node that sends a last packet as it is destroyed buys a village {{ sc.C_rasuwa_2026_type.warning_lead_min|n(0) }} to {{ sc.A_swat_2022_type.warning_lead_min|n(0) }} minutes of warning.
+
+## 1. Why this matters: 26 August 2026, Rasuwa
+
+On 26 August 2026 a flash flood and debris flow came down the Bhote Koshi from near the Nepal-China border and into the Trishuli, sweeping through Rasuwa, Nuwakot, Dhading and Gorkha districts (UN Flash Update No. 3). The trigger is still under investigation; WMO reported a preliminary finding of an avalanche of ice and rocks on the Tibetan side, with ICIMOD and partners investigating. The Trishuli at Galchhi reportedly rose by as much as nine metres within 30 minutes, and several river gauges along the Trishuli were damaged or washed away (WMO, 27 August 2026). **As of 22 September 2026, government authorities reported {{ ras.deaths|n(0) }} deaths and {{ ras.missing|n(0) }} people missing** (UNICEF Nepal Humanitarian Situation Report No. 5, citing the National Disaster Risk Reduction and Management Authority). The year before, on 8 July 2025, a glacial lake outburst in Tibet had already destroyed the Friendship Bridge at Rasuwagadhi on the same river (Kathmandu Post, 11 July 2025). All sources are listed in report/sources.md.
+
+We open with this event because it is the clearest picture of the problem we are trying to help with, not because a hackathon project could have prevented it. We cannot know what any system would have changed on that day, and we make no such claim.
+
+![What daily GloFAS and ERA5 rainfall saw](../figures/rasuwa_what_was_seen.png)
+
+<p class="fig">Figure 1. Daily GloFAS discharge (operational seamless_v4 series, which is forecast-driven, because the reanalysis ends in May 2025) and ERA5 rainfall around the 2025 and 2026 Rasuwa floods (red lines). Neither shows the floods.</p>
+
+What the global data saw: at our Rasuwa Bhote Koshi cell, daily GloFAS discharge on 26 August 2026 was {{ ras.basins.rasuwa_bhotekoshi.seamless_q_on_day_m3s|n(0) }} m3/s, {{ ras.basins.rasuwa_bhotekoshi.ratio_peak_to_prior_median|n(2) }} times the median of the previous month: no signal. ERA5 rainfall in the three days up to the flood was {{ ras.basins.rasuwa_bhotekoshi.rain_3day_to_event_mm|n(1) }} mm, around the {{ ras.basins.rasuwa_bhotekoshi.rain_3day_pctile_vs_training_daily_3day|n(0) }}th percentile of the training years: no rainfall trigger either. The 2025 outburst looks the same ({{ ras25.basins.rasuwa_bhotekoshi.ratio_peak_to_prior_median|n(2) }} times the prior median). A surge that starts as ice, rock or a lake failing above the border, with no unusual rain, is invisible to daily models by construction. The only thing that can see it in time is something in or next to the river, upstream, that keeps working when the network does not. That is the edge layer of Himal Siren.
+
+## 2. Problem understanding
+
+**Close to home.** Two of our basins, the Melamchi and the Bhote Koshi at Barhabise, are in Sindhupalchok, the district the author of this project comes from.
+
+**Who is at risk.** Villages, hydropower sites, roads and bridges on the floors of narrow Himalayan and Hindu Kush valleys, often within 10 to 60 minutes of travel time below the places where floods start (estimate, to verify). Many have patchy mobile coverage, and the power and telecom networks fail in exactly the storms that cause floods.
+
+**Three kinds of flood, three timescales.**
+
+| Flood type | Typical warning time available | What can see it | Example in this report |
+|---|---|---|---|
+| Large monsoon or snowmelt floods on bigger rivers | days | global hydrological models, daily rainfall forecasts | Kabul at Nowshera 2022, Trishuli July 2024 |
+| Cloudburst flash floods in small catchments | hours | rainfall intensity with wet soils, river sensors | Swat 2022 (as a template) |
+| Glacial lake outbursts, landslide-dam breaches, ice-rock avalanches | minutes | only sensors in the river upstream | Melamchi 2021, Rasuwa 2025 and 2026 |
+
+**The reality gap.** We checked what GloFAS v4, the global flood model behind many national systems, shows for two well documented floods.
+
+![GloFAS vs reported](../figures/glofas_vs_reported.png)
+
+<p class="fig">Figure 2. GloFAS daily discharge vs reported peak flows. Reported values are sourced in report/sources.md.</p>
+
+| Flood | Reported peak | Where | GloFAS peak at our cell | Underestimate |
+|---|---|---|---|---|
+{% for g in gap %}
+| {{ g.event }} ({{ g.reported_date }}) | {{ g.reported_q_m3s|n(0) }} m3/s ({{ g.reported_raw }}) | {{ g.reported_where }} | {{ g.glofas_peak_q_m3s|n(0) }} m3/s | about {{ g.underestimation_factor|n(0) }}x |
+{% endfor %}
+
+Neither flood even crossed GloFAS's own 2-year level at our cells. This is not a criticism of GloFAS, which is designed for large rivers at a 0.05 degree grid and daily steps; it is the reason a cloud model trained on GloFAS cannot, on its own, warn for the floods that matter most in these valleys.
+
+## 3. What is original
+
+1. **Two layers that fail independently.** The cloud layer gives days of notice for large floods; the edge layer gives minutes of notice for surges. An alert engine combines them and degrades gracefully: cloud + mesh (mode A), mesh only (mode B), each node alone with its own siren (mode C).
+2. **Silence is a signal.** A river sensor that stops reporting while the water was rising is treated as evidence of a dangerous surge, not as missing data. In the SYNTHETIC test set this rule flagged {{ e.silence_is_a_signal.caught_within_2h }} of {{ e.silence_is_a_signal.washed_away_nodes }} washed-away nodes within 2 hours.
+3. **Burst mode, a last packet before destruction.** Between its 15-minute reports, the node pings the river every minute and transmits at once if the water rose {{ e.burst_mode.rule.split('>= ')[1].split(' m')[0] }} m. This was added after our first simulation showed an upstream node being destroyed before it could report anything (Section 7.3).
+4. **Honest evaluation by design.** No leakage (features for day t use data up to t-1, except observed rainfall on day t, documented), thresholds fit only on training years and tuned only on validation years, three baselines everywhere, held-out basins, bootstrap confidence intervals, and a published list of the floods the system misses.
+5. **Built for the places it serves.** Messages in Nepali, Urdu, Pashto and English, rendered from templates by the alert level; solar-powered sensor nodes under 64 KB of model memory; a static demo that runs from a phone without a server.
+
+## 4. System architecture
+
+![Architecture](../figures/architecture.png)
+
+<p class="fig">Figure 3. Himal Siren architecture. Red dashed paths keep working when the network fails.</p>
+
+**Cloud layer.** Daily ingestion of GloFAS v4 discharge and ERA5 rainfall, snowfall, soil moisture and temperature (Open-Meteo APIs); leakage-safe features; LightGBM regressors for discharge 1, 2 and 3 days ahead; quantile models calibrated with split-conformal prediction for 80% intervals; and a classifier for "exceeds the 2-year level in the next 1 to 3 days". A FastAPI service exposes `/forecast`, `/alerts`, `/backtest`, `/edge/simulate`, `/validation` and `/health`.
+
+**Edge layer.** An ESP32 LoRa board with an ultrasonic or radar stage sensor, solar panel and battery. Every 15 minutes it takes a median of 5 pings, keeps an 8-hour window in RTC memory, and runs a tiny 1D CNN (int8, {{ e.model.params }} parameters, {{ e.model.tflite_int8_bytes|n(0) }} bytes) that scores "danger level within the next 2 hours". Between reports it checks the river every minute for burst mode. It sends readings and scores over LoRa to a village gateway, and drives its own siren relay when it can no longer hear the gateway (3 missed acknowledgements). The firmware sketch is in `firmware/` (written, not yet compiled on hardware).
+
+**Alert engine.** Four levels: NORMAL, WATCH, WARNING, EVACUATE. Escalation is immediate; de-escalation is one level at a time after a hold period, so a flickering score cannot switch sirens on and off. The cloud alone can raise at most WARNING: a 1 to 3 day forecast is not an evacuation order. EVACUATE needs evidence from the river.
+
+**Messages.** The engine renders a message for each level change in the languages of the area. The Nepali messages below were written and reviewed by a native speaker on our team; Urdu and Pashto messages are machine drafts that still need native review.
+
+| Level | Nepali message (reviewed) | English translation |
+|---|---|---|
+{% for k in ["WATCH", "WARNING", "EVACUATE"] %}
+| {{ k }} ({{ MSG.NE_LEVEL_NAMES[k] }}) | <span class="ne">{{ MSG.TEMPLATES.ne[k] }}</span> | {{ MSG.NE_ENGLISH[k] }} |
+{% endfor %}
+
+![Degraded modes](../figures/degraded_modes.png)
+
+<p class="fig">Figure 4. Alert levels and degraded modes.</p>
+
+## 5. Data
+
+| Basin | Country | River at station | GloFAS cell verification |
+|---|---|---|---|
+{% for b in R.basins %}
+| {{ b.id }} | {{ b.country }} | {{ b.river }} at {{ b.station }} | {{ b.verification_status }} |
+{% endfor %}
+
+- **Discharge:** GloFAS v4 reanalysis (consolidated_v4) via the Open-Meteo Flood API, {{ R.dq.basins.swat_chakdara.discharge.start }} to {{ R.dq.basins.swat_chakdara.discharge.end }} (the reanalysis starts in 1997 and ends in May 2025). These are model outputs, not gauge observations: every skill score below is skill at forecasting GloFAS.
+- **Meteorology:** ERA5 hourly via the Open-Meteo archive API at one to three points per catchment, aggregated to UTC days. ERA5 snow depth is not available from this API, so we use a 30-day snowfall sum instead.
+- **Cell selection:** for each station we searched GloFAS cells within 0.3 degrees, kept those carrying at least 10% of the largest flow nearby (river cells), and chose the nearest. We compared each chosen cell with a published long-term mean flow where one exists. Two basins do not match (Chitral, Melamchi) and five could not be verified; we keep them, flagged, rather than drop inconvenient basins.
+- **Quality:** no gaps longer than {{ R.dq.max_gap_days_allowed }} days, no negative flows, at least {{ R.dq.min_years_required }} years per basin (results/data_quality.md).
+- **Splits:** train {{ R.feat.periods.train[0] }} to {{ R.feat.periods.train[1] }}, validation {{ R.feat.periods.val[0] }} to {{ R.feat.periods.val[1] }}, test {{ R.feat.periods.test[0] }} to {{ R.feat.periods.test[1] }}, with a 3-day purge at each boundary. Flood events: discharge above the basin's 2-year level from a Gumbel fit on training years; {{ R.feat.events_per_split.train }} training, {{ R.feat.events_per_split.val }} validation and {{ R.feat.events_per_split.test }} test events.
+
+## 6. Cloud layer: method
+
+**Features** ({{ R.feat.features|length }}): discharge lags (1 to 14 days), rises and rolling statistics, all up to day t-1; rainfall sums over 1 to 30 days and the maximum hourly rain, **including day t** (the single documented exception: rainfall for day t is observed before the t+1 to t+3 forecast is issued); snowfall, soil moisture, temperature and degree-days up to t-1; season; and static basin descriptors. Leakage tests check that changing any future value never changes a past feature.
+
+**Models.** LightGBM ({{ R.train.lgb_params.n_estimators }} trees maximum, early stopping on validation) on log discharge divided by the basin's training mean, so one model serves all basins. Thresholds for alerts were chosen on the validation years only, by minimising C x misses + false alarms; we chose C = {{ thr.chosen_cost_ratio }} because a missed flood can cost lives while a false alarm costs trust (results for C = 5 and 20 are in results/threshold_selection.json).
+
+**Baselines** (same thresholding on validation): persistence (yesterday's flow above the 2-year level), day-of-year climatology (training-year frequency of exceedance), and a rainfall threshold rule (training-year percentile of 3-day rain).
+
+## 7. Results
+
+### 7.1 Discharge forecasts (test {{ R.feat.periods.test[0] }} to {{ R.feat.periods.test[1] }}, never used for training or tuning)
+
+| Lead | Median NSE model | Median NSE persistence | Median NSE climatology | Basins where model beats persistence |
+|---|---|---|---|---|
+{% for h in ['t+1', 't+2', 't+3'] %}
+{% set o = t.regression[h].overall %}
+| {{ h }} | {{ o.median_nse|n(3) }} | {{ o.median_nse_persistence|n(3) }} | {{ o.median_nse_climatology|n(3) }} | {{ o.basins_beating_persistence_nse }} of {{ o.basins }} |
+{% endfor %}
+
+The 95% bootstrap interval (resampling basin-years) for the 1-day median NSE is {{ ci.median_nse_t1.ci95_low|n(3) }} to {{ ci.median_nse_t1.ci95_high|n(3) }}. The advantage over persistence grows with lead time. The model is weakest on the Bagmati (NSE {{ t.regression['t+1'].per_basin.bagmati_khokana.nse|n(2) }}), the flashiest of our rivers, where it still far outperforms persistence ({{ t.regression['t+1'].per_basin.bagmati_khokana.nse_persistence|n(2) }}). On the Rasuwa Bhote Koshi persistence is slightly better at 1 day ({{ t.regression['t+1'].per_basin.rasuwa_bhotekoshi.nse_persistence|n(3) }} vs {{ t.regression['t+1'].per_basin.rasuwa_bhotekoshi.nse|n(3) }}). Very high NSE values on the largest rivers (Kabul, Swat) were audited for leakage: persistence scores almost as high there, because these daily series are very smooth.
+
+### 7.2 Flood alerts: model vs baselines
+
+| Method | POD | FAR | CSI | False alarms per basin-season | Share of days on alert | False alert days per basin-year | Median lead (days) |
+|---|---|---|---|---|---|---|---|
+| **LightGBM classifier** | **{{ mo.pod|n(2) }}** | {{ mo.far|n(2) }} | {{ mo.csi|n(2) }} | {{ mo.false_alarms_per_basin_season|n(2) }} | {{ mo.alert_day_fraction|n(3, pct=True) }} | {{ mo.false_alert_days_per_basin_year|n(1) }} | {{ mo.median_lead_days|n(0) }} |
+| Persistence | {{ pe.pod|n(2) }} | {{ pe.far|n(2) }} | {{ pe.csi|n(2) }} | {{ pe.false_alarms_per_basin_season|n(2) }} | {{ pe.alert_day_fraction|n(3, pct=True) }} | {{ pe.false_alert_days_per_basin_year|n(1) }} | {{ pe.median_lead_days|n(0) }} |
+| Climatology | {{ cl.pod|n(2) }} | {{ cl.far|n(2) }} | **{{ cl.csi|n(2) }}** | {{ cl.false_alarms_per_basin_season|n(2) }} | {{ cl.alert_day_fraction|n(3, pct=True) }} | {{ cl.false_alert_days_per_basin_year|n(1) }} | {{ cl.median_lead_days|n(0) }} |
+| Rainfall rule | {{ rr.pod|n(2) }} | {{ rr.far|n(2) }} | {{ rr.csi|n(2) }} | {{ rr.false_alarms_per_basin_season|n(2) }} | {{ rr.alert_day_fraction|n(3, pct=True) }} | {{ rr.false_alert_days_per_basin_year|n(1) }} | {{ rr.median_lead_days|n(0) }} |
+| LightGBM, leave-one-basin-out | {{ lo.pod|n(2) }} | {{ lo.far|n(2) }} | {{ lo.csi|n(2) }} | {{ lo.false_alarms_per_basin_season|n(2) }} | {{ lo.alert_day_fraction|n(3, pct=True) }} | {{ lo.false_alert_days_per_basin_year|n(1) }} | {{ lo.median_lead_days|n(0) }} |
+
+<p class="fig">{{ mo.events }} test events. POD: share of events with an alert between 3 days before the start and 1 day before the peak. FAR and false alarms count alert episodes that overlap no event. 95% bootstrap intervals for the model: POD {{ ci.pod.ci95_low|n(2) }} to {{ ci.pod.ci95_high|n(2) }}, FAR {{ ci.far.ci95_low|n(2) }} to {{ ci.far.ci95_high|n(2) }}, CSI {{ ci.csi.ci95_low|n(2) }} to {{ ci.csi.ci95_high|n(2) }}.</p>
+
+**The model loses to climatology on CSI, and we report it.** In snowmelt-fed rivers the 2-year level is crossed in the same weeks most summers, so an alert that simply stays on through the high-flow season catches most events with few separate "episodes". The cost is the alert burden: climatology is on alert on {{ cl.alert_day_fraction|n(3, pct=True) }} of all days, with {{ cl.false_alert_days_per_basin_year|n(1) }} days per basin-year on alert outside any flood, against {{ mo.alert_day_fraction|n(3, pct=True) }} and {{ mo.false_alert_days_per_basin_year|n(1) }} for the model. People stop listening to a siren that sounds for half the summer. The model beats persistence and the rainfall rule on POD and CSI, and its probabilities are better than climatology's (Brier skill score {{ pr.brier_skill_score_vs_climatology|n(2) }}, precision-recall AUC {{ pr.pr_auc|n(2) }} vs {{ pr.pr_auc_climatology|n(2) }}). A practical system should use both: climatology to set the season, the model to pick the days.
+
+**Unseen rivers.** Trained without a basin and tested on it, the model keeps a similar POD ({{ lo.pod|n(2) }}) but beats persistence on discharge in only {{ lr1.basins_beating_persistence_nse }} of {{ lr1.basins }} basins (median NSE {{ lr1.median_nse|n(3) }}). It still uses the held-out river's own training-period mean flow for scaling, so this is "a new river with some history", not a truly ungauged one.
+
+**Uncertainty.** Conformal 80% intervals cover {{ cov.conformal_coverage|n(3, pct=True) }} of test days overall, but only {{ cov.conformal_coverage_above_q2|n(3, pct=True) }} of days above the 2-year level: the intervals are too narrow exactly when it matters. This is a known limitation of a single, global calibration and is listed in Section 9.
+
+<img src="../figures/threshold_tradeoff.png" alt="Threshold trade-off" style="width:55%">
+
+<p class="fig">Figure 5. Probability of detection vs false alarm ratio on the validation years, and the thresholds chosen for each cost ratio.</p>
+
+### 7.3 Backtests: floods it caught and floods it missed
+
+| River and peak | Peak vs 2-year level | First alert | Lead |
+|---|---|---|---|
+{% for b in R.bt.captured_events %}
+| {{ b.basin }} {{ b.peak }} | {{ b.peak_over_q2|n(2) }}x | {{ b.first_alert or "none (missed)" }} | {% if b.lead_days is not none %}{{ b.lead_days }} day{{ "s" if b.lead_days != 1 else "" }}{% else %}none{% endif %} |
+{% endfor %}
+
+The two showcase floods we had hoped to use (Kabul at Nowshera, August 2022; Bagmati, September 2024) were **missed**: both only just crossed the 2-year level in GloFAS, and the model's probability stayed below the threshold. The long leads on some monsoon events reflect events that last for weeks, not a week of skill. Swat 2022 and Melamchi 2021 cannot be backtested at all, because GloFAS does not show them (Section 2).
+
+![Backtest](../figures/backtest_trishuli_betrawati_2024-07-12.png)
+
+<p class="fig">Figure 6. Trishuli, July 2024 (test period). Note that the 1-day forecast follows the sharp peak a day late: daily models are slow on fast rises.</p>
+
+### 7.4 A rainfall flash flood index (qualitative case study)
+
+For flash floods that GloFAS misses, we built a simple index from rainfall intensity (1-hour and 24-hour, day t) and antecedent soil moisture (day t-1), with thresholds set on training-year percentiles and never tuned on any event. Results are a case study, not a skill score:
+
+| Event | Basin | Highest level on or before the reported date | First ELEVATED or HIGH | ELEVATED or HIGH days per year (training) |
+|---|---|---|---|---|
+{% for x in R.flash.events %}
+{% if x.case_study %}
+| {{ x.event }} | {{ x.basin }} | {{ x.max_level_on_or_before_reported_date }} | {{ x.first_elevated_or_high or "never" }} | {{ R.flash.base_rates[x.basin].train.elevated_or_high_days_per_year|n(1) }} |
+{% endif %}
+{% endfor %}
+
+The index reached ELEVATED before both floods, but ELEVATED happens on many days every year, so on its own it is a reason to watch, not to evacuate.
+
+### 7.5 Edge layer (all results SYNTHETIC)
+
+**SYNTHETIC.** We have no real sensor data. We simulate river nodes driven by **real** ERA5 hourly rainfall for {{ e.setup.basins|length }} basins, with a two-reservoir rainfall-runoff model, a rating curve, sensor noise, drift, packet loss, battery dropouts, nodes washed away, and random outburst pulses. Seasons are split by year exactly like the cloud layer. These numbers show that the pipeline works and how detectors compare; they are not field performance.
+
+| Detector (SYNTHETIC test seasons) | Events | POD | False alarms per node-month | Median lead (min) |
+|---|---|---|---|---|
+| int8 CNN on the ESP32 ({{ e.model.tflite_int8_bytes|n(0) }} bytes) | {{ et.int8.events }} | {{ et.int8.pod|n(2) }} | {{ et.int8.false_alarms_per_node_month|n(2) }} | {{ et.int8.median_lead_min|n(0) }} |
+| Same model, float32 | {{ et.float.events }} | {{ et.float.pod|n(2) }} | {{ et.float.false_alarms_per_node_month|n(2) }} | {{ et.float.median_lead_min|n(0) }} |
+| Rate-of-rise rule (baseline) | {{ et.rate_of_rise_rule.events }} | {{ et.rate_of_rise_rule.pod|n(2) }} | {{ et.rate_of_rise_rule.false_alarms_per_node_month|n(2) }} | {{ et.rate_of_rise_rule.median_lead_min|n(0) }} |
+| Burst-mode packets | {{ et.burst_mode_packets.events }} | {{ et.burst_mode_packets.pod|n(2) }} | {{ et.burst_mode_packets.false_alarms_per_node_month|n(2) }} | {{ et.burst_mode_packets.median_lead_min|n(0) }} |
+
+The int8 model matches the float model (decision agreement {{ e.float_vs_int8.decision_agreement_at_float_thr|n(4) }}, AUC {{ e.float_vs_int8.auc_int8|n(3) }} vs {{ e.float_vs_int8.auc_float|n(3) }}) and gives about {{ (et.int8.median_lead_min - et.rate_of_rise_rule.median_lead_min)|n(0) }} more minutes of lead than the rate-of-rise rule at a similar detection rate, but with {{ (et.int8.false_alarms_per_node_month / et.rate_of_rise_rule.false_alarms_per_node_month)|n(1) }} times the false alarms. All single-node detectors miss most events: a node sees its own water, and many dangerous rises are too fast for a 15-minute sample. This is why the system relies on **upstream** nodes, silence, and burst packets, and why the cloud's daily context is still useful.
+
+**Scenarios based on real events.** Each uses real ERA5 rain for the real place and dates, with a simulated river, two nodes (U upstream, D at the village) and scripted network failures. All timings are scenario design choices.
+
+| Scenario (SYNTHETIC) | What we simulate | WARNING before danger at the village | EVACUATE before danger |
+|---|---|---|---|
+| A, Swat 2022 type | ERA5 rain plus a {{ sc.A_swat_2022_type.design_storm.total_mm }} mm, {{ sc.A_swat_2022_type.design_storm.hours }}-hour SYNTHETIC cloudburst (ERA5 alone never reached danger); cloud down | {{ sc.A_swat_2022_type.warning_lead_min }} min | {{ sc.A_swat_2022_type.evacuate_lead_min }} min |
+| B, Melamchi 2021 type | breach pulse without rain; U washed away; cloud down, then mesh down | {{ sc.B_melamchi_2021_type.warning_lead_min }} min | {{ sc.B_melamchi_2021_type.evacuate_lead_min }} min |
+| C, Rasuwa 2026 type | surge from across the border with no matching rain; U at the border destroyed; {{ sc.C_rasuwa_2026_type.travel_min }} min travel to the village (estimate, to verify) | {{ sc.C_rasuwa_2026_type.warning_lead_min }} min | {{ sc.C_rasuwa_2026_type.evacuate_lead_min }} min |
+
+In B and C the upstream node is destroyed within a single 15-minute interval. In our first version it therefore never reported a rise, the silence rule could not fire, and the village was warned only after the water arrived. Burst mode changed this: the node's last packet raises WARNING across the mesh immediately. In C, EVACUATE still comes only when the water reaches the village; giving EVACUATE on a large burst alone would add up to {{ sc.C_rasuwa_2026_type.warning_lead_min }} minutes, but we have no data to set that threshold and did not tune one on this scenario.
+
+![Scenario C](../figures/edge_scenario_C_rasuwa_2026_type.png)
+
+<p class="fig">Figure 7. SYNTHETIC scenario C (Rasuwa 2026 type). Real ERA5 rain; simulated river and sensors.</p>
+
+**Fits on the ESP32.** The int8 model is {{ e.model.tflite_int8_bytes|n(0) }} bytes, with an upper bound of {{ e.model.ram.activation_bytes_upper_bound|n(0) }} bytes for activations, against {{ e.model.esp32_sram_kb }} KB of SRAM on the ESP32.
+
+## 8. Real-world feasibility
+
+**Hardware per river node** (prices are estimates, to verify): ESP32 LoRa board, ultrasonic or radar level sensor, 10 to 20 W solar panel, 18650 battery pack, enclosure and mounting, siren relay. Order of magnitude: well under 100 US dollars per node without the siren (estimate, to verify). A village gateway adds a GSM modem and a loudspeaker or siren driver.
+
+**Power.** The node sleeps between readings; the model runs in milliseconds once every 15 minutes, and the 1-minute burst check is a single ping without radio. Measured power on hardware is still to be done (Section 9).
+
+**Deployment path.**
+1. Pilot with one valley: an upstream node near a known source (for example a glacier outlet or a border crossing), a node at the village, a gateway at a school or health post.
+2. Co-design messages, siren patterns and evacuation routes with the community, local government and Nepal Red Cross or Pakistan Red Crescent volunteers; native speakers review every message (Urdu and Pashto messages are machine drafts today).
+3. Hand the cloud feed to the national agencies (Department of Hydrology and Meteorology in Nepal, NDMA and PMD in Pakistan) as an additional input, never as a replacement for official warnings.
+4. Cross-border data: upstream nodes in a neighbouring country need agreements between governments; where that is impossible, the first node goes at the border on our side, as in scenario C.
+
+**Maintenance and trust.** Nodes report battery and health; silence during dry weather is flagged as maintenance, not as danger. False alarms are tracked per village and season, because a system people ignore is worse than none.
+
+**Ethics.** Data on who lives where and who received an alert stays local. The system must never delay or contradict an official evacuation order.
+
+## 9. Limitations and next steps
+
+- **The target is a model, not the river.** Skill is measured against GloFAS reanalysis. Real gauges (DHM, WAPDA) are needed to validate, and several of our cells cannot be matched to a published mean flow.
+- **Climatology beats our classifier on CSI.** We need an event metric that counts alert burden, and a model that uses the season as a prior.
+- **Uncertainty is too narrow in floods** (coverage {{ cov.conformal_coverage_above_q2|n(3, pct=True) }} above the 2-year level). Next: conformal calibration conditioned on flow level.
+- **Edge results are SYNTHETIC.** The next step is a hardware pilot and real sensor data; the firmware is written but not compiled or tested on hardware, and power draw is not measured.
+- **Daily data cannot see minute-scale floods.** Cloud lead times are whole days; the edge layer has to do the rest.
+
+## 10. Reproducibility
+
+Everything in this report is generated by `make all` from public data: download with caching, features, models, evaluation, edge simulation, demo and this document. Every number is inserted from results/*.json by script; nothing is typed by hand. Fixed seeds throughout. Code, tests (pytest), firmware and the static demo are in the repository.
+
+## Inspiration
+
+{{ inspiration }}
+
+**Sources.** See report/sources.md for every external fact, with URLs and access notes.
