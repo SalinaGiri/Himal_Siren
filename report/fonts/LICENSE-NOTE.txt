@@ -1,0 +1,2 @@
+Noto Sans Devanagari, Copyright 2022 The Noto Project Authors, SIL Open Font License 1.1.
+Source: https://github.com/notofonts/devanagari
