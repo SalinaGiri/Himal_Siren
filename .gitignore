@@ -12,3 +12,5 @@ report/video*.mp4
 report/video_final*.mp4
 report/assets/*.mov
 report/video_story_raw.mp4
+report/voice_*.wav
+report/assets/*.m4a
