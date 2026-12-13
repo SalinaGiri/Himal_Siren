@@ -47,7 +47,7 @@ report:
 	$(PY) -m himal_siren.report.check_numbers
 
 video:
-	$(PY) -m himal_siren.report.video
+	$(PY) -m himal_siren.report.video_story
 
 test:
 	$(PY) -m pytest
