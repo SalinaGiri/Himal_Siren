@@ -43,10 +43,10 @@ SCENES = [
      "narration": ""},
     {"id": "remember", "dur": 14, "title": "26 August 2026, Rasuwa",
      "html": """<div class="center narrow"><div class="kicker anim fadeup">26 August 2026 &middot; Bhote Koshi, Rasuwa, Nepal</div>
-       <p class="lead anim fadeup d1">A flash flood and debris flow came down the Bhote Koshi from near the border and into the Trishuli.</p>
+       <p class="lead anim fadeup d1">A flash flood came down the Bhote Koshi from near the border and into the Trishuli.</p>
        <p class="big anim fadeup d2">As of 22 September 2026, government authorities reported {{ ras.deaths|n(0) }} deaths and {{ ras.missing|n(0) }} people missing.</p>
        <p class="src anim fadeup d3">UNICEF Nepal Humanitarian Situation Report No. 5 (22 September 2026), citing NDRRMA. WMO, 27 August 2026.</p></div>""",
-     "narration": "On the twenty-sixth of August 2026, a flash flood and debris flow came down the Bhote Koshi in Rasuwa. As of the twenty-second of September, authorities reported {{ ras.deaths|n(0) }} deaths and {{ ras.missing|n(0) }} people missing. We remember them first."},
+     "narration": "On the twenty-sixth of August 2026, a flash flood came down the Bhote Koshi in Rasuwa. As of the twenty-second of September, authorities reported {{ ras.deaths|n(0) }} deaths and {{ ras.missing|n(0) }} people missing. We remember them first."},
     {"id": "satellite", "dur": 12, "title": "Satellite view: before and after",
      "html": """<div class="figwrap"><div class="ftitle anim fadeup">Satellite view: before and after</div>
        <div class="imgbox"><img class="anim kenburns" src="../../figures/rasuwa_before_after.png"></div>
@@ -208,7 +208,7 @@ def build_html_and_scripts(with_slot: bool = False) -> list[dict]:
     layers = "\n".join(f'<div class="scene" id="s_{s["id"]}">{s["html_r"]}</div>' for s in sc)
     js_sc = json.dumps([{k: s.get(k) for k in ("id", "start", "end", "demo", "last")} for s in sc])
     html = (f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>Himal Siren video slides</title><style>{CSS}</style>"
-            f"</head><body>{layers}<div class='draftmark'>DRAFT</div><script>{JS.replace('%SCENES%', js_sc).replace('%FADE%', str(FADE))}"
+            f"</head><body>{layers}<script>{JS.replace('%SCENES%', js_sc).replace('%FADE%', str(FADE))}"
             f"</script></body></html>")
     (VIDEO_DIR / ("video_slides_with_news_slot.html" if with_slot else "video_slides.html")).write_text(html)
     if with_slot:

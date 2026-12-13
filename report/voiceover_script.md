@@ -6,9 +6,9 @@ Record in one take in a quiet room. Pause briefly between scenes. scripts/add_vo
 
 Himal Siren: offline-first warnings for floods that arrive in minutes, for the mountain villages that national systems don't reach.
 
-**[0:08 to 0:22] 26 August 2026, Rasuwa** (37 words, 159 wpm)
+**[0:08 to 0:22] 26 August 2026, Rasuwa** (34 words, 146 wpm)
 
-On the twenty-sixth of August 2026, a flash flood and debris flow came down the Bhote Koshi in Rasuwa. As of the twenty-second of September, authorities reported 1,451 deaths and 5,705 people missing. We remember them first.
+On the twenty-sixth of August 2026, a flash flood came down the Bhote Koshi in Rasuwa. As of the twenty-second of September, authorities reported 1,451 deaths and 5,705 people missing. We remember them first.
 
 **[0:22 to 0:34] Satellite view: before and after** (22 words, 110 wpm)
 
