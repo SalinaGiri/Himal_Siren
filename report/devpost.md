@@ -56,7 +56,7 @@ The 26 August 2026 Rasuwa flood took 1,451 lives and left 5,705 people missing a
 ## Team and contributions
 
 - **Salina Giri:** concept and problem framing, data pipeline, system architecture, ML forecasting models and evaluation, edge layer and firmware design, Nepali alert messages, report writing.
-- **Zaharia Shahruri:** data pipeline, system architecture, video production, and publishing (YouTube, Devpost uploads).
+- **Zakaria Shahruri:** data pipeline, system architecture, video production, and publishing (YouTube, Devpost uploads).
 
 ## Built With
 

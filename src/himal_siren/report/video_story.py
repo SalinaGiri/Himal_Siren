@@ -279,7 +279,7 @@ def build_html() -> dict:
             <div class="big a" data-t="0.8">{'One valley' if p['valleys'] == 1 else str(p['valleys']) + ' valleys'} · {p['river_nodes']} sensors · {'one monsoon' if p['monsoons'] == 1 else str(p['monsoons']) + ' monsoons'}</div>
             <div class="mid a" data-t="2">built with the local communities.</div><br><br>
             <div class="mid a" data-t="5" style="font-style:italic">"If only someone could have told them.<br>So I decided to be the one who could."</div><br><br>
-            <div class="mid a" data-t="9.5">Salina Giri · Zaharia Shahruri</div>
+            <div class="mid a" data-t="9.5">Salina Giri · Zakaria Shahruri</div>
             <div class="small a" data-t="10.5" style="font-size:32px">{GITHUB} &nbsp;·&nbsp; {DEMO}</div></div>""",
     }
     body = "".join(f'<div class="scene" id="{sid}"><div class="bg"></div><div class="inner">{scenes[sid]}</div></div>'

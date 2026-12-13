@@ -14,7 +14,7 @@ English, and keep working when the internet and the cloud are down.
 Code and report: https://github.com/SalinaGiri/Himal_Siren
 Live demo: https://salinagiri.github.io/Himal_Siren/
 
-Team: Salina Giri, Zaharia Shahruri
+Team: Salina Giri, Zakaria Shahruri
 
 Casualty figures: UNICEF Nepal Humanitarian Situation Report No. 5 (as of 22 September 2026).
 "Everything happened in just seven minutes": Mongabay, 3 September 2026.
