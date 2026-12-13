@@ -97,7 +97,7 @@ def html_to_pdf(html_path, pdf_path) -> str:
                    margin={"top": "14mm", "bottom": "14mm", "left": "14mm", "right": "14mm"},
                    display_header_footer=True, header_template="<span></span>",
                    footer_template="<div style='font-size:7pt;width:100%;text-align:center;color:#888'>"
-                                   "Himal Siren, DRAFT. Page <span class='pageNumber'></span> of <span class='totalPages'></span></div>")
+                                   "Himal Siren. Page <span class='pageNumber'></span> of <span class='totalPages'></span></div>")
             b.close()
         return "chromium"
     except Exception as exc:  # fallback: pure-Python renderer
@@ -113,7 +113,7 @@ def main() -> None:
     e = env()
     from himal_siren.alerts import messages as MSG
 
-    ctx = {"R": R, "draft": True, "inspiration": (C.REPORT / "inspiration.md").read_text().strip(), "MSG": MSG}
+    ctx = {"R": R, "draft": False, "inspiration": (C.REPORT / "inspiration.md").read_text().strip(), "MSG": MSG}
     out = {}
     for tpl, dest in [("report.md.j2", C.REPORT / "report.md"), ("devpost.md.j2", C.REPORT / "devpost.md"),
                       ("README.md.j2", C.ROOT / "README.md"), ("video_script.md.j2", C.REPORT / "video_script.md")]:
@@ -125,7 +125,7 @@ def main() -> None:
         out[tpl] = str(dest)
     html = C.REPORT / "report.html"
     md = (C.REPORT / "report.md").read_text().replace("](../figures/", "](../figures/")
-    html.write_text(to_html(md, "Himal Siren Solution Report (DRAFT)"))
+    html.write_text(to_html(md, "Himal Siren Solution Report"))
     engine = html_to_pdf(html, C.REPORT / "report.pdf")
     print("rendered", list(out), "pdf via", engine)
 

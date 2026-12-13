@@ -1,4 +1,4 @@
-# Himal Siren (DRAFT)
+# Himal Siren 
 **Tagline:** Himal Siren: offline-first flash flood and glacial lake outburst warnings for the mountain villages that national systems don't reach.
 
 ## Inspiration
@@ -52,6 +52,11 @@ A hardware pilot in one valley with an upstream and a village node; validation a
 ## Respect
 
 The 26 August 2026 Rasuwa flood took 1,451 lives and left 5,705 people missing as of 22 September 2026 (UNICEF Nepal Humanitarian Situation Report No. 5, citing NDRRMA). We refer to it to understand the problem, not to claim our system would have changed that day.
+
+## Team and contributions
+
+- **Salina Giri:** concept and problem framing, data pipeline, system architecture, ML forecasting models and evaluation, edge layer and firmware design, Nepali alert messages, report writing.
+- **Zaharia Shahruri:** data pipeline, system architecture, video production, and publishing (YouTube, Devpost uploads).
 
 ## Built With
 

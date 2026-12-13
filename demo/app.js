@@ -14,7 +14,7 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
 fetch("data/demo.json").then(r => r.json()).then(d => { D = d; init(); });
 
 function init() {
-  document.getElementById("draftTag").style.display = D.draft ? "inline" : "none";
+  const dt = document.getElementById("draftTag"); if (dt) dt.style.display = D.draft ? "inline" : "none";
   renderMap(); setupReplay(); setupEdge(); renderValidation();
   const tab = new URLSearchParams(location.search).get("tab");
   if (tab) document.querySelector(`nav button[data-tab=${tab}]`)?.click();

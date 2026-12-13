@@ -1,4 +1,4 @@
-# Himal Siren (DRAFT)
+# Himal Siren 
 Offline-first flash flood and glacial lake outburst flood (GLOF) early warning for small mountain
 catchments in Nepal and northern Pakistan. Entry for the Global AI & Robotics Hackathon 2026.
 
@@ -42,3 +42,8 @@ site), `tests/`.
 make demo && python -m http.server -d demo 8000     # open http://localhost:8000
 PYTHONPATH=src uvicorn himal_siren.api.app:app       # http://localhost:8000/docs
 ```
+
+## Team and contributions
+
+- **Salina Giri:** concept and problem framing, data pipeline, system architecture, ML forecasting models and evaluation, edge layer and firmware design, Nepali alert messages, report writing.
+- **Zaharia Shahruri:** data pipeline, system architecture, video production, and publishing (YouTube, Devpost uploads).
