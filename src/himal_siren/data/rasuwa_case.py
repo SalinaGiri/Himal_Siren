@@ -44,7 +44,7 @@ EVENTS = [
         "id": "rasuwa_2026_flash_flood",
         "date": "2026-08-26",
         "window": ("2026-08-05", "2026-09-10"),
-        "what_happened": "Flash flood and debris flow down the Bhote Koshi into the Trishuli. Preliminary reports point "
+        "what_happened": "Flash flood down the Bhote Koshi into the Trishuli. Preliminary reports point "
         "to an ice-rock avalanche near the Nepal-China border; ICIMOD and partners were still investigating (WMO, "
         "27 August 2026). The Trishuli reportedly rose by as much as nine metres within 30 minutes at Galchhi (WMO). "
         "As of 22 September 2026, government authorities reported 1,451 deaths and 5,705 people missing (UNICEF Nepal "
@@ -161,7 +161,7 @@ def plot(out, series, path):
         ax2.set_ylabel("rain mm/day", fontsize=8)
         ax.set_ylabel("discharge m3/s", fontsize=8)
         title = {"rasuwa_2025_glof": "8 July 2025: glacial lake outburst above Rasuwagadhi",
-                 "rasuwa_2026_flash_flood": "26 August 2026: Rasuwa flash flood and debris flow"}[ev["id"]]
+                 "rasuwa_2026_flash_flood": "26 August 2026: Rasuwa flash flood"}[ev["id"]]
         ax.set_title(title + " (dotted: 2-year level from reanalysis training years)", fontsize=9, loc="left")
         ax.tick_params(labelsize=7)
         ax2.tick_params(labelsize=7)
