@@ -21,8 +21,6 @@ from himal_siren import config as C
 from himal_siren.report import video_story as V
 
 FF = imageio_ffmpeg.get_ffmpeg_exe()
-LEAD = 0.5
-TAIL = 0.8
 # first spoken word of each narrated scene in the recording (scene ids from video_story.SCENES)
 FIRST = {"title": "This", "rasuwa": "On", "sat": "These", "gap": "Could", "how": "So", "silent": "Sometimes",
          "levels": "There", "tested": "We", "next": "Next,"}
@@ -54,74 +52,86 @@ def ts(x):
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
 
 
+TEMPO = 1.08          # voice speed-up, pitch unchanged (atempo)
+NE_TEMPO = 1.0        # the spoken Nepali message is kept untouched
+LEAD, TAIL = 0.2, 0.3  # narration starts LEAD after its scene starts; scene ends TAIL after it ends
+NEPALI = (128.85, 135.6)  # spoken Nepali EVACUATE message in the recording (from silence detection)
+
+
 def main():
     rec, wpath = sys.argv[1], sys.argv[2]
     words = json.load(open(wpath))
     segs = segments(words, V.SCENES)
-    # 1. scene lengths: planned, or longer when the narration needs it
+    # pieces of the recording per scene: (r0, r1, tempo, words)
+    pieces = {}
+    for sid, w in segs.items():
+        r0, r1 = max(0.0, w[0][0] - 0.12), w[-1][1] + 0.2
+        if sid == "levels":
+            eng = [x for x in w if x[1] <= NEPALI[0]]
+            pieces[sid] = [(r0, NEPALI[0], TEMPO, eng), (NEPALI[0], NEPALI[1], NE_TEMPO, [])]
+        else:
+            if sid == "tested":
+                r0 = max(r0, NEPALI[1] + 0.1)
+            pieces[sid] = [(r0, r1, TEMPO, w)]
+    # scene lengths follow the narration; the news slot stays 8 s
     scenes, t = [], 0.0
     for sid, a, b in V.SCENES:
-        dur = b - a
-        if sid in segs:
-            need = LEAD + (segs[sid][-1][1] - segs[sid][0][0]) + TAIL
-            dur = max(dur, round(need + 0.49))
-        scenes.append((sid, t, t + dur))
+        if sid in pieces:
+            dur = LEAD + sum((y - x) / k for x, y, k, _ in pieces[sid]) + TAIL
+        else:
+            dur = b - a
+        dur = round(dur, 2)
+        scenes.append((sid, round(t, 2), round(t + dur, 2)))
         t += dur
     V.SCENES[:] = scenes
     V.TOTAL = scenes[-1][2]
-    slot = next((a, b) for s, a, b in scenes if s == "slot")
-    V.SLOT = slot
+    V.SLOT = next((a, b) for s, a, b in scenes if s == "slot")
     print("scenes:", scenes, flush=True)
-    # 2. clean voice
     clean = C.REPORT / "voice_clean.wav"
     subprocess.run([FF, "-y", "-loglevel", "error", "-i", rec, "-af",
                     "highpass=f=80,afftdn=nf=-25,acompressor=threshold=-24dB:ratio=3:attack=10:release=200:makeup=4,"
                     "equalizer=f=3500:t=q:w=1.2:g=3,loudnorm=I=-14:TP=-1.5:LRA=9", "-ar", "48000", "-ac", "1", str(clean)],
                    check=True)
-    # 3. place each scene's narration at scene start + LEAD
-    parts, labels, report, offsets = [], [], [], {}
-    for k, (sid, a, b) in enumerate(scenes):
-        if sid not in segs:
+    parts, labels, report, cues = [], [], [], []
+    n = 0
+    for sid, a, b in scenes:
+        if sid not in pieces:
             continue
-        w = segs[sid]
-        r0, r1 = max(0.0, w[0][0] - 0.15), w[-1][1] + 0.25
-        start = a + LEAD
-        offsets[sid] = start - r0 - 0.15
-        parts.append(f"[0:a]atrim={r0:.3f}:{r1:.3f},asetpts=PTS-STARTPTS,adelay={int(start * 1000)}:all=1[s{k}]")
-        labels.append(f"[s{k}]")
-        report.append((sid, a, start, start + (r1 - r0)))
+        cur = a + LEAD
+        s0 = cur
+        for x, y, k, w in pieces[sid]:
+            tempo = f",atempo={k}" if k != 1.0 else ""
+            parts.append(f"[0:a]atrim={x:.3f}:{y:.3f},asetpts=PTS-STARTPTS{tempo},adelay={int(cur * 1000)}:all=1[s{n}]")
+            labels.append(f"[s{n}]")
+            n += 1
+            d = (y - x) / k
+            if w:
+                text = " ".join(z[2] for z in w)
+                for bad, good in FIXES:
+                    text = text.replace(bad, good)
+                sentences = re.split(r"(?<=[.?!])\s+", text)
+                t0 = cur + (w[0][0] - x) / k
+                t1 = cur + (w[-1][1] - x) / k
+                tot = sum(len(z) for z in sentences)
+                c = t0
+                for sen in sentences:
+                    lines = textwrap.wrap(sen, 42)
+                    span = (t1 - t0) * len(sen) / tot
+                    for i in range(0, len(lines), 2):
+                        ch = lines[i:i + 2]
+                        dd = span * sum(len(z) for z in ch) / max(1, sum(len(z) for z in lines))
+                        cues.append((c, c + dd - 0.05, "\n".join(ch)))
+                        c += dd
+            else:
+                cues.append((cur + 0.1, cur + d, "\n".join(textwrap.wrap(NEPALI_EN, 42))))
+            cur += d
+        report.append((sid, a, s0, cur, b))
     fc = ";".join(parts) + ";" + "".join(labels) + f"amix=inputs={len(labels)}:normalize=0,apad=whole_dur={V.TOTAL}[a]"
     voice = C.REPORT / "voice_placed.wav"
     subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(clean), "-filter_complex", fc, "-map", "[a]",
                     "-t", str(V.TOTAL), str(voice)], check=True)
-    # 4. subtitles
-    cues = []
-    for sid, a, b in scenes:
-        if sid not in segs:
-            continue
-        w = segs[sid]
-        text = " ".join(x[2] for x in w)
-        for bad, good in FIXES:
-            text = text.replace(bad, good)
-        sentences = re.split(r"(?<=[.?!])\s+", text)
-        # distribute sentence timing proportionally over the scene's spoken words
-        t0 = w[0][0] + offsets[sid]
-        t1 = w[-1][1] + offsets[sid]
-        total_chars = sum(len(s) for s in sentences)
-        cur = t0
-        for s in sentences:
-            lines = textwrap.wrap(s, 42)
-            chunks = [lines[i:i + 2] for i in range(0, len(lines), 2)]
-            span = (t1 - t0) * len(s) / total_chars
-            for ch in chunks:
-                d = span * sum(len(x) for x in ch) / max(1, sum(len(x) for x in lines))
-                cues.append((cur, cur + d - 0.05, "\n".join(ch)))
-                cur += d
-        if sid == "levels":
-            cues.append((max(t1 + 0.2, a + 5.6), b - 0.3, "\n".join(textwrap.wrap(NEPALI_EN, 42))))
     srt = C.REPORT / "video_final.srt"
     srt.write_text("".join(f"{i}\n{ts(x)} --> {ts(y)}\n{c}\n\n" for i, (x, y, c) in enumerate(cues, 1)), encoding="utf-8")
-    # 5. re-render the slides with the new scene lengths, insert the clip, add voice and subtitles
     V.voiceover(V.build_html())
     raw, silent = C.REPORT / "video_story_raw.mp4", C.REPORT / "video.mp4"
     V.record(raw)
@@ -133,9 +143,9 @@ def main():
                     f"subtitles={srt}:force_style='{style}'", "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "20",
                     "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart",
                     "-t", str(V.TOTAL), str(out)], check=True)
-    for sid, a, s, e in report:
-        print(f"{sid:8s} scene {a:6.1f}  narration {s:6.1f} to {e:6.1f}  (+{s - a:.1f} s)")
-    print("written:", out, srt, flush=True)
+    for sid, a, s0, e, b in report:
+        print(f"{sid:8s} scene {a:6.2f}-{b:6.2f}  narration {s0:6.2f}-{e:6.2f}")
+    print("written:", out, srt, "total", V.TOTAL, flush=True)
 
 
 if __name__ == "__main__":
